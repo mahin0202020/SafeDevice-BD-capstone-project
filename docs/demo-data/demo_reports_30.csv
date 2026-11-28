@@ -1,0 +1,31 @@
+report_id,device_id,imei_or_serial,device_category,report_type,incident_area,incident_district,police_station,gd_number,incident_date,status,scenario,label
+DEMO-REP-001,DEMO-DEV-M001,356789123456780,mobile,lost,Tongi,Gazipur,Tongi West Thana (DEMO),DEMO-TONGI-125,2026-11-10,verified,"Verified lost phone in Tongi, Gazipur",DEMO / SYNTHETIC
+DEMO-REP-002,DEMO-DEV-L001,351756051523142,laptop,stolen,Uttara,Dhaka,Uttara West Thana (DEMO),DEMO-UTTARA-248,2026-11-12,pending,"Pending laptop report in Uttara, Dhaka",DEMO / SYNTHETIC
+DEMO-REP-003,DEMO-DEV-M002,354023118842917,mobile,lost,Mirpur,Dhaka,Mirpur Model Thana (DEMO),DEMO-MIRPUR-309,2026-10-22,recovered,"Recovered phone in Mirpur, Dhaka",DEMO / SYNTHETIC
+DEMO-REP-004,DEMO-DEV-M003,864521057731200,mobile,stolen,Dhanmondi,Dhaka,Dhanmondi Thana (DEMO),DEMO-DHANMONDI-411,2026-11-14,under_review,Suspicious GD document awaiting manual review,DEMO / SYNTHETIC
+DEMO-REP-005,DEMO-DEV-M010,864521052253457,mobile,stolen,Kotwali,Chattogram,Chattogram Kotwali Thana (DEMO),DEMO-GD-1005,2026-10-18,pending,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-006,DEMO-DEV-M011,351756059144578,mobile,lost,Kotwali,Sylhet,Sylhet Kotwali Thana (DEMO),DEMO-GD-1006,2026-11-14,verified,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-007,DEMO-DEV-M012,864521054530795,mobile,lost,Tongi,Gazipur,Tongi West Thana (DEMO),DEMO-GD-1007,2026-10-18,recovered,Synthetic Tongi report,DEMO / SYNTHETIC
+DEMO-REP-008,DEMO-DEV-M013,358294067734498,mobile,lost,Uttara,Dhaka,Uttara West Thana (DEMO),DEMO-GD-1008,2026-10-23,pending,Synthetic Uttara report,DEMO / SYNTHETIC
+DEMO-REP-009,DEMO-DEV-M014,351756056154976,mobile,stolen,Mirpur,Dhaka,Mirpur Model Thana (DEMO),DEMO-GD-1009,2026-10-13,pending,Synthetic Mirpur report,DEMO / SYNTHETIC
+DEMO-REP-010,DEMO-DEV-M015,354023115395422,mobile,lost,Dhanmondi,Dhaka,Dhanmondi Thana (DEMO),DEMO-GD-1010,2026-10-18,verified,Synthetic Dhanmondi report,DEMO / SYNTHETIC
+DEMO-REP-011,DEMO-DEV-M016,354023113961043,mobile,lost,Narayanganj Sadar,Narayanganj,Narayanganj Sadar Thana (DEMO),DEMO-GD-1011,2026-09-28,rejected,Synthetic Narayanganj Sadar report,DEMO / SYNTHETIC
+DEMO-REP-012,DEMO-DEV-M017,356789122852633,mobile,stolen,Kotwali,Chattogram,Chattogram Kotwali Thana (DEMO),DEMO-GD-1012,2026-09-28,rejected,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-013,DEMO-DEV-M018,356789125764058,mobile,stolen,Kotwali,Sylhet,Sylhet Kotwali Thana (DEMO),DEMO-GD-1013,2026-09-23,verified,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-014,DEMO-DEV-M019,356789124388784,mobile,stolen,Tongi,Gazipur,Tongi West Thana (DEMO),DEMO-GD-1014,2026-09-29,verified,Synthetic Tongi report,DEMO / SYNTHETIC
+DEMO-REP-015,DEMO-DEV-M020,354023112175066,mobile,lost,Uttara,Dhaka,Uttara West Thana (DEMO),DEMO-GD-1015,2026-10-29,rejected,Synthetic Uttara report,DEMO / SYNTHETIC
+DEMO-REP-016,DEMO-DEV-M021,358294064085647,mobile,stolen,Mirpur,Dhaka,Mirpur Model Thana (DEMO),DEMO-GD-1016,2026-11-15,verified,Synthetic Mirpur report,DEMO / SYNTHETIC
+DEMO-REP-017,DEMO-DEV-M022,351756051003046,mobile,lost,Dhanmondi,Dhaka,Dhanmondi Thana (DEMO),DEMO-GD-1017,2026-11-07,verified,Synthetic Dhanmondi report,DEMO / SYNTHETIC
+DEMO-REP-018,DEMO-DEV-M023,356789127132957,mobile,stolen,Narayanganj Sadar,Narayanganj,Narayanganj Sadar Thana (DEMO),DEMO-GD-1018,2026-11-14,under_review,Synthetic Narayanganj Sadar report,DEMO / SYNTHETIC
+DEMO-REP-019,DEMO-DEV-M024,356789120077845,mobile,stolen,Kotwali,Chattogram,Chattogram Kotwali Thana (DEMO),DEMO-GD-1019,2026-10-01,verified,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-020,DEMO-DEV-M025,864521050394782,mobile,stolen,Kotwali,Sylhet,Sylhet Kotwali Thana (DEMO),DEMO-GD-1020,2026-09-26,verified,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-021,DEMO-DEV-M026,864521058198177,mobile,lost,Tongi,Gazipur,Tongi West Thana (DEMO),DEMO-GD-1021,2026-11-01,verified,Synthetic Tongi report,DEMO / SYNTHETIC
+DEMO-REP-022,DEMO-DEV-M027,864521052570371,mobile,stolen,Uttara,Dhaka,Uttara West Thana (DEMO),DEMO-GD-1022,2026-10-11,verified,Synthetic Uttara report,DEMO / SYNTHETIC
+DEMO-REP-023,DEMO-DEV-M028,356789125021954,mobile,stolen,Mirpur,Dhaka,Mirpur Model Thana (DEMO),DEMO-GD-1023,2026-10-22,verified,Synthetic Mirpur report,DEMO / SYNTHETIC
+DEMO-REP-024,DEMO-DEV-M029,864521051556645,mobile,lost,Dhanmondi,Dhaka,Dhanmondi Thana (DEMO),DEMO-GD-1024,2026-10-25,rejected,Synthetic Dhanmondi report,DEMO / SYNTHETIC
+DEMO-REP-025,DEMO-DEV-L002,DEMO-SN-HP-242648,laptop,stolen,Narayanganj Sadar,Narayanganj,Narayanganj Sadar Thana (DEMO),DEMO-GD-1025,2026-10-14,verified,Synthetic Narayanganj Sadar report,DEMO / SYNTHETIC
+DEMO-REP-026,DEMO-DEV-L003,DEMO-SN-DEL-880049,laptop,stolen,Kotwali,Chattogram,Chattogram Kotwali Thana (DEMO),DEMO-GD-1026,2026-11-10,under_review,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-027,DEMO-DEV-L004,DEMO-SN-HP-200900,laptop,stolen,Kotwali,Sylhet,Sylhet Kotwali Thana (DEMO),DEMO-GD-1027,2026-10-29,pending,Synthetic Kotwali report,DEMO / SYNTHETIC
+DEMO-REP-028,DEMO-DEV-L005,DEMO-SN-ASU-249788,laptop,stolen,Tongi,Gazipur,Tongi West Thana (DEMO),DEMO-GD-1028,2026-10-09,recovered,Synthetic Tongi report,DEMO / SYNTHETIC
+DEMO-REP-029,DEMO-DEV-L006,DEMO-SN-DEL-662397,laptop,stolen,Uttara,Dhaka,Uttara West Thana (DEMO),DEMO-GD-1029,2026-09-25,verified,Synthetic Uttara report,DEMO / SYNTHETIC
+DEMO-REP-030,DEMO-DEV-L007,DEMO-SN-LEN-871716,laptop,stolen,Mirpur,Dhaka,Mirpur Model Thana (DEMO),DEMO-GD-1030,2026-09-21,under_review,Synthetic Mirpur report,DEMO / SYNTHETIC

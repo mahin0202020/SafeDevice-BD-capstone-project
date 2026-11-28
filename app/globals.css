@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  body { @apply bg-paper text-ink antialiased; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-navy; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-60; }
+  .btn-primary { @apply btn bg-navy text-white hover:bg-navy-soft; }
+  .btn-ghost { @apply btn border border-navy/25 text-navy hover:bg-navy-tint; }
+  .field { @apply w-full rounded-md border border-navy/25 bg-white px-3 py-2.5 text-sm; }
+}
+
+/* Motion */
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.94); } 60% { transform: scale(1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(179,38,30,.45); } 100% { box-shadow: 0 0 0 16px rgba(179,38,30,0); } }
+@keyframes scan { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(170px); } }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes seg { from { stroke-dasharray: 0 252; } to { stroke-dasharray: var(--len) 252; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.anim-fade-up { animation: fade-up .55s ease-out both; }
+.anim-pop { animation: pop .45s ease-out both; }
+.anim-ring { animation: ring 1.6s ease-out 3; }
+.anim-scan { animation: scan 3.2s ease-in-out infinite; }
+.anim-float { animation: float 4s ease-in-out infinite; }
+.bar-grow { transform-origin: bottom; animation: grow .8s ease-out both; }
+.seg { animation: seg 1s ease-out both; }
+.leaflet-container { font-family: inherit; z-index: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

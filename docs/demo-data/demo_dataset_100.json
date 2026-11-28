@@ -1,0 +1,2382 @@
+{
+ "today": "2026-11-17",
+ "thanas": [
+  {
+   "id": "turag",
+   "name": "Turag",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.879,
+   "lng": 90.37,
+   "phone": "+880 1700-000-101"
+  },
+  {
+   "id": "uttara-w",
+   "name": "Uttara West",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.8759,
+   "lng": 90.3795,
+   "phone": "+880 1700-000-102"
+  },
+  {
+   "id": "uttara-e",
+   "name": "Uttara East",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.875,
+   "lng": 90.401,
+   "phone": "+880 1700-000-103"
+  },
+  {
+   "id": "mirpur",
+   "name": "Mirpur Model",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.8069,
+   "lng": 90.3685,
+   "phone": "+880 1700-000-104"
+  },
+  {
+   "id": "pallabi",
+   "name": "Pallabi",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.825,
+   "lng": 90.365,
+   "phone": "+880 1700-000-105"
+  },
+  {
+   "id": "kafrul",
+   "name": "Kafrul",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.795,
+   "lng": 90.385,
+   "phone": "+880 1700-000-106"
+  },
+  {
+   "id": "gulshan",
+   "name": "Gulshan",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.7925,
+   "lng": 90.4078,
+   "phone": "+880 1700-000-107"
+  },
+  {
+   "id": "banani",
+   "name": "Banani",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.7937,
+   "lng": 90.4066,
+   "phone": "+880 1700-000-108"
+  },
+  {
+   "id": "badda",
+   "name": "Badda",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.7806,
+   "lng": 90.4261,
+   "phone": "+880 1700-000-109"
+  },
+  {
+   "id": "rampura",
+   "name": "Rampura",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.76,
+   "lng": 90.422,
+   "phone": "+880 1700-000-110"
+  },
+  {
+   "id": "khilgaon",
+   "name": "Khilgaon",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.751,
+   "lng": 90.429,
+   "phone": "+880 1700-000-111"
+  },
+  {
+   "id": "tejgaon",
+   "name": "Tejgaon",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.759,
+   "lng": 90.393,
+   "phone": "+880 1700-000-112"
+  },
+  {
+   "id": "dhanmondi",
+   "name": "Dhanmondi",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.7461,
+   "lng": 90.3742,
+   "phone": "+880 1700-000-113"
+  },
+  {
+   "id": "mohammadpur",
+   "name": "Mohammadpur",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.7583,
+   "lng": 90.3585,
+   "phone": "+880 1700-000-114"
+  },
+  {
+   "id": "motijheel",
+   "name": "Motijheel",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.733,
+   "lng": 90.4172,
+   "phone": "+880 1700-000-115"
+  },
+  {
+   "id": "paltan",
+   "name": "Paltan",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.734,
+   "lng": 90.413,
+   "phone": "+880 1700-000-116"
+  },
+  {
+   "id": "lalbagh",
+   "name": "Lalbagh",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.719,
+   "lng": 90.389,
+   "phone": "+880 1700-000-117"
+  },
+  {
+   "id": "kotwali-dhk",
+   "name": "Kotwali (Old Dhaka)",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.71,
+   "lng": 90.407,
+   "phone": "+880 1700-000-118"
+  },
+  {
+   "id": "jatrabari",
+   "name": "Jatrabari",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.71,
+   "lng": 90.435,
+   "phone": "+880 1700-000-119"
+  },
+  {
+   "id": "demra",
+   "name": "Demra",
+   "city": "Dhaka",
+   "division": "Dhaka",
+   "lat": 23.724,
+   "lng": 90.48,
+   "phone": "+880 1700-000-120"
+  },
+  {
+   "id": "savar",
+   "name": "Savar",
+   "city": "Savar",
+   "division": "Dhaka",
+   "lat": 23.8583,
+   "lng": 90.2667,
+   "phone": "+880 1700-000-121"
+  },
+  {
+   "id": "keraniganj",
+   "name": "Keraniganj",
+   "city": "Keraniganj",
+   "division": "Dhaka",
+   "lat": 23.69,
+   "lng": 90.36,
+   "phone": "+880 1700-000-122"
+  },
+  {
+   "id": "tongi",
+   "name": "Tongi",
+   "city": "Gazipur",
+   "division": "Dhaka",
+   "lat": 23.89,
+   "lng": 90.4,
+   "phone": "+880 1700-000-123"
+  },
+  {
+   "id": "gazipur",
+   "name": "Gazipur Sadar",
+   "city": "Gazipur",
+   "division": "Dhaka",
+   "lat": 23.9999,
+   "lng": 90.4203,
+   "phone": "+880 1700-000-124"
+  },
+  {
+   "id": "narayanganj",
+   "name": "Narayanganj Sadar",
+   "city": "Narayanganj",
+   "division": "Dhaka",
+   "lat": 23.6238,
+   "lng": 90.5,
+   "phone": "+880 1700-000-125"
+  },
+  {
+   "id": "ctg-kotwali",
+   "name": "Kotwali",
+   "city": "Chattogram",
+   "division": "Chattogram",
+   "lat": 22.338,
+   "lng": 91.834,
+   "phone": "+880 1700-000-126"
+  },
+  {
+   "id": "panchlaish",
+   "name": "Panchlaish",
+   "city": "Chattogram",
+   "division": "Chattogram",
+   "lat": 22.36,
+   "lng": 91.83,
+   "phone": "+880 1700-000-127"
+  },
+  {
+   "id": "pahartali",
+   "name": "Pahartali",
+   "city": "Chattogram",
+   "division": "Chattogram",
+   "lat": 22.37,
+   "lng": 91.8,
+   "phone": "+880 1700-000-128"
+  },
+  {
+   "id": "double-mooring",
+   "name": "Double Mooring",
+   "city": "Chattogram",
+   "division": "Chattogram",
+   "lat": 22.327,
+   "lng": 91.81,
+   "phone": "+880 1700-000-129"
+  },
+  {
+   "id": "coxs",
+   "name": "Cox's Bazar Sadar",
+   "city": "Cox's Bazar",
+   "division": "Chattogram",
+   "lat": 21.45,
+   "lng": 91.97,
+   "phone": "+880 1700-000-130"
+  },
+  {
+   "id": "cumilla",
+   "name": "Cumilla Kotwali",
+   "city": "Cumilla",
+   "division": "Chattogram",
+   "lat": 23.46,
+   "lng": 91.18,
+   "phone": "+880 1700-000-131"
+  },
+  {
+   "id": "sylhet",
+   "name": "Sylhet Kotwali",
+   "city": "Sylhet",
+   "division": "Sylhet",
+   "lat": 24.8949,
+   "lng": 91.8687,
+   "phone": "+880 1700-000-132"
+  },
+  {
+   "id": "rajshahi",
+   "name": "Boalia",
+   "city": "Rajshahi",
+   "division": "Rajshahi",
+   "lat": 24.3636,
+   "lng": 88.6,
+   "phone": "+880 1700-000-133"
+  },
+  {
+   "id": "bogura",
+   "name": "Bogura Sadar",
+   "city": "Bogura",
+   "division": "Rajshahi",
+   "lat": 24.851,
+   "lng": 89.37,
+   "phone": "+880 1700-000-134"
+  },
+  {
+   "id": "khulna",
+   "name": "Sonadanga",
+   "city": "Khulna",
+   "division": "Khulna",
+   "lat": 22.803,
+   "lng": 89.54,
+   "phone": "+880 1700-000-135"
+  },
+  {
+   "id": "barishal",
+   "name": "Barishal Kotwali",
+   "city": "Barishal",
+   "division": "Barishal",
+   "lat": 22.701,
+   "lng": 90.37,
+   "phone": "+880 1700-000-136"
+  },
+  {
+   "id": "rangpur",
+   "name": "Rangpur Kotwali",
+   "city": "Rangpur",
+   "division": "Rangpur",
+   "lat": 25.746,
+   "lng": 89.25,
+   "phone": "+880 1700-000-137"
+  },
+  {
+   "id": "mymensingh",
+   "name": "Mymensingh Kotwali",
+   "city": "Mymensingh",
+   "division": "Mymensingh",
+   "lat": 24.7539,
+   "lng": 90.4073,
+   "phone": "+880 1700-000-138"
+  }
+ ],
+ "records": [
+  {
+   "id": "U001",
+   "name": "Rahim Sarker",
+   "phone": "01700-000001",
+   "home": {
+    "lat": 23.86779,
+    "lng": 90.37374,
+    "thana": "turag"
+   },
+   "device": {
+    "imei": "356789123456780",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-08-31",
+    "gdNumber": "DEMO-TURAG-125",
+    "gdDate": "2026-09-03",
+    "thana": "turag"
+   }
+  },
+  {
+   "id": "U002",
+   "name": "Lamia Begum",
+   "phone": "01700-000002",
+   "home": {
+    "lat": 23.77,
+    "lng": 90.41236,
+    "thana": "rampura"
+   },
+   "device": {
+    "imei": "357409096804572",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "stolen",
+    "incidentDate": "2026-08-19",
+    "gdNumber": "DEMO-RAMP-563",
+    "gdDate": "2026-08-20",
+    "thana": "rampura"
+   }
+  },
+  {
+   "id": "U003",
+   "name": "Sohel Hossain",
+   "phone": "01700-000003",
+   "home": {
+    "lat": 22.80179,
+    "lng": 89.52834,
+    "thana": "khulna"
+   },
+   "device": {
+    "imei": "358294067513629",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-11-15",
+    "gdNumber": "DEMO-KHUL-694",
+    "gdDate": "2026-11-15",
+    "thana": "khulna"
+   }
+  },
+  {
+   "id": "U004",
+   "name": "Farhana Sarker",
+   "phone": "01700-000004",
+   "home": {
+    "lat": 23.72547,
+    "lng": 90.3998,
+    "thana": "lalbagh"
+   },
+   "device": {
+    "imei": "358294065205996",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": null
+  },
+  {
+   "id": "U005",
+   "name": "Tanvir Mia",
+   "phone": "01700-000005",
+   "home": {
+    "lat": 23.75633,
+    "lng": 90.35034,
+    "thana": "mohammadpur"
+   },
+   "device": {
+    "imei": "357409099298418",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": null
+  },
+  {
+   "id": "U006",
+   "name": "Habib Rahman",
+   "phone": "01700-000006",
+   "home": {
+    "lat": 23.81791,
+    "lng": 90.36584,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "351132106283605",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-11-06",
+    "gdNumber": "DEMO-MIRP-953",
+    "gdDate": "2026-11-08",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U007",
+   "name": "Rahim Ahmed",
+   "phone": "01700-000007",
+   "home": {
+    "lat": 23.72077,
+    "lng": 90.40872,
+    "thana": "kotwali-dhk"
+   },
+   "device": {
+    "imei": "357409095475176",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "lost",
+    "incidentDate": "2026-08-04",
+    "gdNumber": "DEMO-KOTW-257",
+    "gdDate": "2026-08-05",
+    "thana": "kotwali-dhk"
+   }
+  },
+  {
+   "id": "U008",
+   "name": "Afsana Khan",
+   "phone": "01700-000008",
+   "home": {
+    "lat": 23.74966,
+    "lng": 90.38454,
+    "thana": "dhanmondi"
+   },
+   "device": {
+    "imei": "354023118603202",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": null
+  },
+  {
+   "id": "U009",
+   "name": "Rafiq Begum",
+   "phone": "01700-000009",
+   "home": {
+    "lat": 23.87977,
+    "lng": 90.37196,
+    "thana": "uttara-w"
+   },
+   "device": {
+    "imei": "356789122838228",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-10-12",
+    "gdNumber": "DEMO-UTTA-645",
+    "gdDate": "2026-10-15",
+    "thana": "uttara-w"
+   }
+  },
+  {
+   "id": "U010",
+   "name": "Sumaiya Chowdhury",
+   "phone": "01700-000010",
+   "home": {
+    "lat": 22.32282,
+    "lng": 91.80957,
+    "thana": "double-mooring"
+   },
+   "device": {
+    "imei": "358294067764727",
+    "brand": "Xiaomi",
+    "model": "Redmi Note 13"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-10-31",
+    "gdNumber": "DEMO-DOUB-935",
+    "gdDate": "2026-10-31",
+    "thana": "double-mooring"
+   }
+  },
+  {
+   "id": "U011",
+   "name": "Farhana Sheikh",
+   "phone": "01700-000011",
+   "home": {
+    "lat": 22.35644,
+    "lng": 91.83449,
+    "thana": "panchlaish"
+   },
+   "device": {
+    "imei": "869347056820520",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": null
+  },
+  {
+   "id": "U012",
+   "name": "Afsana Talukder",
+   "phone": "01700-000012",
+   "home": {
+    "lat": 23.61423,
+    "lng": 90.49433,
+    "thana": "narayanganj"
+   },
+   "device": {
+    "imei": "352914089494823",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": null
+  },
+  {
+   "id": "U013",
+   "name": "Nasrin Ahmed",
+   "phone": "01700-000013",
+   "home": {
+    "lat": 24.84598,
+    "lng": 89.36555,
+    "thana": "bogura"
+   },
+   "device": {
+    "imei": "864521051854917",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": null
+  },
+  {
+   "id": "U014",
+   "name": "Shabnam Roy",
+   "phone": "01700-000014",
+   "home": {
+    "lat": 23.78345,
+    "lng": 90.41226,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "351132100013040",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-09-03",
+    "gdNumber": "DEMO-GULS-422",
+    "gdDate": "2026-09-06",
+    "thana": "gulshan"
+   }
+  },
+  {
+   "id": "U015",
+   "name": "Ashik Ahmed",
+   "phone": "01700-000015",
+   "home": {
+    "lat": 23.72348,
+    "lng": 90.39767,
+    "thana": "lalbagh"
+   },
+   "device": {
+    "imei": "869347059397617",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-08-20",
+    "gdNumber": "DEMO-LALB-498",
+    "gdDate": "2026-08-22",
+    "thana": "lalbagh"
+   }
+  },
+  {
+   "id": "U016",
+   "name": "Lamia Talukder",
+   "phone": "01700-000016",
+   "home": {
+    "lat": 24.35925,
+    "lng": 88.60967,
+    "thana": "rajshahi"
+   },
+   "device": {
+    "imei": "356789124541465",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": null
+  },
+  {
+   "id": "U017",
+   "name": "Sadia Ahmed",
+   "phone": "01700-000017",
+   "home": {
+    "lat": 23.73354,
+    "lng": 90.41953,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "354023112911023",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-08-24",
+    "gdNumber": "DEMO-MOTI-129",
+    "gdDate": "2026-08-27",
+    "thana": "motijheel"
+   }
+  },
+  {
+   "id": "U018",
+   "name": "Shabnam Akter",
+   "phone": "01700-000018",
+   "home": {
+    "lat": 23.73841,
+    "lng": 90.41052,
+    "thana": "paltan"
+   },
+   "device": {
+    "imei": "351132103228082",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": {
+    "status": "pending",
+    "type": "lost",
+    "incidentDate": "2026-10-14",
+    "gdNumber": "DEMO-PALT-333",
+    "gdDate": "2026-10-14",
+    "thana": "paltan"
+   }
+  },
+  {
+   "id": "U019",
+   "name": "Kamal Rahman",
+   "phone": "01700-000019",
+   "home": {
+    "lat": 23.88668,
+    "lng": 90.36618,
+    "thana": "turag"
+   },
+   "device": {
+    "imei": "864521059128082",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": null
+  },
+  {
+   "id": "U020",
+   "name": "Karim Uddin",
+   "phone": "01700-000020",
+   "home": {
+    "lat": 23.73797,
+    "lng": 90.41384,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "352914087038267",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": null
+  },
+  {
+   "id": "U021",
+   "name": "Shakil Chowdhury",
+   "phone": "01700-000021",
+   "home": {
+    "lat": 23.61929,
+    "lng": 90.4918,
+    "thana": "narayanganj"
+   },
+   "device": {
+    "imei": "869347055778794",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": {
+    "status": "pending",
+    "type": "lost",
+    "incidentDate": "2026-09-24",
+    "gdNumber": "DEMO-NARA-596",
+    "gdDate": "2026-09-24",
+    "thana": "narayanganj"
+   }
+  },
+  {
+   "id": "U022",
+   "name": "Rubel Talukder",
+   "phone": "01700-000022",
+   "home": {
+    "lat": 24.84231,
+    "lng": 89.37575,
+    "thana": "bogura"
+   },
+   "device": {
+    "imei": "356789122145848",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-07-23",
+    "gdNumber": "DEMO-BOGU-646",
+    "gdDate": "2026-07-24",
+    "thana": "bogura"
+   }
+  },
+  {
+   "id": "U023",
+   "name": "Nayeem Sarker",
+   "phone": "01700-000023",
+   "home": {
+    "lat": 22.36005,
+    "lng": 91.80558,
+    "thana": "pahartali"
+   },
+   "device": {
+    "imei": "351132106882810",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "stolen",
+    "incidentDate": "2026-10-04",
+    "gdNumber": "DEMO-PAHA-417",
+    "gdDate": "2026-10-04",
+    "thana": "pahartali"
+   }
+  },
+  {
+   "id": "U024",
+   "name": "Rafiq Islam",
+   "phone": "01700-000024",
+   "home": {
+    "lat": 23.90143,
+    "lng": 90.40312,
+    "thana": "tongi"
+   },
+   "device": {
+    "imei": "358294068452637",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": null
+  },
+  {
+   "id": "U025",
+   "name": "Kamal Chowdhury",
+   "phone": "01700-000025",
+   "home": {
+    "lat": 22.35193,
+    "lng": 91.83929,
+    "thana": "panchlaish"
+   },
+   "device": {
+    "imei": "864521058025826",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-09-11",
+    "gdNumber": "DEMO-PANC-962",
+    "gdDate": "2026-09-13",
+    "thana": "panchlaish"
+   }
+  },
+  {
+   "id": "U026",
+   "name": "Sadia Islam",
+   "phone": "01700-000026",
+   "home": {
+    "lat": 23.87305,
+    "lng": 90.38231,
+    "thana": "uttara-w"
+   },
+   "device": {
+    "imei": "352914082157112",
+    "brand": "Vivo",
+    "model": "Y27"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-08-25",
+    "gdNumber": "DEMO-UTTA-456",
+    "gdDate": "2026-08-28",
+    "thana": "uttara-w"
+   }
+  },
+  {
+   "id": "U027",
+   "name": "Sadia Khan",
+   "phone": "01700-000027",
+   "home": {
+    "lat": 23.46667,
+    "lng": 91.17437,
+    "thana": "cumilla"
+   },
+   "device": {
+    "imei": "357409099511174",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "lost",
+    "incidentDate": "2026-08-23",
+    "gdNumber": "DEMO-CUMI-272",
+    "gdDate": "2026-08-25",
+    "thana": "cumilla"
+   }
+  },
+  {
+   "id": "U028",
+   "name": "Arif Sheikh",
+   "phone": "01700-000028",
+   "home": {
+    "lat": 23.75487,
+    "lng": 90.38427,
+    "thana": "dhanmondi"
+   },
+   "device": {
+    "imei": "357409096523735",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-08-10",
+    "gdNumber": "DEMO-DHAN-519",
+    "gdDate": "2026-08-13",
+    "thana": "dhanmondi"
+   }
+  },
+  {
+   "id": "U029",
+   "name": "Habib Uddin",
+   "phone": "01700-000029",
+   "home": {
+    "lat": 23.80319,
+    "lng": 90.38367,
+    "thana": "kafrul"
+   },
+   "device": {
+    "imei": "864521056451545",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": null
+  },
+  {
+   "id": "U030",
+   "name": "Mahmud Chowdhury",
+   "phone": "01700-000030",
+   "home": {
+    "lat": 23.79542,
+    "lng": 90.3737,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "354023114497666",
+    "brand": "Xiaomi",
+    "model": "Redmi Note 13"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-08-21",
+    "gdNumber": "DEMO-MIRP-444",
+    "gdDate": "2026-08-21",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U031",
+   "name": "Tareq Mia",
+   "phone": "01700-000031",
+   "home": {
+    "lat": 23.70441,
+    "lng": 90.43984,
+    "thana": "jatrabari"
+   },
+   "device": {
+    "imei": "351132105506204",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-10-30",
+    "gdNumber": "DEMO-JATR-692",
+    "gdDate": "2026-11-02",
+    "thana": "jatrabari"
+   }
+  },
+  {
+   "id": "U032",
+   "name": "Sohel Chowdhury",
+   "phone": "01700-000032",
+   "home": {
+    "lat": 22.36698,
+    "lng": 91.83036,
+    "thana": "panchlaish"
+   },
+   "device": {
+    "imei": "356789123145037",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": null
+  },
+  {
+   "id": "U033",
+   "name": "Sadia Talukder",
+   "phone": "01700-000033",
+   "home": {
+    "lat": 23.71255,
+    "lng": 90.3991,
+    "thana": "kotwali-dhk"
+   },
+   "device": {
+    "imei": "356789121253734",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": null
+  },
+  {
+   "id": "U034",
+   "name": "Rubel Uddin",
+   "phone": "01700-000034",
+   "home": {
+    "lat": 23.78181,
+    "lng": 90.42642,
+    "thana": "badda"
+   },
+   "device": {
+    "imei": "864521051046027",
+    "brand": "Vivo",
+    "model": "Y27"
+   },
+   "report": null
+  },
+  {
+   "id": "U035",
+   "name": "Sohel Uddin",
+   "phone": "01700-000035",
+   "home": {
+    "lat": 23.79222,
+    "lng": 90.40365,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "869347055559749",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-10-14",
+    "gdNumber": "DEMO-GULS-759",
+    "gdDate": "2026-10-17",
+    "thana": "gulshan"
+   }
+  },
+  {
+   "id": "U036",
+   "name": "Faisal Rahman",
+   "phone": "01700-000036",
+   "home": {
+    "lat": 23.80886,
+    "lng": 90.37606,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "352914085486435",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-07-28",
+    "gdNumber": "DEMO-MIRP-843",
+    "gdDate": "2026-07-30",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U037",
+   "name": "Rubel Mia",
+   "phone": "01700-000037",
+   "home": {
+    "lat": 25.75773,
+    "lng": 89.25872,
+    "thana": "rangpur"
+   },
+   "device": {
+    "imei": "869347057555216",
+    "brand": "Vivo",
+    "model": "Y27"
+   },
+   "report": null
+  },
+  {
+   "id": "U038",
+   "name": "Mim Mia",
+   "phone": "01700-000038",
+   "home": {
+    "lat": 23.81803,
+    "lng": 90.36519,
+    "thana": "pallabi"
+   },
+   "device": {
+    "imei": "351132101930739",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": null
+  },
+  {
+   "id": "U039",
+   "name": "Shakil Das",
+   "phone": "01700-000039",
+   "home": {
+    "lat": 23.73577,
+    "lng": 90.41814,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "357409092855685",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": null
+  },
+  {
+   "id": "U040",
+   "name": "Tanvir Talukder",
+   "phone": "01700-000040",
+   "home": {
+    "lat": 23.79824,
+    "lng": 90.37961,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "864521059004424",
+    "brand": "Xiaomi",
+    "model": "Redmi Note 13"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-08-19",
+    "gdNumber": "DEMO-MIRP-231",
+    "gdDate": "2026-08-22",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U041",
+   "name": "Sabbir Uddin",
+   "phone": "01700-000041",
+   "home": {
+    "lat": 23.80725,
+    "lng": 90.37781,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "351132109780433",
+    "brand": "Xiaomi",
+    "model": "Redmi Note 13"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-11-04",
+    "gdNumber": "DEMO-MIRP-796",
+    "gdDate": "2026-11-07",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U042",
+   "name": "Lamia Mia",
+   "phone": "01700-000042",
+   "home": {
+    "lat": 23.80279,
+    "lng": 90.35717,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "357409090015944",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-09-12",
+    "gdNumber": "DEMO-MIRP-989",
+    "gdDate": "2026-09-12",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U043",
+   "name": "Sabbir Khan",
+   "phone": "01700-000043",
+   "home": {
+    "lat": 23.74513,
+    "lng": 90.37092,
+    "thana": "dhanmondi"
+   },
+   "device": {
+    "imei": "357409093528661",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": null
+  },
+  {
+   "id": "U044",
+   "name": "Lamia Begum",
+   "phone": "01700-000044",
+   "home": {
+    "lat": 23.80016,
+    "lng": 90.38793,
+    "thana": "kafrul"
+   },
+   "device": {
+    "imei": "357409091331159",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-10-26",
+    "gdNumber": "DEMO-KAFR-276",
+    "gdDate": "2026-10-27",
+    "thana": "kafrul"
+   }
+  },
+  {
+   "id": "U045",
+   "name": "Shabnam Ahmed",
+   "phone": "01700-000045",
+   "home": {
+    "lat": 23.7105,
+    "lng": 90.41628,
+    "thana": "kotwali-dhk"
+   },
+   "device": {
+    "imei": "864521054456074",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-07-31",
+    "gdNumber": "DEMO-KOTW-599",
+    "gdDate": "2026-08-01",
+    "thana": "kotwali-dhk"
+   }
+  },
+  {
+   "id": "U046",
+   "name": "Tasnim Chowdhury",
+   "phone": "01700-000046",
+   "home": {
+    "lat": 23.88622,
+    "lng": 90.39089,
+    "thana": "uttara-e"
+   },
+   "device": {
+    "imei": "351132109908547",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-09-17",
+    "gdNumber": "DEMO-UTTA-659",
+    "gdDate": "2026-09-17",
+    "thana": "uttara-e"
+   }
+  },
+  {
+   "id": "U047",
+   "name": "Farhana Sarker",
+   "phone": "01700-000047",
+   "home": {
+    "lat": 22.34903,
+    "lng": 91.83672,
+    "thana": "ctg-kotwali"
+   },
+   "device": {
+    "imei": "354023118791692",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-09-07",
+    "gdNumber": "DEMO-CTG-256",
+    "gdDate": "2026-09-09",
+    "thana": "ctg-kotwali"
+   }
+  },
+  {
+   "id": "U048",
+   "name": "Farhana Islam",
+   "phone": "01700-000048",
+   "home": {
+    "lat": 23.81248,
+    "lng": 90.37706,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "358294060019814",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "pending",
+    "type": "lost",
+    "incidentDate": "2026-10-04",
+    "gdNumber": "DEMO-MIRP-414",
+    "gdDate": "2026-10-07",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U049",
+   "name": "Masud Talukder",
+   "phone": "01700-000049",
+   "home": {
+    "lat": 23.78648,
+    "lng": 90.40022,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "351132103856072",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": null
+  },
+  {
+   "id": "U050",
+   "name": "Jannat Sarker",
+   "phone": "01700-000050",
+   "home": {
+    "lat": 23.82571,
+    "lng": 90.37183,
+    "thana": "pallabi"
+   },
+   "device": {
+    "imei": "357409098073606",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-10-09",
+    "gdNumber": "DEMO-PALL-981",
+    "gdDate": "2026-10-11",
+    "thana": "pallabi"
+   }
+  },
+  {
+   "id": "U051",
+   "name": "Habib Ahmed",
+   "phone": "01700-000051",
+   "home": {
+    "lat": 23.78232,
+    "lng": 90.39988,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "864521058195397",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": null
+  },
+  {
+   "id": "U052",
+   "name": "Farhana Das",
+   "phone": "01700-000052",
+   "home": {
+    "lat": 23.75959,
+    "lng": 90.40289,
+    "thana": "tejgaon"
+   },
+   "device": {
+    "imei": "351132100330428",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": null
+  },
+  {
+   "id": "U053",
+   "name": "Shirin Ahmed",
+   "phone": "01700-000053",
+   "home": {
+    "lat": 23.87813,
+    "lng": 90.38983,
+    "thana": "uttara-e"
+   },
+   "device": {
+    "imei": "354023117805782",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-07-23",
+    "gdNumber": "DEMO-UTTA-766",
+    "gdDate": "2026-07-26",
+    "thana": "uttara-e"
+   }
+  },
+  {
+   "id": "U054",
+   "name": "Nasrin Hossain",
+   "phone": "01700-000054",
+   "home": {
+    "lat": 23.86561,
+    "lng": 90.38432,
+    "thana": "uttara-w"
+   },
+   "device": {
+    "imei": "352914080490747",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": null
+  },
+  {
+   "id": "U055",
+   "name": "Rubel Sarker",
+   "phone": "01700-000055",
+   "home": {
+    "lat": 23.73043,
+    "lng": 90.4073,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "352914087085383",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "pending",
+    "type": "lost",
+    "incidentDate": "2026-11-11",
+    "gdNumber": "DEMO-MOTI-523",
+    "gdDate": "2026-11-14",
+    "thana": "motijheel"
+   }
+  },
+  {
+   "id": "U056",
+   "name": "Ashik Islam",
+   "phone": "01700-000056",
+   "home": {
+    "lat": 23.72769,
+    "lng": 90.42071,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "352914082838562",
+    "brand": "Xiaomi",
+    "model": "Redmi Note 13"
+   },
+   "report": null
+  },
+  {
+   "id": "U057",
+   "name": "Rima Hossain",
+   "phone": "01700-000057",
+   "home": {
+    "lat": 23.79912,
+    "lng": 90.3697,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "864521059837252",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "lost",
+    "incidentDate": "2026-10-29",
+    "gdNumber": "DEMO-MIRP-933",
+    "gdDate": "2026-11-01",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U058",
+   "name": "Kamal Uddin",
+   "phone": "01700-000058",
+   "home": {
+    "lat": 23.86871,
+    "lng": 90.39805,
+    "thana": "uttara-e"
+   },
+   "device": {
+    "imei": "869347058519047",
+    "brand": "Vivo",
+    "model": "Y27"
+   },
+   "report": null
+  },
+  {
+   "id": "U059",
+   "name": "Nasrin Sarker",
+   "phone": "01700-000059",
+   "home": {
+    "lat": 23.79765,
+    "lng": 90.40996,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "864521054800529",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": null
+  },
+  {
+   "id": "U060",
+   "name": "Sabbir Sarker",
+   "phone": "01700-000060",
+   "home": {
+    "lat": 23.78797,
+    "lng": 90.40559,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "357409091120982",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-10-14",
+    "gdNumber": "DEMO-GULS-554",
+    "gdDate": "2026-10-16",
+    "thana": "gulshan"
+   }
+  },
+  {
+   "id": "U061",
+   "name": "Nasrin Ahmed",
+   "phone": "01700-000061",
+   "home": {
+    "lat": 24.86188,
+    "lng": 89.36853,
+    "thana": "bogura"
+   },
+   "device": {
+    "imei": "354023111357160",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-09-20",
+    "gdNumber": "DEMO-BOGU-356",
+    "gdDate": "2026-09-23",
+    "thana": "bogura"
+   }
+  },
+  {
+   "id": "U062",
+   "name": "Nayeem Roy",
+   "phone": "01700-000062",
+   "home": {
+    "lat": 23.90173,
+    "lng": 90.39507,
+    "thana": "tongi"
+   },
+   "device": {
+    "imei": "864521051980332",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-08-10",
+    "gdNumber": "DEMO-TONG-330",
+    "gdDate": "2026-08-12",
+    "thana": "tongi"
+   }
+  },
+  {
+   "id": "U063",
+   "name": "Shabnam Islam",
+   "phone": "01700-000063",
+   "home": {
+    "lat": 23.81679,
+    "lng": 90.36942,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "869347058639845",
+    "brand": "Vivo",
+    "model": "Y27"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-09-28",
+    "gdNumber": "DEMO-MIRP-455",
+    "gdDate": "2026-10-01",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U064",
+   "name": "Karim Talukder",
+   "phone": "01700-000064",
+   "home": {
+    "lat": 23.80418,
+    "lng": 90.41107,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "352914084269279",
+    "brand": "Vivo",
+    "model": "Y27"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-08-20",
+    "gdNumber": "DEMO-GULS-726",
+    "gdDate": "2026-08-22",
+    "thana": "gulshan"
+   }
+  },
+  {
+   "id": "U065",
+   "name": "Rubel Chowdhury",
+   "phone": "01700-000065",
+   "home": {
+    "lat": 23.89014,
+    "lng": 90.40796,
+    "thana": "tongi"
+   },
+   "device": {
+    "imei": "358294066388494",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-10-02",
+    "gdNumber": "DEMO-TONG-638",
+    "gdDate": "2026-10-03",
+    "thana": "tongi"
+   }
+  },
+  {
+   "id": "U066",
+   "name": "Jamal Sarker",
+   "phone": "01700-000066",
+   "home": {
+    "lat": 23.87267,
+    "lng": 90.3622,
+    "thana": "turag"
+   },
+   "device": {
+    "imei": "352914088965013",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "stolen",
+    "incidentDate": "2026-08-28",
+    "gdNumber": "DEMO-TURA-584",
+    "gdDate": "2026-08-29",
+    "thana": "turag"
+   }
+  },
+  {
+   "id": "U067",
+   "name": "Nusrat Mia",
+   "phone": "01700-000067",
+   "home": {
+    "lat": 23.74243,
+    "lng": 90.37458,
+    "thana": "dhanmondi"
+   },
+   "device": {
+    "imei": "354023111361790",
+    "brand": "Samsung",
+    "model": "Galaxy A34"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-07-26",
+    "gdNumber": "DEMO-DHAN-526",
+    "gdDate": "2026-07-27",
+    "thana": "dhanmondi"
+   }
+  },
+  {
+   "id": "U068",
+   "name": "Imran Sheikh",
+   "phone": "01700-000068",
+   "home": {
+    "lat": 23.78958,
+    "lng": 90.42741,
+    "thana": "badda"
+   },
+   "device": {
+    "imei": "869347052761132",
+    "brand": "Samsung",
+    "model": "Galaxy A34"
+   },
+   "report": null
+  },
+  {
+   "id": "U069",
+   "name": "Imran Hossain",
+   "phone": "01700-000069",
+   "home": {
+    "lat": 23.76439,
+    "lng": 90.34964,
+    "thana": "mohammadpur"
+   },
+   "device": {
+    "imei": "352914082771862",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-11-13",
+    "gdNumber": "DEMO-MOHA-533",
+    "gdDate": "2026-11-13",
+    "thana": "mohammadpur"
+   }
+  },
+  {
+   "id": "U070",
+   "name": "Jannat Chowdhury",
+   "phone": "01700-000070",
+   "home": {
+    "lat": 23.75121,
+    "lng": 90.37478,
+    "thana": "dhanmondi"
+   },
+   "device": {
+    "imei": "354023110626144",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "lost",
+    "incidentDate": "2026-09-22",
+    "gdNumber": "DEMO-DHAN-458",
+    "gdDate": "2026-09-23",
+    "thana": "dhanmondi"
+   }
+  },
+  {
+   "id": "U071",
+   "name": "Afsana Das",
+   "phone": "01700-000071",
+   "home": {
+    "lat": 23.88803,
+    "lng": 90.35999,
+    "thana": "turag"
+   },
+   "device": {
+    "imei": "358294066135168",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "stolen",
+    "incidentDate": "2026-08-09",
+    "gdNumber": "DEMO-TURA-426",
+    "gdDate": "2026-08-12",
+    "thana": "turag"
+   }
+  },
+  {
+   "id": "U072",
+   "name": "Nayeem Khan",
+   "phone": "01700-000072",
+   "home": {
+    "lat": 22.36404,
+    "lng": 91.79904,
+    "thana": "pahartali"
+   },
+   "device": {
+    "imei": "864521058640897",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-09-24",
+    "gdNumber": "DEMO-PAHA-312",
+    "gdDate": "2026-09-27",
+    "thana": "pahartali"
+   }
+  },
+  {
+   "id": "U073",
+   "name": "Nayeem Rahman",
+   "phone": "01700-000073",
+   "home": {
+    "lat": 23.803,
+    "lng": 90.36414,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "354023119303992",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": {
+    "status": "pending",
+    "type": "lost",
+    "incidentDate": "2026-07-21",
+    "gdNumber": "DEMO-MIRP-776",
+    "gdDate": "2026-07-23",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U074",
+   "name": "Masud Sarker",
+   "phone": "01700-000074",
+   "home": {
+    "lat": 23.75606,
+    "lng": 90.38135,
+    "thana": "tejgaon"
+   },
+   "device": {
+    "imei": "354023115679593",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-10-01",
+    "gdNumber": "DEMO-TEJG-853",
+    "gdDate": "2026-10-03",
+    "thana": "tejgaon"
+   }
+  },
+  {
+   "id": "U075",
+   "name": "Rahim Chowdhury",
+   "phone": "01700-000075",
+   "home": {
+    "lat": 23.63084,
+    "lng": 90.49079,
+    "thana": "narayanganj"
+   },
+   "device": {
+    "imei": "357409090904881",
+    "brand": "Apple",
+    "model": "iPhone 13"
+   },
+   "report": null
+  },
+  {
+   "id": "U076",
+   "name": "Mou Sheikh",
+   "phone": "01700-000076",
+   "home": {
+    "lat": 23.77284,
+    "lng": 90.43111,
+    "thana": "badda"
+   },
+   "device": {
+    "imei": "358294060330138",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": null
+  },
+  {
+   "id": "U077",
+   "name": "Tareq Begum",
+   "phone": "01700-000077",
+   "home": {
+    "lat": 24.36827,
+    "lng": 88.5896,
+    "thana": "rajshahi"
+   },
+   "device": {
+    "imei": "356789124216316",
+    "brand": "Samsung",
+    "model": "Galaxy A34"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-11-02",
+    "gdNumber": "DEMO-RAJS-703",
+    "gdDate": "2026-11-05",
+    "thana": "rajshahi"
+   }
+  },
+  {
+   "id": "U078",
+   "name": "Tareq Talukder",
+   "phone": "01700-000078",
+   "home": {
+    "lat": 23.87695,
+    "lng": 90.36159,
+    "thana": "turag"
+   },
+   "device": {
+    "imei": "358294066587301",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": {
+    "status": "pending",
+    "type": "lost",
+    "incidentDate": "2026-08-26",
+    "gdNumber": "DEMO-TURA-721",
+    "gdDate": "2026-08-29",
+    "thana": "turag"
+   }
+  },
+  {
+   "id": "U079",
+   "name": "Afsana Akter",
+   "phone": "01700-000079",
+   "home": {
+    "lat": 23.8509,
+    "lng": 90.27782,
+    "thana": "savar"
+   },
+   "device": {
+    "imei": "357409092041260",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-09-17",
+    "gdNumber": "DEMO-SAVA-310",
+    "gdDate": "2026-09-19",
+    "thana": "savar"
+   }
+  },
+  {
+   "id": "U080",
+   "name": "Nayeem Ahmed",
+   "phone": "01700-000080",
+   "home": {
+    "lat": 23.81548,
+    "lng": 90.35674,
+    "thana": "mirpur"
+   },
+   "device": {
+    "imei": "352914087615619",
+    "brand": "Samsung",
+    "model": "Galaxy A34"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-09-03",
+    "gdNumber": "DEMO-MIRP-383",
+    "gdDate": "2026-09-04",
+    "thana": "mirpur"
+   }
+  },
+  {
+   "id": "U081",
+   "name": "Mou Mia",
+   "phone": "01700-000081",
+   "home": {
+    "lat": 23.83188,
+    "lng": 90.37387,
+    "thana": "pallabi"
+   },
+   "device": {
+    "imei": "354023118137854",
+    "brand": "Oppo",
+    "model": "A58"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-10-25",
+    "gdNumber": "DEMO-PALL-298",
+    "gdDate": "2026-10-27",
+    "thana": "pallabi"
+   }
+  },
+  {
+   "id": "U082",
+   "name": "Afsana Uddin",
+   "phone": "01700-000082",
+   "home": {
+    "lat": 23.71983,
+    "lng": 90.43729,
+    "thana": "jatrabari"
+   },
+   "device": {
+    "imei": "869347053325713",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-08-28",
+    "gdNumber": "DEMO-JATR-917",
+    "gdDate": "2026-08-28",
+    "thana": "jatrabari"
+   }
+  },
+  {
+   "id": "U083",
+   "name": "Shirin Khan",
+   "phone": "01700-000083",
+   "home": {
+    "lat": 24.75132,
+    "lng": 90.41426,
+    "thana": "mymensingh"
+   },
+   "device": {
+    "imei": "358294067042470",
+    "brand": "Tecno",
+    "model": "Spark 20"
+   },
+   "report": null
+  },
+  {
+   "id": "U084",
+   "name": "Mou Hossain",
+   "phone": "01700-000084",
+   "home": {
+    "lat": 22.71231,
+    "lng": 90.37485,
+    "thana": "barishal"
+   },
+   "device": {
+    "imei": "351132101754428",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-08-01",
+    "gdNumber": "DEMO-BARI-169",
+    "gdDate": "2026-08-03",
+    "thana": "barishal"
+   }
+  },
+  {
+   "id": "U085",
+   "name": "Tasnim Uddin",
+   "phone": "01700-000085",
+   "home": {
+    "lat": 23.88407,
+    "lng": 90.41149,
+    "thana": "tongi"
+   },
+   "device": {
+    "imei": "356789120530512",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": {
+    "status": "verified",
+    "type": "stolen",
+    "incidentDate": "2026-07-31",
+    "gdNumber": "DEMO-TONG-799",
+    "gdDate": "2026-08-02",
+    "thana": "tongi"
+   }
+  },
+  {
+   "id": "U086",
+   "name": "Karim Chowdhury",
+   "phone": "01700-000086",
+   "home": {
+    "lat": 23.734,
+    "lng": 90.4113,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "357409097605531",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-08-26",
+    "gdNumber": "DEMO-MOTI-916",
+    "gdDate": "2026-08-29",
+    "thana": "motijheel"
+   }
+  },
+  {
+   "id": "U087",
+   "name": "Rahim Akter",
+   "phone": "01700-000087",
+   "home": {
+    "lat": 23.72389,
+    "lng": 90.42717,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "356789129072763",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": null
+  },
+  {
+   "id": "U088",
+   "name": "Shakil Hossain",
+   "phone": "01700-000088",
+   "home": {
+    "lat": 22.36091,
+    "lng": 91.80576,
+    "thana": "pahartali"
+   },
+   "device": {
+    "imei": "351132103343709",
+    "brand": "Xiaomi",
+    "model": "Redmi 12"
+   },
+   "report": null
+  },
+  {
+   "id": "U089",
+   "name": "Shabnam Sheikh",
+   "phone": "01700-000089",
+   "home": {
+    "lat": 23.72787,
+    "lng": 90.42491,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "864521053942462",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": null
+  },
+  {
+   "id": "U090",
+   "name": "Shabnam Akter",
+   "phone": "01700-000090",
+   "home": {
+    "lat": 23.73953,
+    "lng": 90.42868,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "352914089899740",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": null
+  },
+  {
+   "id": "U091",
+   "name": "Arif Mia",
+   "phone": "01700-000091",
+   "home": {
+    "lat": 23.79782,
+    "lng": 90.40121,
+    "thana": "gulshan"
+   },
+   "device": {
+    "imei": "352914084217237",
+    "brand": "Samsung",
+    "model": "Galaxy A34"
+   },
+   "report": {
+    "status": "pending",
+    "type": "stolen",
+    "incidentDate": "2026-10-07",
+    "gdNumber": "DEMO-GULS-577",
+    "gdDate": "2026-10-10",
+    "thana": "gulshan"
+   }
+  },
+  {
+   "id": "U092",
+   "name": "Lamia Sheikh",
+   "phone": "01700-000092",
+   "home": {
+    "lat": 23.88833,
+    "lng": 90.37027,
+    "thana": "turag"
+   },
+   "device": {
+    "imei": "354023110475161",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": null
+  },
+  {
+   "id": "U093",
+   "name": "Imran Talukder",
+   "phone": "01700-000093",
+   "home": {
+    "lat": 23.89744,
+    "lng": 90.40994,
+    "thana": "tongi"
+   },
+   "device": {
+    "imei": "358294061082357",
+    "brand": "Infinix",
+    "model": "Hot 40"
+   },
+   "report": null
+  },
+  {
+   "id": "U094",
+   "name": "Nasrin Rahman",
+   "phone": "01700-000094",
+   "home": {
+    "lat": 24.86261,
+    "lng": 89.37602,
+    "thana": "bogura"
+   },
+   "device": {
+    "imei": "358294062947475",
+    "brand": "Samsung",
+    "model": "Galaxy A15"
+   },
+   "report": null
+  },
+  {
+   "id": "U095",
+   "name": "Sadia Islam",
+   "phone": "01700-000095",
+   "home": {
+    "lat": 24.75079,
+    "lng": 90.41342,
+    "thana": "mymensingh"
+   },
+   "device": {
+    "imei": "358294066026193",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-08-19",
+    "gdNumber": "DEMO-MYME-856",
+    "gdDate": "2026-08-19",
+    "thana": "mymensingh"
+   }
+  },
+  {
+   "id": "U096",
+   "name": "Karim Uddin",
+   "phone": "01700-000096",
+   "home": {
+    "lat": 23.88655,
+    "lng": 90.37815,
+    "thana": "uttara-w"
+   },
+   "device": {
+    "imei": "864521050070093",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": {
+    "status": "verified",
+    "type": "lost",
+    "incidentDate": "2026-11-09",
+    "gdNumber": "DEMO-UTTA-870",
+    "gdDate": "2026-11-10",
+    "thana": "uttara-w"
+   }
+  },
+  {
+   "id": "U097",
+   "name": "Karim Chowdhury",
+   "phone": "01700-000097",
+   "home": {
+    "lat": 23.75707,
+    "lng": 90.3592,
+    "thana": "mohammadpur"
+   },
+   "device": {
+    "imei": "356789123048876",
+    "brand": "Realme",
+    "model": "C55"
+   },
+   "report": null
+  },
+  {
+   "id": "U098",
+   "name": "Jamal Roy",
+   "phone": "01700-000098",
+   "home": {
+    "lat": 23.98802,
+    "lng": 90.40898,
+    "thana": "gazipur"
+   },
+   "device": {
+    "imei": "354023114635117",
+    "brand": "Samsung",
+    "model": "Galaxy A34"
+   },
+   "report": null
+  },
+  {
+   "id": "U099",
+   "name": "Karim Roy",
+   "phone": "01700-000099",
+   "home": {
+    "lat": 23.72572,
+    "lng": 90.41583,
+    "thana": "motijheel"
+   },
+   "device": {
+    "imei": "356789123004267",
+    "brand": "Walton",
+    "model": "Primo R9"
+   },
+   "report": null
+  },
+  {
+   "id": "U100",
+   "name": "Imran Chowdhury",
+   "phone": "01700-000100",
+   "home": {
+    "lat": 23.87357,
+    "lng": 90.40127,
+    "thana": "uttara-e"
+   },
+   "device": {
+    "imei": "864521059301267",
+    "brand": "Symphony",
+    "model": "Z60"
+   },
+   "report": {
+    "status": "under_review",
+    "type": "lost",
+    "incidentDate": "2026-11-04",
+    "gdNumber": "DEMO-UTTA-894",
+    "gdDate": "2026-11-07",
+    "thana": "uttara-e"
+   }
+  }
+ ],
+ "samples": {
+  "verified": "356789123456780",
+  "pending": "351132103228082",
+  "review": "357409096804572",
+  "clean": "358294065205996"
+ }
+}

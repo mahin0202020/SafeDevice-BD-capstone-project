@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SafeService BD — Demo Prototype</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="window.__noLeaflet=1"></script>
+<style>
+:root{--navy:#12305a;--navy2:#1d4a8a;--navy-t:#e8eef7;--ink:#1b2430;--mut:#5d6b7c;--bg:#f2f5fa;--card:#fff;--line:#d9e0ea;--side:#fff;
+--red:#b3261e;--red-t:#fdecea;--amber:#8a5200;--amber-t:#fff3dc;--green:#17703f;--green-t:#e6f5ec;--blue:#1f5fbf;--r:12px;--sh:0 1px 2px #0b1f3a14,0 6px 18px #0b1f3a0d}
+[data-theme=dark]{--navy:#9ec1ff;--navy2:#6ea0f0;--navy-t:#1b2a42;--ink:#e6ebf2;--mut:#9aa8bb;--bg:#0e141d;--card:#161e2a;--line:#283446;--side:#121a26;
+--red:#ff8a80;--red-t:#3a1c1b;--amber:#ffc266;--amber-t:#3a2c12;--green:#6fd39a;--green-t:#15301f;--blue:#8db7ff;--sh:0 1px 2px #0006}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",Roboto,sans-serif;color:var(--ink);background:var(--bg);transition:background .3s,color .3s}
+h2{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 10px}
+code{background:var(--navy-t);padding:1px 5px;border-radius:4px;font-size:12px}
+/* ---- top bar ---- */
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(100deg,#0e2a52,#1d4a8a);color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #0b1f3a33}
+header.top h1{font-size:18px;margin:0;display:flex;align-items:center;gap:8px}
+header.top h1 small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.logo{width:32px;height:32px;border-radius:9px;background:#fff;color:#12305a;display:grid;place-items:center;font-size:18px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.demo-pill{background:#ffd666;color:#4a3300}
+.ib{background:#ffffff1f;color:#fff;border:1px solid #ffffff44;border-radius:9px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;position:relative;transition:background .2s,transform .15s}
+.ib:hover{background:#ffffff38}.ib:active{transform:scale(.95)}
+.ib .cnt{position:absolute;top:-6px;right:-6px;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;font-weight:700}
+.uchip{font-size:13px;display:flex;align-items:center;gap:6px}
+.uchip b{font-weight:700}
+.rolebadge{background:#ffffff2e;border-radius:6px;padding:1px 7px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+/* ---- layout ---- */
+#app{display:none}
+.layout{display:grid;grid-template-columns:228px 1fr;min-height:calc(100vh - 56px)}
+aside{background:var(--side);border-right:1px solid var(--line);padding:12px 10px;position:sticky;top:56px;align-self:start;height:calc(100vh - 56px);overflow:auto}
+aside button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer;text-align:left;margin-bottom:2px;transition:background .18s,color .18s,transform .15s}
+aside button:hover{background:var(--navy-t);color:var(--navy);transform:translateX(2px)}
+aside button[aria-selected=true]{background:var(--navy);color:#fff}
+[data-theme=dark] aside button[aria-selected=true]{color:#0e141d}
+aside .ico{width:22px;text-align:center}
+aside .nb{margin-left:auto;background:#e5484d;color:#fff;border-radius:99px;font-size:11px;padding:0 7px;min-width:20px;text-align:center}
+aside .sep{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:12px 12px 4px}
+main{padding:18px;max-width:1100px;width:100%}
+section[hidden]{display:none}
+section.tab{animation:fadeUp .35s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.96)}60%{transform:scale(1.01)}100%{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 #b3261e66}100%{box-shadow:0 0 0 16px #b3261e00}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px;box-shadow:var(--sh);animation:fadeUp .35s ease both}
+label{display:block;font-weight:600;font-size:13px}
+input,select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid #b8c3d2;border-radius:9px;font:inherit;background:var(--card);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{border-color:#3a475a}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px #1f5fbf33}
+button:focus-visible{outline:3px solid #1f5fbf66;outline-offset:1px}
+textarea{min-height:70px;resize:vertical}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.btn{background:linear-gradient(135deg,var(--navy2),#12305a);color:#fff;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,opacity .2s;box-shadow:0 3px 10px #12305a33}
+[data-theme=dark] .btn{color:#0e141d;background:linear-gradient(135deg,#9ec1ff,#6ea0f0)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px #12305a44}.btn:active{transform:scale(.97)}
+.btn.sec{background:var(--navy-t);color:var(--navy);box-shadow:none}
+.btn.ok{background:linear-gradient(135deg,#1f9d5c,#17703f);color:#fff}
+.btn.no{background:linear-gradient(135deg,#d4423a,#b3261e);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.sm{padding:6px 11px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 200px}.row>.btn{flex:0 0 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--navy);transition:background .15s,transform .15s}
+.chip:hover{background:var(--navy-t);transform:translateY(-1px)}
+.res{border-left:5px solid;border-radius:10px;padding:14px;margin-top:14px;animation:pop .4s ease both}
+.res.red{border-color:var(--red);background:var(--red-t);animation:pop .4s ease both,ring 1.4s ease-out 2}
+.res.amber{border-color:var(--amber);background:var(--amber-t)}.res.green{border-color:var(--green);background:var(--green-t)}.res.blue{border-color:var(--navy);background:var(--navy-t)}
+.res h3{margin:0;font-size:17px}
+.ok{color:var(--green);font-weight:700}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0;font-size:14px}.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+.stn{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px;margin-top:12px}
+.stn h4{margin:0 0 6px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.note{font-size:12px;color:var(--mut);font-style:italic;margin-top:10px}
+.info{background:var(--navy-t);border-left:4px solid var(--navy2);border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0}
+.warn{background:var(--amber-t);color:var(--amber);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+.err{background:var(--red-t);color:var(--red);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:14px;animation:pop .3s}
+.map{height:380px;border-radius:9px;border:1px solid var(--line);background:#eef2f7;overflow:hidden}.map svg{width:100%;height:100%;display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh);animation:fadeUp .4s ease both;transition:transform .2s}
+.tile:hover{transform:translateY(-3px)}
+.tile b{display:block;font-size:28px;color:var(--navy);line-height:1.1}.tile span{font-size:12px;color:var(--mut)}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:150px 1fr 100px;gap:8px;align-items:center;font-size:13px}
+.bar .t{height:16px;background:var(--navy-t);border-radius:5px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar .n{text-align:right;color:var(--mut)}
+.badge{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-high{background:var(--red-t);color:var(--red)}.b-med{background:var(--amber-t);color:var(--amber)}.b-low{background:var(--green-t);color:var(--green)}.b-none{background:var(--navy-t);color:var(--navy)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:8px 0}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--navy-t);position:sticky;top:0;color:var(--ink)}
+tbody tr{transition:background .15s}tbody tr:hover{background:var(--navy-t)}
+tr.newrow{animation:slideIn .5s ease}
+.scroll{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:9px}
+.insight{background:var(--navy-t);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+a{color:var(--blue)}
+/* ---- auth ---- */
+#auth{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 20% 10%,#2a5fae 0,#0e2a52 55%,#081a36 100%);overflow:auto}
+.authbox{width:100%;max-width:430px;background:var(--card);border-radius:16px;padding:24px;box-shadow:0 20px 60px #0008;animation:pop .5s ease both}
+.authbox h1{margin:0;color:var(--navy);font-size:22px}
+.tabs2{display:flex;background:var(--navy-t);border-radius:10px;padding:3px;margin:14px 0}
+.tabs2 button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-weight:700;color:var(--mut);cursor:pointer;transition:all .2s}
+.tabs2 button[aria-selected=true]{background:var(--card);color:var(--navy);box-shadow:var(--sh)}
+.authbox .grid{gap:10px}
+.quick{display:flex;gap:8px;margin-top:12px}.quick button{flex:1}
+/* ---- stepper ---- */
+.steps{display:flex;gap:0;margin:14px 0 6px;flex-wrap:wrap}
+.step{flex:1 1 110px;text-align:center;font-size:12px;color:var(--mut);position:relative;padding-top:30px}
+.step::before{content:"";position:absolute;top:13px;left:-50%;width:100%;height:3px;background:var(--line);z-index:0}
+.step:first-child::before{display:none}
+.step i{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--line);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;z-index:1;transition:all .4s}
+.step.done i{background:var(--green)}.step.done::before{background:var(--green)}
+.step.now i{background:var(--blue);animation:ring 1.4s ease-out infinite;box-shadow:0 0 0 0 #1f5fbf66}
+.step.fail i{background:var(--red)}.step.fail::before{background:var(--red)}
+.step.done,.step.now,.step.fail{color:var(--ink);font-weight:600}
+.rep{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card);animation:fadeUp .35s ease both;transition:box-shadow .2s}
+.rep:hover{box-shadow:var(--sh)}
+.rep .h{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.flag{font-size:13px;margin:3px 0;padding-left:18px;position:relative}
+.flag::before{position:absolute;left:0;content:"•"}
+.flag.inf{color:var(--mut)}.flag.bad{color:var(--red)}.flag.warn{color:var(--amber)}.flag.good{color:var(--green)}
+.meter{height:8px;background:var(--navy-t);border-radius:99px;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.scr{display:grid;gap:6px;margin:12px 0}
+.scr div{display:flex;gap:10px;align-items:center;font-size:14px;opacity:.35;transition:opacity .3s}
+.scr div.on{opacity:1}
+.scr .sp{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--blue);border-radius:50%;animation:spin .7s linear infinite}
+.scr .ck{width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:11px}
+.scr .wt{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+/* ---- switch ---- */
+.sw{position:relative;display:inline-block;width:50px;height:28px}.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#9aa8bb;border-radius:99px;cursor:pointer;transition:.3s}
+.sw span::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.3s}
+.sw input:checked+span{background:var(--green)}.sw input:checked+span::before{transform:translateX(22px)}
+/* ---- misc ---- */
+#toasts{position:fixed;right:14px;bottom:14px;z-index:80;display:grid;gap:8px}
+.toast{background:#12305a;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 8px 24px #0006;animation:slideIn .35s ease;max-width:320px}
+.toast.good{background:#17703f}.toast.bad{background:#b3261e}
+#notePanel{position:absolute;right:14px;top:54px;width:min(340px,92vw);max-height:60vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0005;z-index:40;animation:pop .25s}
+#notePanel .n{padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px}#notePanel .n.un{background:var(--navy-t)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;cursor:pointer;transition:background .2s}
+.check:hover{background:var(--navy-t)}.check input{width:auto;margin-top:3px}
+.hero{background:linear-gradient(120deg,#12305a,#2a6bc9);color:#fff;border-radius:14px;padding:20px;margin-bottom:16px;animation:fadeUp .4s ease both}
+.hero h2{color:#fff;font-size:22px}.hero p{margin:4px 0 12px;opacity:.9}
+.hero .btn{background:#fff;color:#12305a}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px}aside button{width:auto;white-space:nowrap}aside .sep{display:none}main{padding:12px}header.top h1 small{display:none}.bar{grid-template-columns:100px 1fr 70px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header.top,aside,.btn,#toasts{display:none!important}.layout{display:block}}
+</style>
+</head>
+<body>
+
+<!-- ============ AUTH ============ -->
+<div id="auth">
+  <div class="authbox">
+    <h1>🛡️ SafeService BD</h1>
+    <p class="sub">Lost/stolen phone IMEI checker — working prototype. <span class="pill demo-pill">DEMO · fictional data</span></p>
+    <div class="tabs2" role="tablist"><button role="tab" id="tLogin" aria-selected="true">Log in</button><button role="tab" id="tReg" aria-selected="false">Create account</button></div>
+    <form id="loginForm" class="grid" novalidate>
+      <label>Phone number or username<input id="lId" autocomplete="username" placeholder="01XXX-XXXXXX"></label>
+      <label>Password<input id="lPass" type="password" autocomplete="current-password" placeholder="Password"></label>
+      <button class="btn" type="submit">Log in</button>
+    </form>
+    <form id="regForm" class="grid" hidden novalidate>
+      <label>Full name<input id="rName" autocomplete="name" placeholder="Your name"></label>
+      <label>Phone number<input id="rPhone" autocomplete="tel" inputmode="tel" placeholder="01XXX-XXXXXX"></label>
+      <label>Password (min 6)<input id="rPass" type="password" autocomplete="new-password"></label>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+    <div id="authErr"></div>
+    <div class="quick"><button class="btn sec sm" id="qUser" type="button">Try as demo user</button><button class="btn sec sm" id="qAdmin" type="button">Try as demo admin</button></div>
+    <p class="note">Demo login only: accounts are saved in this browser, not on a server. Demo user <code>01700-000000</code> / <code>demo123</code> · Admin <code>admin</code> / <code>admin123</code>.</p>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+<header class="top">
+  <h1><span class="logo">🛡️</span><span>SafeService BD<small>Lost/stolen phone IMEI checker</small></span></h1>
+  <div class="tools">
+    <span class="pill demo-pill">DEMO · fictional data</span>
+    <button class="ib" id="bell" aria-label="Notifications">🔔<span class="cnt" id="bellCnt" hidden>0</span></button>
+    <button class="ib" id="themeBtn" aria-label="Toggle dark mode">🌓</button>
+    <span class="uchip"><span id="uName"></span> <span class="rolebadge" id="uRole"></span></span>
+    <button class="ib" id="logout">Log out</button>
+  </div>
+</header>
+<div id="notePanel" hidden></div>
+<div class="layout">
+<aside id="side" aria-label="Main navigation"></aside>
+<main>
+
+<section class="tab" id="tab-home" hidden><div id="homeBody"></div></section>
+
+<!-- CHECKER -->
+<section class="tab" id="tab-check" hidden>
+  <div class="card">
+    <h2>🔍 Check an IMEI</h2>
+    <p class="sub">Dial *#06# on the phone to see its 15-digit IMEI. Your name, phone and location are recorded in the admin activity log for every check.</p>
+    <div class="grid g2">
+      <div><label>Checking as</label><div id="whoAmI" style="margin-top:8px;font-weight:600"></div></div>
+      <label>Your location<select id="meArea"><option value="gps">📍 Detect automatically (GPS)</option></select></label>
+    </div>
+    <p class="sub" id="locStatus" style="margin-top:8px">Location: not detected yet.</p>
+    <form id="imeiForm" class="row" novalidate>
+      <label>IMEI number<input id="imei" inputmode="numeric" maxlength="20" placeholder="15 digits"></label>
+      <button class="btn" id="checkBtn" type="submit">Check IMEI</button>
+    </form>
+    <div class="chips" id="sampleChips" aria-label="Sample IMEIs"></div>
+    <div class="sub" style="margin-top:6px">Sample IMEIs are fictional. They are Luhn-valid but belong to no real phone.</div>
+    <div id="result" role="status" aria-live="polite"></div>
+  </div>
+  <div class="card" id="checkMapCard" hidden>
+    <h2>📍 Where is it?</h2>
+    <p class="sub">GD-linked police station and your location. The nearest station to you is listed below the map.</p>
+    <div class="map" id="mapCheck"></div>
+    <div id="nearAfterCheck" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section class="tab" id="tab-report" hidden>
+  <div class="card">
+    <h2>📝 Report a lost or stolen phone</h2>
+    <p class="sub">Fill in the details and attach your Online GD copy. The GD document is screened automatically, then an admin makes the final decision.</p>
+    <form id="repForm" class="grid" novalidate>
+      <div class="grid g3">
+        <label>IMEI<input id="rImei" inputmode="numeric" maxlength="20" placeholder="15 digits"></label>
+        <label>Brand<input id="rBrand" list="brands" placeholder="e.g. Samsung"><datalist id="brands"><option>Samsung<option>Xiaomi<option>Apple<option>Walton<option>Symphony<option>Realme<option>Oppo<option>Vivo<option>Infinix<option>Tecno</datalist></label>
+        <label>Model<input id="rModel" placeholder="e.g. Galaxy A15"></label>
+      </div>
+      <div class="grid g3">
+        <label>Lost or stolen?<select id="rType"><option value="lost">Lost</option><option value="stolen">Stolen</option></select></label>
+        <label>Incident date<input id="rInc" type="date"></label>
+        <label>Police station (thana)<select id="rThana"></select></label>
+      </div>
+      <div class="grid g3">
+        <label>GD number<input id="rGd" placeholder="e.g. DEMO-TURAG-125"></label>
+        <label>GD date<input id="rGdDate" type="date"></label>
+        <label>GD copy (PDF / PNG / JPG, max 5 MB)<input id="rFile" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"></label>
+      </div>
+      <label>What happened? (optional)<textarea id="rDetails" placeholder="Where and when the phone was lost/stolen"></textarea></label>
+      <div class="chips"><button type="button" class="chip" id="fillReg">Fill sample: GD that exists in the GD system</button><button type="button" class="chip" id="fillNew">Fill sample: GD not in the GD system</button></div>
+      <div class="info"><b>🔗 GD system connection.</b> When SafeService BD is connected to the online GD application, the GD number will be matched automatically against the existing GD records and the report will be <b>verified instantly</b>, with no manual wait. Until then, every report goes through GD document screening and admin review. <span id="gdState"></span></div>
+      <div><button class="btn" id="repBtn" type="submit">Submit report</button></div>
+    </form>
+    <div id="repErr"></div>
+  </div>
+  <div class="card" id="screenCard" hidden><h2>🧪 GD screening</h2><div id="screenBody"></div></div>
+</section>
+
+<!-- MY REPORTS -->
+<section class="tab" id="tab-mine" hidden>
+  <div class="card"><h2>📄 My reports</h2><p class="sub">Track every report from submission to verification. You can mark a phone as recovered at any time.</p><div id="mineBody"></div></div>
+</section>
+
+<!-- REVIEW -->
+<section class="tab" id="tab-review" hidden>
+  <div class="card"><h2>🛡️ Review queue</h2><p class="sub">Reports that need an admin decision. Screening is a helper signal, not a final verdict.</p><div id="reviewBody"></div></div>
+</section>
+
+<!-- ACTIVITY -->
+<section class="tab" id="tab-activity" hidden>
+  <div class="warn"><b>Admin view (demo).</b> In the real system this page is protected by the Supabase <code>admin</code> role and every view is audit-logged. All people, phones and locations here are fictional or entered in this browser.</div>
+  <div class="card">
+    <h2>👁️ IMEI check activity</h2>
+    <p class="sub">Who checked which IMEI: checker's name, phone and current location at the time of the check. New checks appear here instantly.</p>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Checker</th><th>Phone</th><th>Current location</th><th>IMEI</th><th>Result</th></tr></thead><tbody id="logBody"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sec sm" id="exportLogs" type="button">⬇ Export CSV</button><button class="btn sec sm" id="clearLogs" type="button">Reset to sample log</button></div>
+    <div class="map" id="mapAdmin" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<section class="tab" id="tab-devices" hidden>
+  <div class="card">
+    <h2>📱 Reported devices</h2>
+    <label>Search by name, phone, GD number, area or last 4 of IMEI<input id="adminSearch" placeholder="e.g. Turag, DEMO-TURAG-125, 0789"></label>
+    <div class="scroll" style="margin-top:10px"><table><thead><tr><th>ID</th><th>Reporter</th><th>Phone</th><th>Device</th><th>IMEI</th><th>Status</th><th>GD station</th><th>GD no.</th></tr></thead><tbody id="devBody"></tbody></table></div>
+    <div class="row" style="margin-top:10px"><button class="btn sec sm" id="exportDev" type="button">⬇ Export CSV</button></div>
+  </div>
+</section>
+
+<!-- RISK -->
+<section class="tab" id="tab-risk" hidden>
+  <div class="card">
+    <h2>📊 Which areas have the most lost / stolen phones?</h2>
+    <p class="sub">Built from the 100-person fictional dataset plus new reports. Risk = weighted reports per area (verified 1.0 · under review 0.6 · pending 0.4), compared with the busiest area.</p>
+    <div class="grid g3">
+      <label>Reports to include<select id="fStatus"><option value="all">All reports</option><option value="verified">Verified only</option></select></label>
+      <label>Division<select id="fDiv"><option value="">All Bangladesh</option><option value="__metro">Dhaka city only (zoom)</option></select></label>
+      <label>Type<select id="fType"><option value="">Lost + stolen</option><option value="lost">Lost</option><option value="stolen">Stolen</option></select></label>
+    </div>
+  </div>
+  <div class="tiles" id="riskTiles"></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card"><h2>Top areas</h2><div class="insight" id="insight"></div><div class="bars" id="areaBars"></div>
+      <div class="legend"><span><i class="dot" style="background:#b3261e"></i>High risk (≥ 50% of top area)</span><span><i class="dot" style="background:#d98a00"></i>Medium (25–49%)</span><span><i class="dot" style="background:#2e8b57"></i>Low (&lt; 25%)</span></div></div>
+    <div class="card"><h2>Risk map</h2><p class="sub">Circle size = number of reports. Colour and label = risk level.</p><div class="map" id="mapRisk"></div></div>
+  </div>
+  <div class="card"><h2>By division</h2><div class="bars" id="divBars"></div></div>
+</section>
+
+<!-- NEAREST -->
+<section class="tab" id="tab-near" hidden>
+  <div class="card">
+    <h2>📍 Find the nearest police station (thana)</h2>
+    <p class="sub">Uses your GPS location. If GPS is blocked, pick an area or click on the map. Distances are straight-line estimates, not road distance.</p>
+    <div class="row"><button class="btn" id="nearGps" type="button">📍 Use my location</button><label>…or choose an area<select id="nearArea"><option value="">Select area</option></select></label></div>
+    <div id="nearMsg" class="sub" style="margin-top:8px"></div>
+    <div class="map" id="mapNear" style="margin-top:8px"></div>
+    <div id="nearList" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- GD CONNECT -->
+<section class="tab" id="tab-gdc" hidden>
+  <div class="card">
+    <h2>🔗 GD system connection (simulation)</h2>
+    <p class="sub">The real Online GD application is not connected yet. This switch simulates the planned integration so you can demonstrate it.</p>
+    <div class="row" style="align-items:center"><div style="flex:0 0 auto"><label class="sw"><input type="checkbox" id="gdSwitch"><span></span></label></div><div><b id="gdSwitchLbl"></b></div></div>
+    <div class="info"><b>How it works when connected:</b> a new report's GD number, thana and date are matched against existing GD records. A match with no document problems is <b>verified automatically</b>. No match, a conflict, or a flagged document goes to the admin review queue.</div>
+  </div>
+  <div class="card">
+    <h2>Simulated GD registry</h2><p class="sub">Fictional GD records. A GD number that is already linked to another device counts as a conflict.</p>
+    <div class="scroll"><table><thead><tr><th>GD number</th><th>Police station</th><th>GD date</th><th>Linked device</th></tr></thead><tbody id="regBody"></tbody></table></div>
+    <div class="row" style="margin-top:12px"><label>Look up a GD number<input id="regQ" placeholder="DEMO-GDREG-101"></label><button class="btn" id="regBtn" type="button">Look up</button></div>
+    <div id="regRes"></div>
+  </div>
+</section>
+
+<!-- AUDIT -->
+<section class="tab" id="tab-audit" hidden>
+  <div class="card"><h2>🗂️ Audit log</h2><p class="sub">Every login, report, screening, admin decision and admin view of personal data is recorded here.</p>
+    <div class="scroll"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr></thead><tbody id="auditBody"></tbody></table></div></div>
+</section>
+
+<!-- BUYER -->
+<section class="tab" id="tab-buyer" hidden>
+  <div class="card"><h2>✅ Buying a used phone? Safety checklist</h2><p class="sub">Tick each step. A clean IMEI check alone does not prove a phone is safe.</p>
+    <div class="meter" style="height:12px"><i id="buyBar" style="background:var(--green)"></i></div><p class="sub" id="buyTxt" style="margin-top:6px"></p>
+    <div id="buyList"></div></div>
+</section>
+
+</main>
+</div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+window.DEMO = {"today":"2026-11-17","thanas":[{"id":"turag","name":"Turag","city":"Dhaka","division":"Dhaka","lat":23.879,"lng":90.37,"phone":"+880 1700-000-101"},{"id":"uttara-w","name":"Uttara West","city":"Dhaka","division":"Dhaka","lat":23.8759,"lng":90.3795,"phone":"+880 1700-000-102"},{"id":"uttara-e","name":"Uttara East","city":"Dhaka","division":"Dhaka","lat":23.875,"lng":90.401,"phone":"+880 1700-000-103"},{"id":"mirpur","name":"Mirpur Model","city":"Dhaka","division":"Dhaka","lat":23.8069,"lng":90.3685,"phone":"+880 1700-000-104"},{"id":"pallabi","name":"Pallabi","city":"Dhaka","division":"Dhaka","lat":23.825,"lng":90.365,"phone":"+880 1700-000-105"},{"id":"kafrul","name":"Kafrul","city":"Dhaka","division":"Dhaka","lat":23.795,"lng":90.385,"phone":"+880 1700-000-106"},{"id":"gulshan","name":"Gulshan","city":"Dhaka","division":"Dhaka","lat":23.7925,"lng":90.4078,"phone":"+880 1700-000-107"},{"id":"banani","name":"Banani","city":"Dhaka","division":"Dhaka","lat":23.7937,"lng":90.4066,"phone":"+880 1700-000-108"},{"id":"badda","name":"Badda","city":"Dhaka","division":"Dhaka","lat":23.7806,"lng":90.4261,"phone":"+880 1700-000-109"},{"id":"rampura","name":"Rampura","city":"Dhaka","division":"Dhaka","lat":23.76,"lng":90.422,"phone":"+880 1700-000-110"},{"id":"khilgaon","name":"Khilgaon","city":"Dhaka","division":"Dhaka","lat":23.751,"lng":90.429,"phone":"+880 1700-000-111"},{"id":"tejgaon","name":"Tejgaon","city":"Dhaka","division":"Dhaka","lat":23.759,"lng":90.393,"phone":"+880 1700-000-112"},{"id":"dhanmondi","name":"Dhanmondi","city":"Dhaka","division":"Dhaka","lat":23.7461,"lng":90.3742,"phone":"+880 1700-000-113"},{"id":"mohammadpur","name":"Mohammadpur","city":"Dhaka","division":"Dhaka","lat":23.7583,"lng":90.3585,"phone":"+880 1700-000-114"},{"id":"motijheel","name":"Motijheel","city":"Dhaka","division":"Dhaka","lat":23.733,"lng":90.4172,"phone":"+880 1700-000-115"},{"id":"paltan","name":"Paltan","city":"Dhaka","division":"Dhaka","lat":23.734,"lng":90.413,"phone":"+880 1700-000-116"},{"id":"lalbagh","name":"Lalbagh","city":"Dhaka","division":"Dhaka","lat":23.719,"lng":90.389,"phone":"+880 1700-000-117"},{"id":"kotwali-dhk","name":"Kotwali (Old Dhaka)","city":"Dhaka","division":"Dhaka","lat":23.71,"lng":90.407,"phone":"+880 1700-000-118"},{"id":"jatrabari","name":"Jatrabari","city":"Dhaka","division":"Dhaka","lat":23.71,"lng":90.435,"phone":"+880 1700-000-119"},{"id":"demra","name":"Demra","city":"Dhaka","division":"Dhaka","lat":23.724,"lng":90.48,"phone":"+880 1700-000-120"},{"id":"savar","name":"Savar","city":"Savar","division":"Dhaka","lat":23.8583,"lng":90.2667,"phone":"+880 1700-000-121"},{"id":"keraniganj","name":"Keraniganj","city":"Keraniganj","division":"Dhaka","lat":23.69,"lng":90.36,"phone":"+880 1700-000-122"},{"id":"tongi","name":"Tongi","city":"Gazipur","division":"Dhaka","lat":23.89,"lng":90.4,"phone":"+880 1700-000-123"},{"id":"gazipur","name":"Gazipur Sadar","city":"Gazipur","division":"Dhaka","lat":23.9999,"lng":90.4203,"phone":"+880 1700-000-124"},{"id":"narayanganj","name":"Narayanganj Sadar","city":"Narayanganj","division":"Dhaka","lat":23.6238,"lng":90.5,"phone":"+880 1700-000-125"},{"id":"ctg-kotwali","name":"Kotwali","city":"Chattogram","division":"Chattogram","lat":22.338,"lng":91.834,"phone":"+880 1700-000-126"},{"id":"panchlaish","name":"Panchlaish","city":"Chattogram","division":"Chattogram","lat":22.36,"lng":91.83,"phone":"+880 1700-000-127"},{"id":"pahartali","name":"Pahartali","city":"Chattogram","division":"Chattogram","lat":22.37,"lng":91.8,"phone":"+880 1700-000-128"},{"id":"double-mooring","name":"Double Mooring","city":"Chattogram","division":"Chattogram","lat":22.327,"lng":91.81,"phone":"+880 1700-000-129"},{"id":"coxs","name":"Cox's Bazar Sadar","city":"Cox's Bazar","division":"Chattogram","lat":21.45,"lng":91.97,"phone":"+880 1700-000-130"},{"id":"cumilla","name":"Cumilla Kotwali","city":"Cumilla","division":"Chattogram","lat":23.46,"lng":91.18,"phone":"+880 1700-000-131"},{"id":"sylhet","name":"Sylhet Kotwali","city":"Sylhet","division":"Sylhet","lat":24.8949,"lng":91.8687,"phone":"+880 1700-000-132"},{"id":"rajshahi","name":"Boalia","city":"Rajshahi","division":"Rajshahi","lat":24.3636,"lng":88.6,"phone":"+880 1700-000-133"},{"id":"bogura","name":"Bogura Sadar","city":"Bogura","division":"Rajshahi","lat":24.851,"lng":89.37,"phone":"+880 1700-000-134"},{"id":"khulna","name":"Sonadanga","city":"Khulna","division":"Khulna","lat":22.803,"lng":89.54,"phone":"+880 1700-000-135"},{"id":"barishal","name":"Barishal Kotwali","city":"Barishal","division":"Barishal","lat":22.701,"lng":90.37,"phone":"+880 1700-000-136"},{"id":"rangpur","name":"Rangpur Kotwali","city":"Rangpur","division":"Rangpur","lat":25.746,"lng":89.25,"phone":"+880 1700-000-137"},{"id":"mymensingh","name":"Mymensingh Kotwali","city":"Mymensingh","division":"Mymensingh","lat":24.7539,"lng":90.4073,"phone":"+880 1700-000-138"}],"records":[{"id":"U001","name":"Rahim Sarker","phone":"01700-000001","home":{"lat":23.86779,"lng":90.37374,"thana":"turag"},"device":{"imei":"356789123456780","brand":"Samsung","model":"Galaxy A15"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-08-31","gdNumber":"DEMO-TURAG-125","gdDate":"2026-09-03","thana":"turag"}},{"id":"U002","name":"Lamia Begum","phone":"01700-000002","home":{"lat":23.77,"lng":90.41236,"thana":"rampura"},"device":{"imei":"357409096804572","brand":"Realme","model":"C55"},"report":{"status":"under_review","type":"stolen","incidentDate":"2026-08-19","gdNumber":"DEMO-RAMP-563","gdDate":"2026-08-20","thana":"rampura"}},{"id":"U003","name":"Sohel Hossain","phone":"01700-000003","home":{"lat":22.80179,"lng":89.52834,"thana":"khulna"},"device":{"imei":"358294067513629","brand":"Infinix","model":"Hot 40"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-11-15","gdNumber":"DEMO-KHUL-694","gdDate":"2026-11-15","thana":"khulna"}},{"id":"U004","name":"Farhana Sarker","phone":"01700-000004","home":{"lat":23.72547,"lng":90.3998,"thana":"lalbagh"},"device":{"imei":"358294065205996","brand":"Samsung","model":"Galaxy A15"},"report":null},{"id":"U005","name":"Tanvir Mia","phone":"01700-000005","home":{"lat":23.75633,"lng":90.35034,"thana":"mohammadpur"},"device":{"imei":"357409099298418","brand":"Xiaomi","model":"Redmi 12"},"report":null},{"id":"U006","name":"Habib Rahman","phone":"01700-000006","home":{"lat":23.81791,"lng":90.36584,"thana":"mirpur"},"device":{"imei":"351132106283605","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"lost","incidentDate":"2026-11-06","gdNumber":"DEMO-MIRP-953","gdDate":"2026-11-08","thana":"mirpur"}},{"id":"U007","name":"Rahim Ahmed","phone":"01700-000007","home":{"lat":23.72077,"lng":90.40872,"thana":"kotwali-dhk"},"device":{"imei":"357409095475176","brand":"Oppo","model":"A58"},"report":{"status":"under_review","type":"lost","incidentDate":"2026-08-04","gdNumber":"DEMO-KOTW-257","gdDate":"2026-08-05","thana":"kotwali-dhk"}},{"id":"U008","name":"Afsana Khan","phone":"01700-000008","home":{"lat":23.74966,"lng":90.38454,"thana":"dhanmondi"},"device":{"imei":"354023118603202","brand":"Infinix","model":"Hot 40"},"report":null},{"id":"U009","name":"Rafiq Begum","phone":"01700-000009","home":{"lat":23.87977,"lng":90.37196,"thana":"uttara-w"},"device":{"imei":"356789122838228","brand":"Tecno","model":"Spark 20"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-10-12","gdNumber":"DEMO-UTTA-645","gdDate":"2026-10-15","thana":"uttara-w"}},{"id":"U010","name":"Sumaiya Chowdhury","phone":"01700-000010","home":{"lat":22.32282,"lng":91.80957,"thana":"double-mooring"},"device":{"imei":"358294067764727","brand":"Xiaomi","model":"Redmi Note 13"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-10-31","gdNumber":"DEMO-DOUB-935","gdDate":"2026-10-31","thana":"double-mooring"}},{"id":"U011","name":"Farhana Sheikh","phone":"01700-000011","home":{"lat":22.35644,"lng":91.83449,"thana":"panchlaish"},"device":{"imei":"869347056820520","brand":"Realme","model":"C55"},"report":null},{"id":"U012","name":"Afsana Talukder","phone":"01700-000012","home":{"lat":23.61423,"lng":90.49433,"thana":"narayanganj"},"device":{"imei":"352914089494823","brand":"Walton","model":"Primo R9"},"report":null},{"id":"U013","name":"Nasrin Ahmed","phone":"01700-000013","home":{"lat":24.84598,"lng":89.36555,"thana":"bogura"},"device":{"imei":"864521051854917","brand":"Symphony","model":"Z60"},"report":null},{"id":"U014","name":"Shabnam Roy","phone":"01700-000014","home":{"lat":23.78345,"lng":90.41226,"thana":"gulshan"},"device":{"imei":"351132100013040","brand":"Walton","model":"Primo R9"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-09-03","gdNumber":"DEMO-GULS-422","gdDate":"2026-09-06","thana":"gulshan"}},{"id":"U015","name":"Ashik Ahmed","phone":"01700-000015","home":{"lat":23.72348,"lng":90.39767,"thana":"lalbagh"},"device":{"imei":"869347059397617","brand":"Apple","model":"iPhone 13"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-08-20","gdNumber":"DEMO-LALB-498","gdDate":"2026-08-22","thana":"lalbagh"}},{"id":"U016","name":"Lamia Talukder","phone":"01700-000016","home":{"lat":24.35925,"lng":88.60967,"thana":"rajshahi"},"device":{"imei":"356789124541465","brand":"Apple","model":"iPhone 13"},"report":null},{"id":"U017","name":"Sadia Ahmed","phone":"01700-000017","home":{"lat":23.73354,"lng":90.41953,"thana":"motijheel"},"device":{"imei":"354023112911023","brand":"Tecno","model":"Spark 20"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-08-24","gdNumber":"DEMO-MOTI-129","gdDate":"2026-08-27","thana":"motijheel"}},{"id":"U018","name":"Shabnam Akter","phone":"01700-000018","home":{"lat":23.73841,"lng":90.41052,"thana":"paltan"},"device":{"imei":"351132103228082","brand":"Xiaomi","model":"Redmi 12"},"report":{"status":"pending","type":"lost","incidentDate":"2026-10-14","gdNumber":"DEMO-PALT-333","gdDate":"2026-10-14","thana":"paltan"}},{"id":"U019","name":"Kamal Rahman","phone":"01700-000019","home":{"lat":23.88668,"lng":90.36618,"thana":"turag"},"device":{"imei":"864521059128082","brand":"Symphony","model":"Z60"},"report":null},{"id":"U020","name":"Karim Uddin","phone":"01700-000020","home":{"lat":23.73797,"lng":90.41384,"thana":"motijheel"},"device":{"imei":"352914087038267","brand":"Samsung","model":"Galaxy A15"},"report":null},{"id":"U021","name":"Shakil Chowdhury","phone":"01700-000021","home":{"lat":23.61929,"lng":90.4918,"thana":"narayanganj"},"device":{"imei":"869347055778794","brand":"Xiaomi","model":"Redmi 12"},"report":{"status":"pending","type":"lost","incidentDate":"2026-09-24","gdNumber":"DEMO-NARA-596","gdDate":"2026-09-24","thana":"narayanganj"}},{"id":"U022","name":"Rubel Talukder","phone":"01700-000022","home":{"lat":24.84231,"lng":89.37575,"thana":"bogura"},"device":{"imei":"356789122145848","brand":"Apple","model":"iPhone 13"},"report":{"status":"verified","type":"lost","incidentDate":"2026-07-23","gdNumber":"DEMO-BOGU-646","gdDate":"2026-07-24","thana":"bogura"}},{"id":"U023","name":"Nayeem Sarker","phone":"01700-000023","home":{"lat":22.36005,"lng":91.80558,"thana":"pahartali"},"device":{"imei":"351132106882810","brand":"Samsung","model":"Galaxy A15"},"report":{"status":"under_review","type":"stolen","incidentDate":"2026-10-04","gdNumber":"DEMO-PAHA-417","gdDate":"2026-10-04","thana":"pahartali"}},{"id":"U024","name":"Rafiq Islam","phone":"01700-000024","home":{"lat":23.90143,"lng":90.40312,"thana":"tongi"},"device":{"imei":"358294068452637","brand":"Walton","model":"Primo R9"},"report":null},{"id":"U025","name":"Kamal Chowdhury","phone":"01700-000025","home":{"lat":22.35193,"lng":91.83929,"thana":"panchlaish"},"device":{"imei":"864521058025826","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"lost","incidentDate":"2026-09-11","gdNumber":"DEMO-PANC-962","gdDate":"2026-09-13","thana":"panchlaish"}},{"id":"U026","name":"Sadia Islam","phone":"01700-000026","home":{"lat":23.87305,"lng":90.38231,"thana":"uttara-w"},"device":{"imei":"352914082157112","brand":"Vivo","model":"Y27"},"report":{"status":"verified","type":"lost","incidentDate":"2026-08-25","gdNumber":"DEMO-UTTA-456","gdDate":"2026-08-28","thana":"uttara-w"}},{"id":"U027","name":"Sadia Khan","phone":"01700-000027","home":{"lat":23.46667,"lng":91.17437,"thana":"cumilla"},"device":{"imei":"357409099511174","brand":"Symphony","model":"Z60"},"report":{"status":"under_review","type":"lost","incidentDate":"2026-08-23","gdNumber":"DEMO-CUMI-272","gdDate":"2026-08-25","thana":"cumilla"}},{"id":"U028","name":"Arif Sheikh","phone":"01700-000028","home":{"lat":23.75487,"lng":90.38427,"thana":"dhanmondi"},"device":{"imei":"357409096523735","brand":"Tecno","model":"Spark 20"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-08-10","gdNumber":"DEMO-DHAN-519","gdDate":"2026-08-13","thana":"dhanmondi"}},{"id":"U029","name":"Habib Uddin","phone":"01700-000029","home":{"lat":23.80319,"lng":90.38367,"thana":"kafrul"},"device":{"imei":"864521056451545","brand":"Tecno","model":"Spark 20"},"report":null},{"id":"U030","name":"Mahmud Chowdhury","phone":"01700-000030","home":{"lat":23.79542,"lng":90.3737,"thana":"mirpur"},"device":{"imei":"354023114497666","brand":"Xiaomi","model":"Redmi Note 13"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-08-21","gdNumber":"DEMO-MIRP-444","gdDate":"2026-08-21","thana":"mirpur"}},{"id":"U031","name":"Tareq Mia","phone":"01700-000031","home":{"lat":23.70441,"lng":90.43984,"thana":"jatrabari"},"device":{"imei":"351132105506204","brand":"Xiaomi","model":"Redmi 12"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-10-30","gdNumber":"DEMO-JATR-692","gdDate":"2026-11-02","thana":"jatrabari"}},{"id":"U032","name":"Sohel Chowdhury","phone":"01700-000032","home":{"lat":22.36698,"lng":91.83036,"thana":"panchlaish"},"device":{"imei":"356789123145037","brand":"Samsung","model":"Galaxy A15"},"report":null},{"id":"U033","name":"Sadia Talukder","phone":"01700-000033","home":{"lat":23.71255,"lng":90.3991,"thana":"kotwali-dhk"},"device":{"imei":"356789121253734","brand":"Xiaomi","model":"Redmi 12"},"report":null},{"id":"U034","name":"Rubel Uddin","phone":"01700-000034","home":{"lat":23.78181,"lng":90.42642,"thana":"badda"},"device":{"imei":"864521051046027","brand":"Vivo","model":"Y27"},"report":null},{"id":"U035","name":"Sohel Uddin","phone":"01700-000035","home":{"lat":23.79222,"lng":90.40365,"thana":"gulshan"},"device":{"imei":"869347055559749","brand":"Infinix","model":"Hot 40"},"report":{"status":"verified","type":"lost","incidentDate":"2026-10-14","gdNumber":"DEMO-GULS-759","gdDate":"2026-10-17","thana":"gulshan"}},{"id":"U036","name":"Faisal Rahman","phone":"01700-000036","home":{"lat":23.80886,"lng":90.37606,"thana":"mirpur"},"device":{"imei":"352914085486435","brand":"Realme","model":"C55"},"report":{"status":"verified","type":"lost","incidentDate":"2026-07-28","gdNumber":"DEMO-MIRP-843","gdDate":"2026-07-30","thana":"mirpur"}},{"id":"U037","name":"Rubel Mia","phone":"01700-000037","home":{"lat":25.75773,"lng":89.25872,"thana":"rangpur"},"device":{"imei":"869347057555216","brand":"Vivo","model":"Y27"},"report":null},{"id":"U038","name":"Mim Mia","phone":"01700-000038","home":{"lat":23.81803,"lng":90.36519,"thana":"pallabi"},"device":{"imei":"351132101930739","brand":"Oppo","model":"A58"},"report":null},{"id":"U039","name":"Shakil Das","phone":"01700-000039","home":{"lat":23.73577,"lng":90.41814,"thana":"motijheel"},"device":{"imei":"357409092855685","brand":"Tecno","model":"Spark 20"},"report":null},{"id":"U040","name":"Tanvir Talukder","phone":"01700-000040","home":{"lat":23.79824,"lng":90.37961,"thana":"mirpur"},"device":{"imei":"864521059004424","brand":"Xiaomi","model":"Redmi Note 13"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-08-19","gdNumber":"DEMO-MIRP-231","gdDate":"2026-08-22","thana":"mirpur"}},{"id":"U041","name":"Sabbir Uddin","phone":"01700-000041","home":{"lat":23.80725,"lng":90.37781,"thana":"mirpur"},"device":{"imei":"351132109780433","brand":"Xiaomi","model":"Redmi Note 13"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-11-04","gdNumber":"DEMO-MIRP-796","gdDate":"2026-11-07","thana":"mirpur"}},{"id":"U042","name":"Lamia Mia","phone":"01700-000042","home":{"lat":23.80279,"lng":90.35717,"thana":"mirpur"},"device":{"imei":"357409090015944","brand":"Samsung","model":"Galaxy A15"},"report":{"status":"verified","type":"lost","incidentDate":"2026-09-12","gdNumber":"DEMO-MIRP-989","gdDate":"2026-09-12","thana":"mirpur"}},{"id":"U043","name":"Sabbir Khan","phone":"01700-000043","home":{"lat":23.74513,"lng":90.37092,"thana":"dhanmondi"},"device":{"imei":"357409093528661","brand":"Xiaomi","model":"Redmi 12"},"report":null},{"id":"U044","name":"Lamia Begum","phone":"01700-000044","home":{"lat":23.80016,"lng":90.38793,"thana":"kafrul"},"device":{"imei":"357409091331159","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"lost","incidentDate":"2026-10-26","gdNumber":"DEMO-KAFR-276","gdDate":"2026-10-27","thana":"kafrul"}},{"id":"U045","name":"Shabnam Ahmed","phone":"01700-000045","home":{"lat":23.7105,"lng":90.41628,"thana":"kotwali-dhk"},"device":{"imei":"864521054456074","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-07-31","gdNumber":"DEMO-KOTW-599","gdDate":"2026-08-01","thana":"kotwali-dhk"}},{"id":"U046","name":"Tasnim Chowdhury","phone":"01700-000046","home":{"lat":23.88622,"lng":90.39089,"thana":"uttara-e"},"device":{"imei":"351132109908547","brand":"Realme","model":"C55"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-09-17","gdNumber":"DEMO-UTTA-659","gdDate":"2026-09-17","thana":"uttara-e"}},{"id":"U047","name":"Farhana Sarker","phone":"01700-000047","home":{"lat":22.34903,"lng":91.83672,"thana":"ctg-kotwali"},"device":{"imei":"354023118791692","brand":"Samsung","model":"Galaxy A15"},"report":{"status":"verified","type":"lost","incidentDate":"2026-09-07","gdNumber":"DEMO-CTG-256","gdDate":"2026-09-09","thana":"ctg-kotwali"}},{"id":"U048","name":"Farhana Islam","phone":"01700-000048","home":{"lat":23.81248,"lng":90.37706,"thana":"mirpur"},"device":{"imei":"358294060019814","brand":"Oppo","model":"A58"},"report":{"status":"pending","type":"lost","incidentDate":"2026-10-04","gdNumber":"DEMO-MIRP-414","gdDate":"2026-10-07","thana":"mirpur"}},{"id":"U049","name":"Masud Talukder","phone":"01700-000049","home":{"lat":23.78648,"lng":90.40022,"thana":"gulshan"},"device":{"imei":"351132103856072","brand":"Xiaomi","model":"Redmi 12"},"report":null},{"id":"U050","name":"Jannat Sarker","phone":"01700-000050","home":{"lat":23.82571,"lng":90.37183,"thana":"pallabi"},"device":{"imei":"357409098073606","brand":"Apple","model":"iPhone 13"},"report":{"status":"verified","type":"lost","incidentDate":"2026-10-09","gdNumber":"DEMO-PALL-981","gdDate":"2026-10-11","thana":"pallabi"}},{"id":"U051","name":"Habib Ahmed","phone":"01700-000051","home":{"lat":23.78232,"lng":90.39988,"thana":"gulshan"},"device":{"imei":"864521058195397","brand":"Symphony","model":"Z60"},"report":null},{"id":"U052","name":"Farhana Das","phone":"01700-000052","home":{"lat":23.75959,"lng":90.40289,"thana":"tejgaon"},"device":{"imei":"351132100330428","brand":"Apple","model":"iPhone 13"},"report":null},{"id":"U053","name":"Shirin Ahmed","phone":"01700-000053","home":{"lat":23.87813,"lng":90.38983,"thana":"uttara-e"},"device":{"imei":"354023117805782","brand":"Xiaomi","model":"Redmi 12"},"report":{"status":"verified","type":"lost","incidentDate":"2026-07-23","gdNumber":"DEMO-UTTA-766","gdDate":"2026-07-26","thana":"uttara-e"}},{"id":"U054","name":"Nasrin Hossain","phone":"01700-000054","home":{"lat":23.86561,"lng":90.38432,"thana":"uttara-w"},"device":{"imei":"352914080490747","brand":"Walton","model":"Primo R9"},"report":null},{"id":"U055","name":"Rubel Sarker","phone":"01700-000055","home":{"lat":23.73043,"lng":90.4073,"thana":"motijheel"},"device":{"imei":"352914087085383","brand":"Oppo","model":"A58"},"report":{"status":"pending","type":"lost","incidentDate":"2026-11-11","gdNumber":"DEMO-MOTI-523","gdDate":"2026-11-14","thana":"motijheel"}},{"id":"U056","name":"Ashik Islam","phone":"01700-000056","home":{"lat":23.72769,"lng":90.42071,"thana":"motijheel"},"device":{"imei":"352914082838562","brand":"Xiaomi","model":"Redmi Note 13"},"report":null},{"id":"U057","name":"Rima Hossain","phone":"01700-000057","home":{"lat":23.79912,"lng":90.3697,"thana":"mirpur"},"device":{"imei":"864521059837252","brand":"Tecno","model":"Spark 20"},"report":{"status":"under_review","type":"lost","incidentDate":"2026-10-29","gdNumber":"DEMO-MIRP-933","gdDate":"2026-11-01","thana":"mirpur"}},{"id":"U058","name":"Kamal Uddin","phone":"01700-000058","home":{"lat":23.86871,"lng":90.39805,"thana":"uttara-e"},"device":{"imei":"869347058519047","brand":"Vivo","model":"Y27"},"report":null},{"id":"U059","name":"Nasrin Sarker","phone":"01700-000059","home":{"lat":23.79765,"lng":90.40996,"thana":"gulshan"},"device":{"imei":"864521054800529","brand":"Infinix","model":"Hot 40"},"report":null},{"id":"U060","name":"Sabbir Sarker","phone":"01700-000060","home":{"lat":23.78797,"lng":90.40559,"thana":"gulshan"},"device":{"imei":"357409091120982","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"lost","incidentDate":"2026-10-14","gdNumber":"DEMO-GULS-554","gdDate":"2026-10-16","thana":"gulshan"}},{"id":"U061","name":"Nasrin Ahmed","phone":"01700-000061","home":{"lat":24.86188,"lng":89.36853,"thana":"bogura"},"device":{"imei":"354023111357160","brand":"Realme","model":"C55"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-09-20","gdNumber":"DEMO-BOGU-356","gdDate":"2026-09-23","thana":"bogura"}},{"id":"U062","name":"Nayeem Roy","phone":"01700-000062","home":{"lat":23.90173,"lng":90.39507,"thana":"tongi"},"device":{"imei":"864521051980332","brand":"Symphony","model":"Z60"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-08-10","gdNumber":"DEMO-TONG-330","gdDate":"2026-08-12","thana":"tongi"}},{"id":"U063","name":"Shabnam Islam","phone":"01700-000063","home":{"lat":23.81679,"lng":90.36942,"thana":"mirpur"},"device":{"imei":"869347058639845","brand":"Vivo","model":"Y27"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-09-28","gdNumber":"DEMO-MIRP-455","gdDate":"2026-10-01","thana":"mirpur"}},{"id":"U064","name":"Karim Talukder","phone":"01700-000064","home":{"lat":23.80418,"lng":90.41107,"thana":"gulshan"},"device":{"imei":"352914084269279","brand":"Vivo","model":"Y27"},"report":{"status":"verified","type":"lost","incidentDate":"2026-08-20","gdNumber":"DEMO-GULS-726","gdDate":"2026-08-22","thana":"gulshan"}},{"id":"U065","name":"Rubel Chowdhury","phone":"01700-000065","home":{"lat":23.89014,"lng":90.40796,"thana":"tongi"},"device":{"imei":"358294066388494","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-10-02","gdNumber":"DEMO-TONG-638","gdDate":"2026-10-03","thana":"tongi"}},{"id":"U066","name":"Jamal Sarker","phone":"01700-000066","home":{"lat":23.87267,"lng":90.3622,"thana":"turag"},"device":{"imei":"352914088965013","brand":"Symphony","model":"Z60"},"report":{"status":"under_review","type":"stolen","incidentDate":"2026-08-28","gdNumber":"DEMO-TURA-584","gdDate":"2026-08-29","thana":"turag"}},{"id":"U067","name":"Nusrat Mia","phone":"01700-000067","home":{"lat":23.74243,"lng":90.37458,"thana":"dhanmondi"},"device":{"imei":"354023111361790","brand":"Samsung","model":"Galaxy A34"},"report":{"status":"verified","type":"lost","incidentDate":"2026-07-26","gdNumber":"DEMO-DHAN-526","gdDate":"2026-07-27","thana":"dhanmondi"}},{"id":"U068","name":"Imran Sheikh","phone":"01700-000068","home":{"lat":23.78958,"lng":90.42741,"thana":"badda"},"device":{"imei":"869347052761132","brand":"Samsung","model":"Galaxy A34"},"report":null},{"id":"U069","name":"Imran Hossain","phone":"01700-000069","home":{"lat":23.76439,"lng":90.34964,"thana":"mohammadpur"},"device":{"imei":"352914082771862","brand":"Symphony","model":"Z60"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-11-13","gdNumber":"DEMO-MOHA-533","gdDate":"2026-11-13","thana":"mohammadpur"}},{"id":"U070","name":"Jannat Chowdhury","phone":"01700-000070","home":{"lat":23.75121,"lng":90.37478,"thana":"dhanmondi"},"device":{"imei":"354023110626144","brand":"Tecno","model":"Spark 20"},"report":{"status":"under_review","type":"lost","incidentDate":"2026-09-22","gdNumber":"DEMO-DHAN-458","gdDate":"2026-09-23","thana":"dhanmondi"}},{"id":"U071","name":"Afsana Das","phone":"01700-000071","home":{"lat":23.88803,"lng":90.35999,"thana":"turag"},"device":{"imei":"358294066135168","brand":"Walton","model":"Primo R9"},"report":{"status":"under_review","type":"stolen","incidentDate":"2026-08-09","gdNumber":"DEMO-TURA-426","gdDate":"2026-08-12","thana":"turag"}},{"id":"U072","name":"Nayeem Khan","phone":"01700-000072","home":{"lat":22.36404,"lng":91.79904,"thana":"pahartali"},"device":{"imei":"864521058640897","brand":"Tecno","model":"Spark 20"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-09-24","gdNumber":"DEMO-PAHA-312","gdDate":"2026-09-27","thana":"pahartali"}},{"id":"U073","name":"Nayeem Rahman","phone":"01700-000073","home":{"lat":23.803,"lng":90.36414,"thana":"mirpur"},"device":{"imei":"354023119303992","brand":"Walton","model":"Primo R9"},"report":{"status":"pending","type":"lost","incidentDate":"2026-07-21","gdNumber":"DEMO-MIRP-776","gdDate":"2026-07-23","thana":"mirpur"}},{"id":"U074","name":"Masud Sarker","phone":"01700-000074","home":{"lat":23.75606,"lng":90.38135,"thana":"tejgaon"},"device":{"imei":"354023115679593","brand":"Apple","model":"iPhone 13"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-10-01","gdNumber":"DEMO-TEJG-853","gdDate":"2026-10-03","thana":"tejgaon"}},{"id":"U075","name":"Rahim Chowdhury","phone":"01700-000075","home":{"lat":23.63084,"lng":90.49079,"thana":"narayanganj"},"device":{"imei":"357409090904881","brand":"Apple","model":"iPhone 13"},"report":null},{"id":"U076","name":"Mou Sheikh","phone":"01700-000076","home":{"lat":23.77284,"lng":90.43111,"thana":"badda"},"device":{"imei":"358294060330138","brand":"Tecno","model":"Spark 20"},"report":null},{"id":"U077","name":"Tareq Begum","phone":"01700-000077","home":{"lat":24.36827,"lng":88.5896,"thana":"rajshahi"},"device":{"imei":"356789124216316","brand":"Samsung","model":"Galaxy A34"},"report":{"status":"verified","type":"lost","incidentDate":"2026-11-02","gdNumber":"DEMO-RAJS-703","gdDate":"2026-11-05","thana":"rajshahi"}},{"id":"U078","name":"Tareq Talukder","phone":"01700-000078","home":{"lat":23.87695,"lng":90.36159,"thana":"turag"},"device":{"imei":"358294066587301","brand":"Samsung","model":"Galaxy A15"},"report":{"status":"pending","type":"lost","incidentDate":"2026-08-26","gdNumber":"DEMO-TURA-721","gdDate":"2026-08-29","thana":"turag"}},{"id":"U079","name":"Afsana Akter","phone":"01700-000079","home":{"lat":23.8509,"lng":90.27782,"thana":"savar"},"device":{"imei":"357409092041260","brand":"Realme","model":"C55"},"report":{"status":"verified","type":"lost","incidentDate":"2026-09-17","gdNumber":"DEMO-SAVA-310","gdDate":"2026-09-19","thana":"savar"}},{"id":"U080","name":"Nayeem Ahmed","phone":"01700-000080","home":{"lat":23.81548,"lng":90.35674,"thana":"mirpur"},"device":{"imei":"352914087615619","brand":"Samsung","model":"Galaxy A34"},"report":{"status":"verified","type":"lost","incidentDate":"2026-09-03","gdNumber":"DEMO-MIRP-383","gdDate":"2026-09-04","thana":"mirpur"}},{"id":"U081","name":"Mou Mia","phone":"01700-000081","home":{"lat":23.83188,"lng":90.37387,"thana":"pallabi"},"device":{"imei":"354023118137854","brand":"Oppo","model":"A58"},"report":{"status":"verified","type":"lost","incidentDate":"2026-10-25","gdNumber":"DEMO-PALL-298","gdDate":"2026-10-27","thana":"pallabi"}},{"id":"U082","name":"Afsana Uddin","phone":"01700-000082","home":{"lat":23.71983,"lng":90.43729,"thana":"jatrabari"},"device":{"imei":"869347053325713","brand":"Realme","model":"C55"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-08-28","gdNumber":"DEMO-JATR-917","gdDate":"2026-08-28","thana":"jatrabari"}},{"id":"U083","name":"Shirin Khan","phone":"01700-000083","home":{"lat":24.75132,"lng":90.41426,"thana":"mymensingh"},"device":{"imei":"358294067042470","brand":"Tecno","model":"Spark 20"},"report":null},{"id":"U084","name":"Mou Hossain","phone":"01700-000084","home":{"lat":22.71231,"lng":90.37485,"thana":"barishal"},"device":{"imei":"351132101754428","brand":"Walton","model":"Primo R9"},"report":{"status":"verified","type":"lost","incidentDate":"2026-08-01","gdNumber":"DEMO-BARI-169","gdDate":"2026-08-03","thana":"barishal"}},{"id":"U085","name":"Tasnim Uddin","phone":"01700-000085","home":{"lat":23.88407,"lng":90.41149,"thana":"tongi"},"device":{"imei":"356789120530512","brand":"Xiaomi","model":"Redmi 12"},"report":{"status":"verified","type":"stolen","incidentDate":"2026-07-31","gdNumber":"DEMO-TONG-799","gdDate":"2026-08-02","thana":"tongi"}},{"id":"U086","name":"Karim Chowdhury","phone":"01700-000086","home":{"lat":23.734,"lng":90.4113,"thana":"motijheel"},"device":{"imei":"357409097605531","brand":"Infinix","model":"Hot 40"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-08-26","gdNumber":"DEMO-MOTI-916","gdDate":"2026-08-29","thana":"motijheel"}},{"id":"U087","name":"Rahim Akter","phone":"01700-000087","home":{"lat":23.72389,"lng":90.42717,"thana":"motijheel"},"device":{"imei":"356789129072763","brand":"Realme","model":"C55"},"report":null},{"id":"U088","name":"Shakil Hossain","phone":"01700-000088","home":{"lat":22.36091,"lng":91.80576,"thana":"pahartali"},"device":{"imei":"351132103343709","brand":"Xiaomi","model":"Redmi 12"},"report":null},{"id":"U089","name":"Shabnam Sheikh","phone":"01700-000089","home":{"lat":23.72787,"lng":90.42491,"thana":"motijheel"},"device":{"imei":"864521053942462","brand":"Infinix","model":"Hot 40"},"report":null},{"id":"U090","name":"Shabnam Akter","phone":"01700-000090","home":{"lat":23.73953,"lng":90.42868,"thana":"motijheel"},"device":{"imei":"352914089899740","brand":"Symphony","model":"Z60"},"report":null},{"id":"U091","name":"Arif Mia","phone":"01700-000091","home":{"lat":23.79782,"lng":90.40121,"thana":"gulshan"},"device":{"imei":"352914084217237","brand":"Samsung","model":"Galaxy A34"},"report":{"status":"pending","type":"stolen","incidentDate":"2026-10-07","gdNumber":"DEMO-GULS-577","gdDate":"2026-10-10","thana":"gulshan"}},{"id":"U092","name":"Lamia Sheikh","phone":"01700-000092","home":{"lat":23.88833,"lng":90.37027,"thana":"turag"},"device":{"imei":"354023110475161","brand":"Walton","model":"Primo R9"},"report":null},{"id":"U093","name":"Imran Talukder","phone":"01700-000093","home":{"lat":23.89744,"lng":90.40994,"thana":"tongi"},"device":{"imei":"358294061082357","brand":"Infinix","model":"Hot 40"},"report":null},{"id":"U094","name":"Nasrin Rahman","phone":"01700-000094","home":{"lat":24.86261,"lng":89.37602,"thana":"bogura"},"device":{"imei":"358294062947475","brand":"Samsung","model":"Galaxy A15"},"report":null},{"id":"U095","name":"Sadia Islam","phone":"01700-000095","home":{"lat":24.75079,"lng":90.41342,"thana":"mymensingh"},"device":{"imei":"358294066026193","brand":"Walton","model":"Primo R9"},"report":{"status":"verified","type":"lost","incidentDate":"2026-08-19","gdNumber":"DEMO-MYME-856","gdDate":"2026-08-19","thana":"mymensingh"}},{"id":"U096","name":"Karim Uddin","phone":"01700-000096","home":{"lat":23.88655,"lng":90.37815,"thana":"uttara-w"},"device":{"imei":"864521050070093","brand":"Symphony","model":"Z60"},"report":{"status":"verified","type":"lost","incidentDate":"2026-11-09","gdNumber":"DEMO-UTTA-870","gdDate":"2026-11-10","thana":"uttara-w"}},{"id":"U097","name":"Karim Chowdhury","phone":"01700-000097","home":{"lat":23.75707,"lng":90.3592,"thana":"mohammadpur"},"device":{"imei":"356789123048876","brand":"Realme","model":"C55"},"report":null},{"id":"U098","name":"Jamal Roy","phone":"01700-000098","home":{"lat":23.98802,"lng":90.40898,"thana":"gazipur"},"device":{"imei":"354023114635117","brand":"Samsung","model":"Galaxy A34"},"report":null},{"id":"U099","name":"Karim Roy","phone":"01700-000099","home":{"lat":23.72572,"lng":90.41583,"thana":"motijheel"},"device":{"imei":"356789123004267","brand":"Walton","model":"Primo R9"},"report":null},{"id":"U100","name":"Imran Chowdhury","phone":"01700-000100","home":{"lat":23.87357,"lng":90.40127,"thana":"uttara-e"},"device":{"imei":"864521059301267","brand":"Symphony","model":"Z60"},"report":{"status":"under_review","type":"lost","incidentDate":"2026-11-04","gdNumber":"DEMO-UTTA-894","gdDate":"2026-11-07","thana":"uttara-e"}}],"samples":{"verified":"356789123456780","pending":"351132103228082","review":"357409096804572","clean":"358294065205996"}};
+</script>
+<script>
+(function(){
+"use strict";
+const D = window.DEMO, TH = Object.fromEntries(D.thanas.map(t=>[t.id,t]));
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+const KEY="ss_demo_v3";
+const realToday=new Date().toISOString().slice(0,10);
+const TODAY = D.today>realToday?D.today:realToday;
+
+/* ================= store ================= */
+const defaults=()=>({
+  users:[{id:"u-demo",name:"Demo User",phone:"01700-000000",pass:"demo123",role:"user"},{id:"u-admin",name:"Admin Officer",phone:"admin",pass:"admin123",role:"admin"}],
+  session:null,reports:[],notes:[],audit:[],logs:null,gdConnect:true,area:"gps",theme:"light",seq:1,buy:[]});
+let store=defaults();
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) store=Object.assign(defaults(),s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const me=()=>store.users.find(u=>u.id===store.session)||null;
+const isAdmin=()=>{const u=me();return !!u&&u.role==="admin";};
+const uid=p=>p+"-"+(store.seq++)+"-"+Math.random().toString(36).slice(2,6);
+const fmtT=iso=>new Date(iso).toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+function addAudit(action,detail){const u=me();store.audit.unshift({t:new Date().toISOString(),actor:u?u.name+" ("+u.role+")":"anonymous",action,detail:detail||""});store.audit=store.audit.slice(0,300);save();}
+function notify(toId,title,body){store.notes.unshift({id:uid("n"),toId,title,body,t:new Date().toISOString(),read:false});store.notes=store.notes.slice(0,100);save();updateBell();}
+function toast(msg,kind){const el=document.createElement("div");el.className="toast "+(kind||"");el.textContent=msg;$("#toasts").appendChild(el);setTimeout(()=>{el.style.opacity="0";el.style.transition="opacity .4s";setTimeout(()=>el.remove(),400);},3800);}
+function countUp(el,to){const n=+to;if(!isFinite(n)||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=to;return;}const t0=performance.now(),d=700;(function f(t){const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);})(t0);}
+function tiles(list){return list.map(([l,v,ic])=>`<div class="tile"><b data-count="${esc(v)}">0</b><span>${ic?ic+" ":""}${esc(l)}</span></div>`).join("");}
+function runCounts(root){$$("[data-count]",root).forEach(el=>countUp(el,el.dataset.count));}
+
+/* ================= helpers ================= */
+function luhn(v){ if(!/^\d{15}$/.test(v)) return false; let s=0; for(let i=0;i<15;i++){let d=+v[i]; if(i%2===1){d*=2; if(d>9)d-=9;} s+=d;} return s%10===0; }
+function hav(a,b,c,d){const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function nearest(lat,lng,n=5){return D.thanas.map(t=>({t,km:hav(lat,lng,t.lat,t.lng)})).sort((a,b)=>a.km-b.km).slice(0,n);}
+const stName=t=>t.name+" Police Station";
+const stLoc=t=>t.name.replace(/ \(.*\)/,"")+", "+t.city+", Bangladesh";
+const placeLabel=(lat,lng)=>{const n=nearest(lat,lng,1)[0]; return "Near "+stName(n.t)+", "+n.t.city;};
+const MASK=i=>"•••• •••• •••"+i.slice(-4);
+const byImei=Object.fromEntries(D.records.map(r=>[r.device.imei,r]));
+const RISK={
+ reported:{head:"Lost/Stolen Report Found",text:"This IMEI is associated with a verified GD report.",cls:"red",ref:"Verified report",short:"Reported (verified)",bd:"b-high"},
+ manual_review:{head:"Manual review required",text:"A matching report is under admin review, so the result cannot be decided automatically. Wait for the review or do not buy.",cls:"blue",ref:"Under admin review",short:"Under review",bd:"b-none"},
+ potential_risk:{head:"Potential risk",text:"A report that is not yet verified matches this IMEI. Ask the seller for proof of ownership before paying.",cls:"amber",ref:"Pending verification",short:"Potential risk",bd:"b-med"},
+ no_match:{head:"No matching report found",text:"No report in SafeService BD matches this IMEI. This does not mean the phone is safe — only that nobody has reported it here.",cls:"green",ref:"—",short:"No match",bd:"b-low"}
+};
+const ACTIVE={verified:3,under_review:2,pending:1};
+function lookup(imei){
+  const mine=store.reports.filter(r=>r.imei===imei&&ACTIVE[r.status]).sort((a,b)=>ACTIVE[b.status]-ACTIVE[a.status])[0];
+  if(mine) return {device:{brand:mine.brand,model:mine.model},report:{status:mine.status,type:mine.type,gdNumber:mine.gdNumber,gdDate:mine.gdDate,thana:mine.thana}};
+  const r=byImei[imei]; return r?{device:r.device,report:r.report}:null;}
+const riskOfRec=rec=>!rec||!rec.report?"no_match":({verified:"reported",under_review:"manual_review",pending:"potential_risk"}[rec.report.status]||"no_match");
+function allReports(){
+  const a=[]; D.records.forEach(r=>{if(r.report)a.push({id:r.id,name:r.name,phone:r.phone,device:r.device,status:r.report.status,type:r.report.type,thana:r.report.thana,gdNumber:r.report.gdNumber});});
+  store.reports.forEach(r=>{if(ACTIVE[r.status])a.push({id:r.id,name:r.ownerName,phone:r.ownerPhone,device:{imei:r.imei,brand:r.brand,model:r.model},status:r.status,type:r.type,thana:r.thana,gdNumber:r.gdNumber,mine:true});});
+  return a;}
+
+/* ================= GD registry (simulated) ================= */
+const REG=Array.from({length:12},(_,i)=>({gd:"DEMO-GDREG-"+(101+i),thana:D.thanas[(i*3)%D.thanas.length].id,date:"2026-10-"+String(3+i*2).padStart(2,"0")}));
+function gdLinked(gd){ // who already uses this GD number?
+  const g=gd.trim().toUpperCase();
+  const d=D.records.find(r=>r.report&&r.report.gdNumber.toUpperCase()===g); if(d) return {imei:d.device.imei,src:"dataset"};
+  const u=store.reports.find(r=>ACTIVE[r.status]&&r.gdNumber.toUpperCase()===g); if(u) return {imei:u.imei,src:"report"};
+  return null;}
+const GD_RE=/^(DEMO-[A-Z]{3,6}-\d{3}|GD[- ]?\d{4}[- ]?\d{3,7}|\d{1,6}\/\d{4})$/i;
+
+/* ================= GD screening (rule-based, real checks on the uploaded file) ================= */
+async function inspectFile(file){
+  const out={kind:"none",flags:[]};
+  if(!file) return out;
+  out.name=file.name;out.size=file.size;
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const head=[...buf.slice(0,8)];
+  const isPdf=head[0]===0x25&&head[1]===0x50&&head[2]===0x44&&head[3]===0x46;
+  const isPng=head[0]===0x89&&head[1]===0x50&&head[2]===0x4E&&head[3]===0x47;
+  const isJpg=head[0]===0xFF&&head[1]===0xD8;
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  out.kind=isPdf?"pdf":isPng?"png":isJpg?"jpg":"unknown";
+  if(file.size>5*1024*1024) out.flags.push(["bad","File is larger than 5 MB."]);
+  if(out.kind==="unknown") out.flags.push(["bad","The file content is not a real PDF, PNG or JPG (file signature mismatch)."]);
+  else if((out.kind==="pdf"&&ext!=="pdf")||(out.kind==="png"&&ext!=="png")||(out.kind==="jpg"&&!["jpg","jpeg"].includes(ext))) out.flags.push(["warn","File extension does not match the real file type."]);
+  if(isPdf){
+    const txt=new TextDecoder("latin1").decode(buf);
+    out.eof=(txt.match(/%%EOF/g)||[]).length;
+    const prod=(txt.match(/\/Producer\s*\(([^)]{0,90})\)/)||[])[1]||"", creat=(txt.match(/\/Creator\s*\(([^)]{0,90})\)/)||[])[1]||"";
+    const cd=(txt.match(/\/CreationDate\s*\(D:(\d{8})/)||[])[1], md=(txt.match(/\/ModDate\s*\(D:(\d{8})/)||[])[1];
+    out.producer=prod||creat; out.cd=cd; out.md=md;
+    const ed=(prod+" "+creat).match(/photoshop|canva|ilovepdf|smallpdf|sejda|pdf24|pdfescape|foxit|nitro|gimp|illustrator|word|powerpoint|libreoffice|wps/i);
+    if(ed) out.flags.push(["bad","PDF was made or edited with “"+ed[0]+"”, not by a GD portal (producer: "+(prod||creat)+")."]);
+    if(out.eof>=3) out.flags.push(["bad","PDF contains "+out.eof+" save revisions — it was edited after it was first created."]);
+    if(cd&&md&&cd!==md) out.flags.push(["bad","Modified date ("+md.replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3")+") differs from creation date ("+cd.replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3")+")."]);
+    if(!out.flags.some(f=>f[0]==="bad")) out.flags.push(["good","PDF structure looks untouched: single revision, no editing-software signature."+(prod?" Producer: "+prod+".":"")]);
+    out.flags.push(["inf","Text inside the PDF is not read in this demo; the GD number on the document is confirmed against the typed details by the admin."]);
+  } else if(out.kind==="png"||out.kind==="jpg"){
+    out.flags.push(["warn","Image file: no text or edit history can be checked yet (OCR is planned). Admin must verify visually."]);
+  }
+  return out;}
+async function screenReport(rep,file,progress){
+  const steps=["Reading the document","Checking file type and structure","Validating GD number format","Cross-checking dates and station","Comparing with existing GD records"];
+  const flags=[]; let hard=0, soft=0; let info=null;
+  for(let i=0;i<steps.length;i++){
+    progress&&progress(i,steps);
+    if(i===0||i===1){ if(i===0) info=await inspectFile(file); }
+    await sleep(matchMedia("(prefers-reduced-motion: reduce)").matches?0:420);
+  }
+  progress&&progress(steps.length,steps);
+  if(!file){flags.push(["warn","No GD document attached — only the typed details could be checked."]);soft++;}
+  else {info.flags.forEach(f=>{flags.push(f);if(f[0]==="bad")hard++;else if(f[0]==="warn")soft++;});}
+  if(GD_RE.test(rep.gdNumber.trim())) flags.push(["good","GD number format is recognised."]); else {flags.push(["warn","GD number format is not recognised (expected e.g. DEMO-TURAG-125, GD-2026-123456 or 1234/2026)."]);soft++;}
+  if(rep.gdDate<rep.incidentDate){flags.push(["bad","GD date is before the incident date."]);hard++;}
+  else if(rep.gdDate>TODAY){flags.push(["bad","GD date is in the future."]);hard++;}
+  else {const gap=Math.round((Date.parse(rep.gdDate)-Date.parse(rep.incidentDate))/864e5); if(gap>30){flags.push(["warn","GD was filed "+gap+" days after the incident."]);soft++;} else flags.push(["good","GD date is consistent with the incident date."]);}
+  const link=gdLinked(rep.gdNumber);
+  if(link&&link.imei!==rep.imei){flags.push(["bad","This GD number is already linked to another device ("+MASK(link.imei)+")."]);hard++;}
+  const reg=REG.find(r=>r.gd.toUpperCase()===rep.gdNumber.trim().toUpperCase());
+  let regMatch=false;
+  if(reg){ if(reg.thana===rep.thana&&reg.date===rep.gdDate){regMatch=true;flags.push(["good","GD number, station and date match a record in the GD system."]);}
+    else {flags.push(["bad","GD number exists in the GD system but the station or date does not match."]);hard++;} }
+  const result=hard?"possible_tampering":(soft||!file)?"uncertain":"format_recognized";
+  const confidence=result==="possible_tampering"?Math.min(.92,.55+.12*hard):result==="format_recognized"?.78:.5;
+  return {result,confidence,flags,regMatch,file:info?{name:info.name,size:info.size,kind:info.kind}:null,at:new Date().toISOString()};}
+const SCR={format_recognized:["Format recognised","b-low"],uncertain:["Uncertain — needs a human","b-med"],possible_tampering:["Possible tampering","b-high"]};
+const flagHTML=fl=>fl.map(f=>`<div class="flag ${f[0]}">${esc(f[1])}</div>`).join("");
+const scrHTML=s=>`<div><span class="badge ${SCR[s.result][1]}">${SCR[s.result][0]}</span> <span class="sub">confidence ${(s.confidence*100).toFixed(0)}%</span></div><div class="meter"><i style="width:${s.confidence*100}%;background:${s.result==="possible_tampering"?"var(--red)":s.result==="uncertain"?"#d98a00":"var(--green)"}"></i></div><div style="margin-top:8px">${flagHTML(s.flags)}</div><p class="note">Rule-based demo screening of the uploaded file — it is not a trained ML model and not a final decision. An admin makes the final call.</p>`;
+
+/* ================= map abstraction ================= */
+
+/* ---------- map abstraction: Leaflet if available, offline SVG fallback ---------- */
+const maps={};
+function getMap(id){
+  if(maps[id]) return maps[id];
+  const el=document.getElementById(id); let m;
+  if(window.L && !window.__noLeaflet){
+    const map=L.map(el,{scrollWheelZoom:false}).setView([23.8,90.4],7);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+    const g=L.layerGroup().addTo(map);
+    m={leaflet:true,map,
+      render(o){g.clearLayers();const b=[];
+        (o.lines||[]).forEach(l=>{L.polyline(l.pts,{color:l.color||"#1f5fbf",weight:3,dashArray:"6 6"}).addTo(g);});
+        (o.points||[]).forEach(p=>{
+          const c=L.circleMarker([p.lat,p.lng],{radius:p.r||8,color:p.stroke||p.color,weight:p.kind==="me"?4:2,fillColor:p.color,fillOpacity:p.kind==="me"?.9:.55}).addTo(g);
+          if(p.popup)c.bindPopup(p.popup); if(p.label)c.bindTooltip(p.label,{permanent:!!p.perm,direction:"top"}); b.push([p.lat,p.lng]);});
+        if(o.fit!==false&&b.length) b.length===1?map.setView(b[0],o.zoom||13):map.fitBounds(b,{padding:[30,30],maxZoom:o.maxZoom||14});
+        if(o.onClick) map.off("click").on("click",e=>o.onClick(e.latlng.lat,e.latlng.lng)); },
+      invalidate(){map.invalidateSize();}};
+  } else {
+    m={leaflet:false,last:null,
+      render(o){m.last=o;const W=800,H=380,pad=40;const pts=(o.points||[]).slice();
+        let lats=pts.map(p=>p.lat),lngs=pts.map(p=>p.lng); if(!pts.length){lats=[20.7,26.6];lngs=[88,92.7];}
+        let a=Math.min(...lats),b=Math.max(...lats),c=Math.min(...lngs),d=Math.max(...lngs);
+        if(b-a<.02){a-=.02;b+=.02;} if(d-c<.02){c-=.02;d+=.02;}
+        const k=Math.cos(((a+b)/2)*Math.PI/180); const sx=(W-2*pad)/((d-c)*k),sy=(H-2*pad)/(b-a),s=Math.min(sx,sy);
+        const ox=(W-(d-c)*k*s)/2,oy=(H-(b-a)*s)/2;
+        const X=lng=>ox+(lng-c)*k*s,Y=lat=>H-oy-(lat-a)*s;
+        let h=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Schematic map"><rect width="${W}" height="${H}" fill="#eef2f7"/>`;
+        for(let i=1;i<8;i++){h+=`<line x1="${i*W/8}" y1="0" x2="${i*W/8}" y2="${H}" stroke="#dfe6ef"/><line x1="0" y1="${i*H/8}" x2="${W}" y2="${i*H/8}" stroke="#dfe6ef"/>`;}
+        (o.lines||[]).forEach(l=>{h+=`<line x1="${X(l.pts[0][1])}" y1="${Y(l.pts[0][0])}" x2="${X(l.pts[1][1])}" y2="${Y(l.pts[1][0])}" stroke="${l.color||"#1f5fbf"}" stroke-width="3" stroke-dasharray="6 6"/>`;});
+        pts.forEach(p=>{const x=X(p.lng),y=Y(p.lat);
+          h+=`<circle cx="${x}" cy="${y}" r="${p.r||8}" fill="${p.color}" fill-opacity="${p.kind==="me"?.9:.55}" stroke="${p.stroke||p.color}" stroke-width="${p.kind==="me"?4:2}"><title>${esc(p.label||"")}</title></circle>`;});
+        pts.filter(p=>p.label&&(p.perm||pts.length<=14)).forEach(p=>{h+=`<text x="${X(p.lng)+(p.r||8)+3}" y="${Y(p.lat)+4}" font-size="11" fill="#1b2430" paint-order="stroke" stroke="#eef2f7" stroke-width="3">${esc(p.label)}</text>`;});
+        h+=`<text x="8" y="${H-8}" font-size="11" fill="#5d6b7c">Offline schematic map — online, the real street map (OpenStreetMap) loads here.</text></svg>`;
+        el.innerHTML=h;},
+      invalidate(){if(m.last)m.render(m.last);}};
+  }
+  maps[id]=m; return m;
+}
+
+
+
+/* ================= navigation ================= */
+const NAV=[
+ ["home","Overview","🏠",["user","admin"]],["check","IMEI Checker","🔍",["user","admin"]],
+ ["report","Report lost phone","📝",["user"]],["mine","My reports","📄",["user"]],["buyer","Buyer checklist","✅",["user"]],
+ ["review","Review queue","🛡️",["admin"]],["activity","Check activity","👁️",["admin"]],["devices","Reported devices","📱",["admin"]],
+ ["gdc","GD connection","🔗",["admin"]],["audit","Audit log","🗂️",["admin"]],
+ ["risk","Risk areas","📊",["user","admin"]],["near","Nearest thana","📍",["user","admin"]]];
+let curTab="home";
+const pendingCount=()=>store.reports.filter(r=>r.status==="under_review").length;
+function renderNav(){
+  const role=me().role; let h="";
+  NAV.filter(n=>n[3].includes(role)).forEach(n=>{
+    const badge=n[0]==="review"&&pendingCount()?`<span class="nb">${pendingCount()}</span>`:"";
+    h+=`<button data-tab="${n[0]}" aria-selected="${n[0]===curTab}"><span class="ico">${n[2]}</span>${n[1]}${badge}</button>`;});
+  $("#side").innerHTML=h;}
+$("#side").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);});
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){showTab(g.dataset.go);}});
+function showTab(t){
+  const u=me(); if(!u) return;
+  if(!NAV.find(n=>n[0]===t&&n[3].includes(u.role))) t="home";
+  curTab=t; renderNav();
+  NAV.forEach(n=>{const s=$("#tab-"+n[0]); if(s){s.hidden=n[0]!==t; if(n[0]===t){s.style.animation="none";void s.offsetWidth;s.style.animation="";}}});
+  ({home:drawHome,check:drawCheck,report:drawReport,mine:drawMine,buyer:drawBuyer,review:drawReview,activity:drawActivity,devices:drawDevices,gdc:drawGdc,audit:drawAudit,risk:drawRisk,near:drawNear})[t]();
+  setTimeout(()=>Object.values(maps).forEach(m=>m.invalidate()),60);
+  window.scrollTo({top:0});}
+
+/* ================= auth ================= */
+const normPhone=s=>String(s).replace(/[\s-]/g,"").toLowerCase();
+function authErr(m){$("#authErr").innerHTML=m?`<div class="err" role="alert">${esc(m)}</div>`:"";}
+function setAuthTab(reg){$("#tLogin").setAttribute("aria-selected",!reg);$("#tReg").setAttribute("aria-selected",reg);$("#loginForm").hidden=reg;$("#regForm").hidden=!reg;authErr("");}
+$("#tLogin").onclick=()=>setAuthTab(false);$("#tReg").onclick=()=>setAuthTab(true);
+function doLogin(u){store.session=u.id;save();addAudit("login",u.role);enterApp();}
+$("#loginForm").addEventListener("submit",e=>{e.preventDefault();
+  const id=normPhone($("#lId").value),pw=$("#lPass").value;
+  const u=store.users.find(x=>normPhone(x.phone)===id&&x.pass===pw);
+  if(!u){authErr("Wrong phone/username or password.");return;} doLogin(u);});
+$("#regForm").addEventListener("submit",e=>{e.preventDefault();
+  const name=$("#rName").value.trim(),phone=$("#rPhone").value.trim(),pass=$("#rPass").value;
+  if(name.length<2){authErr("Enter your name.");return;}
+  if(!/^(\+?880|0)?1\d{9}$/.test(normPhone(phone).replace(/^\+/,""))&&!/^01\d{8,9}$/.test(normPhone(phone))){authErr("Enter a valid Bangladeshi mobile number, e.g. 01712-345678.");return;}
+  if(pass.length<6){authErr("Password must be at least 6 characters.");return;}
+  if(store.users.some(x=>normPhone(x.phone)===normPhone(phone))){authErr("This phone number is already registered. Log in instead.");return;}
+  const u={id:uid("u"),name,phone,pass,role:"user"};store.users.push(u);save();addAudit("register",name);doLogin(u);});
+$("#qUser").onclick=()=>doLogin(store.users[0]);$("#qAdmin").onclick=()=>doLogin(store.users[1]);
+$("#logout").onclick=()=>{addAudit("logout","");store.session=null;save();$("#app").style.display="none";$("#auth").style.display="grid";$("#notePanel").hidden=true;authErr("");};
+function enterApp(){
+  const u=me(); $("#auth").style.display="none";$("#app").style.display="block";
+  $("#uName").textContent=u.name;$("#uRole").textContent=u.role;
+  $("#whoAmI").innerHTML=`${esc(u.name)} · ${esc(u.phone)}`;
+  updateBell(); curTab="home"; showTab("home"); toast("Welcome, "+u.name,"good");}
+
+/* ================= notifications / theme ================= */
+function myNotes(){const u=me();return store.notes.filter(n=>n.toId===u.id||(u.role==="admin"&&n.toId==="admin"));}
+function updateBell(){if(!me())return;const c=myNotes().filter(n=>!n.read).length;$("#bellCnt").hidden=!c;$("#bellCnt").textContent=c;}
+$("#bell").onclick=()=>{const p=$("#notePanel");if(!p.hidden){p.hidden=true;return;}
+  const list=myNotes();p.innerHTML=list.length?list.slice(0,20).map(n=>`<div class="n ${n.read?"":"un"}"><b>${esc(n.title)}</b><br>${esc(n.body)}<br><span class="sub">${esc(fmtT(n.t))}</span></div>`).join(""):'<div class="n">No notifications yet.</div>';
+  p.hidden=false;list.forEach(n=>n.read=true);save();updateBell();};
+document.addEventListener("click",e=>{if(!e.target.closest("#bell,#notePanel"))$("#notePanel").hidden=true;});
+function applyTheme(){document.documentElement.dataset.theme=store.theme;}
+$("#themeBtn").onclick=()=>{store.theme=store.theme==="dark"?"light":"dark";save();applyTheme();};
+
+/* ================= location ================= */
+let myLoc=null;
+const areaSel=$("#meArea"), nearSel=$("#nearArea"), thSel=$("#rThana");
+D.thanas.forEach(t=>{const o=new Option(stName(t)+" — "+t.city,t.id); areaSel.add(o.cloneNode(true)); nearSel.add(o); thSel.add(o.cloneNode(true));});
+areaSel.value=store.area||"gps";
+function setManual(id){const t=TH[id]; myLoc={lat:t.lat,lng:t.lng,src:"manual",label:"Near "+stName(t)+", "+t.city};}
+function gps(timeout=8000){return new Promise(res=>{
+  if(!navigator.geolocation) return res(null);
+  navigator.geolocation.getCurrentPosition(p=>res({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)}),()=>res(null),{timeout,maximumAge:60000,enableHighAccuracy:false});});}
+async function ensureLoc(force){
+  if(areaSel.value!=="gps"){setManual(areaSel.value); $("#locStatus").textContent="Location (selected): "+myLoc.label; return myLoc;}
+  if(myLoc&&myLoc.src==="gps"&&!force) return myLoc;
+  $("#locStatus").textContent="Detecting your location… allow the browser prompt.";
+  const p=await gps();
+  if(p){myLoc={lat:p.lat,lng:p.lng,src:"gps",label:placeLabel(p.lat,p.lng)}; $("#locStatus").textContent="Location (GPS): "+myLoc.label+" · "+p.lat+", "+p.lng;}
+  else {setManual("uttara-w"); myLoc.src="fallback"; $("#locStatus").textContent="GPS unavailable or blocked — using demo location: "+myLoc.label+". Pick an area above to change it.";}
+  return myLoc;}
+areaSel.addEventListener("change",()=>{myLoc=null;store.area=areaSel.value;save();ensureLoc();});
+
+/* ================= activity log seed ================= */
+function seedLogs(){
+  const pick=[3,11,19,27,34,42,48,55,63,71,78,90], imeis=D.records;
+  const base=Date.parse(D.today+"T14:00:00+06:00");
+  return pick.map((k,i)=>{const who=D.records[k], tgt=imeis[(k*7+3)%100], rk=riskOfRec({report:tgt.report});
+    return {t:new Date(base-i*3.1*3600e3).toISOString(),name:who.name,phone:who.phone,lat:who.home.lat,lng:who.home.lng,
+      place:placeLabel(who.home.lat,who.home.lng),src:"seed",imei:tgt.device.imei,risk:rk,station:tgt.report?tgt.report.thana:null,uid:null};});}
+if(!store.logs){store.logs=seedLogs();save();}
+
+/* ================= home ================= */
+function drawHome(){
+  const u=me(), b=$("#homeBody");
+  if(u.role==="admin"){
+    const hi=weights().filter(a=>a.level==="High").length, top=weights()[0];
+    b.innerHTML=`<div class="hero"><h2>Admin overview</h2><p>Review reports, watch IMEI check activity and see where phones are going missing.</p><button class="btn" data-go="review">Open review queue${pendingCount()?" ("+pendingCount()+")":""}</button> <button class="btn" data-go="activity" style="margin-left:6px">Check activity</button></div>
+    <div class="tiles">${tiles([["Waiting for review",pendingCount(),"🛡️"],["Checks logged",store.logs.length,"👁️"],["Verified reports",allReports().filter(r=>r.status==="verified").length,"✅"],["High-risk areas",hi,"🔥"],["People in dataset",D.records.length,"👥"]])}</div>
+    <div class="card"><h2>Top risk area now</h2><div class="insight">${top?`<b>${esc(top.t.name)}, ${esc(top.t.city)}</b> — ${top.n} reports (${top.v} verified).`:"No data."}</div><button class="btn sec sm" data-go="risk">Open risk map</button></div>`;
+  } else {
+    const mine=store.reports.filter(r=>r.ownerId===u.id), checks=store.logs.filter(x=>x.uid===u.id);
+    const recent=checks.slice(0,5).map(x=>`<tr><td>${esc(fmtT(x.t))}</td><td>${esc(MASK(x.imei))}</td><td><span class="badge ${RISK[x.risk].bd}">${RISK[x.risk].short}</span></td></tr>`).join("");
+    b.innerHTML=`<div class="hero"><h2>Welcome, ${esc(u.name)} 👋</h2><p>Check a phone before you buy it, or report yours if it was lost or stolen.</p><button class="btn" data-go="check">🔍 Check an IMEI</button> <button class="btn" data-go="report" style="margin-left:6px">📝 Report my phone</button></div>
+    <div class="tiles">${tiles([["My reports",mine.length,"📄"],["Verified",mine.filter(r=>r.status==="verified").length,"✅"],["Waiting for review",mine.filter(r=>r.status==="under_review").length,"⏳"],["My IMEI checks",checks.length,"🔍"]])}</div>
+    <div class="card"><h2>Recent checks</h2>${recent?`<div class="scroll"><table><thead><tr><th>Time</th><th>IMEI</th><th>Result</th></tr></thead><tbody>${recent}</tbody></table></div>`:'<p class="sub">No checks yet. Try a sample IMEI in the IMEI Checker.</p>'}</div>`;
+  }
+  runCounts(b);}
+
+/* ================= checker ================= */
+function drawCheck(){const u=me();$("#whoAmI").innerHTML=`${esc(u.name)} · ${esc(u.phone)}`;ensureLoc();}
+const chips=$("#sampleChips");
+[["Verified report (Turag)",D.samples.verified],["Pending report",D.samples.pending],["Under review",D.samples.review],["No match",D.samples.clean],["Invalid IMEI","356789123456789"]]
+ .forEach(([l,v])=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=l+" · "+v;b.onclick=()=>{$("#imei").value=v;$("#imeiForm").requestSubmit();};chips.appendChild(b);});
+function summaryText(imei,rec,rk){const R=RISK[rk];let s="SafeService BD — IMEI "+imei+"\n"+R.head+"\n"+R.text;
+  if(rec&&rec.report){const t=TH[rec.report.thana];s+="\nGD station: "+stName(t)+", "+stLoc(t)+"\nGD: "+rec.report.gdNumber+" ("+R.ref+")";}return s+"\n(Demo data — not a real report.)";}
+let lastSummary="";
+function resultHTML(imei,rec,rk){
+  const R=RISK[rk]; let h=`<div class="res ${R.cls}"><dl class="kv" style="margin:0 0 8px"><dt>IMEI Number</dt><dd>${esc(imei)}</dd></dl>
+   <p class="ok" style="margin:0 0 8px">✔ Valid IMEI</p><h3>${rk==="reported"?"⚠ ":""}${esc(R.head)}</h3><p style="margin:4px 0 0">${esc(R.text)}</p>`;
+  if(rec&&rec.report){const t=TH[rec.report.thana];
+    h+=`<div class="stn"><h4>GD-linked police station</h4><div style="font-weight:700;font-size:16px">${esc(stName(t))}</div>
+      <div>${esc(stLoc(t))}</div>
+      <dl class="kv"><dt>Police station contact number</dt><dd>${esc(t.phone)} <span class="badge b-none">demo</span></dd>
+      <dt>GD Reference</dt><dd>${esc(R.ref)}<span style="font-weight:400;color:var(--mut)"> · ${esc(rec.report.gdNumber)} · ${esc(rec.report.gdDate)}</span></dd>
+      <dt>Device</dt><dd>${esc(rec.device.brand)} ${esc(rec.device.model)} · ${esc(rec.report.type)}</dd></dl></div>`;}
+  h+=`<p class="note">Illustrative result — not a real report or phone number.</p><button class="btn sec sm" type="button" id="copySum">📋 Copy summary</button></div>`;
+  return h;}
+$("#result").addEventListener("click",e=>{if(e.target.id==="copySum"){try{navigator.clipboard.writeText(lastSummary).then(()=>toast("Summary copied","good"),()=>toast("Copy blocked by the browser","bad"));}catch(x){toast("Copy not available","bad");}}});
+$("#imeiForm").addEventListener("submit",async e=>{
+  e.preventDefault(); const out=$("#result"); out.innerHTML="";
+  const imei=$("#imei").value.replace(/[\s-]/g,""), u=me();
+  if(!luhn(imei)){out.innerHTML='<div class="err" role="alert"><b>✖ Invalid IMEI.</b> Enter a 15-digit IMEI with a correct check digit. Dial *#06# on the phone to see it.</div>';$("#checkMapCard").hidden=true;return;}
+  const btn=$("#checkBtn"); btn.disabled=true; btn.textContent="Checking…";
+  try{
+    const loc=await ensureLoc();
+    const rec=lookup(imei), rk=riskOfRec(rec);
+    lastSummary=summaryText(imei,rec,rk);
+    out.innerHTML=resultHTML(imei,rec,rk);
+    store.logs.unshift({t:new Date().toISOString(),name:u.name,phone:u.phone,lat:loc.lat,lng:loc.lng,place:loc.label,src:loc.src,imei,risk:rk,station:rec&&rec.report?rec.report.thana:null,uid:u.id});
+    store.logs=store.logs.slice(0,200); save();
+    if(rk==="reported"&&u.role!=="admin") notify("admin","Verified-report hit",u.name+" ("+u.phone+") checked a reported IMEI "+MASK(imei)+" near "+loc.label+".");
+    const pts=[{lat:loc.lat,lng:loc.lng,color:"#1f5fbf",stroke:"#0b2e6b",r:9,kind:"me",label:"You",perm:true,popup:"You — "+esc(loc.label)}], lines=[];
+    const nn=nearest(loc.lat,loc.lng,1)[0];
+    if(rec&&rec.report){const t=TH[rec.report.thana];pts.push({lat:t.lat,lng:t.lng,color:"#b3261e",r:11,label:stName(t)+" (GD)",perm:true,popup:esc(stName(t))});lines.push({pts:[[loc.lat,loc.lng],[t.lat,t.lng]],color:"#b3261e"});}
+    if(!rec||!rec.report||nn.t.id!==rec.report.thana){pts.push({lat:nn.t.lat,lng:nn.t.lng,color:"#17703f",r:9,label:stName(nn.t)+" (nearest)",perm:true,popup:esc(stName(nn.t))});if(!rec||!rec.report)lines.push({pts:[[loc.lat,loc.lng],[nn.t.lat,nn.t.lng]],color:"#17703f"});}
+    $("#checkMapCard").hidden=false;
+    const m=getMap("mapCheck"); m.invalidate(); m.render({points:pts,lines});setTimeout(()=>{m.invalidate();m.render({points:pts,lines});},120);
+    let extra=`<b>Nearest police station to you:</b> ${esc(stName(nn.t))}, ${esc(nn.t.city)} — about ${nn.km.toFixed(1)} km · ${esc(nn.t.phone)} <span class="badge b-none">demo</span>`;
+    if(rec&&rec.report){const g=TH[rec.report.thana];extra+=`<br><b>GD station is ${hav(loc.lat,loc.lng,g.lat,g.lng).toFixed(1)} km from you.</b>`;}
+    $("#nearAfterCheck").innerHTML=extra;
+  } finally {btn.disabled=false;btn.textContent="Check IMEI";}
+});
+
+/* ================= report a lost phone ================= */
+function newImei(){let b="35"+Array.from({length:12},()=>Math.floor(Math.random()*10)).join("");let s=0;for(let i=0;i<14;i++){let d=+b[i];if(i%2===1){d*=2;if(d>9)d-=9;}s+=d;}return b+((10-s%10)%10);}
+const dayShift=(iso,n)=>new Date(Date.parse(iso)+n*864e5).toISOString().slice(0,10);
+function fillSample(registry){
+  let imei;do{imei=newImei();}while(lookup(imei));
+  const dv=[["Samsung","Galaxy A15"],["Xiaomi","Redmi Note 13"],["Realme","C55"],["Oppo","A58"]][Math.floor(Math.random()*4)];
+  $("#rImei").value=imei;$("#rBrand").value=dv[0];$("#rModel").value=dv[1];$("#rType").value=registry?"stolen":"lost";
+  if(registry){const r=REG.find(x=>!gdLinked(x.gd))||REG[0];$("#rGd").value=r.gd;$("#rGdDate").value=r.date;$("#rThana").value=r.thana;$("#rInc").value=dayShift(r.date,-1);}
+  else{$("#rGd").value="GD-2026-"+(100000+Math.floor(Math.random()*899999));$("#rGdDate").value=dayShift(TODAY,-1);$("#rInc").value=dayShift(TODAY,-2);$("#rThana").value="turag";}
+  $("#rDetails").value=registry?"Phone snatched near the market.":"Left in a rickshaw.";}
+$("#fillReg").onclick=()=>fillSample(true);$("#fillNew").onclick=()=>fillSample(false);
+function drawReport(){
+  $("#gdState").innerHTML=store.gdConnect?'<span class="badge b-low">GD connection: ON (simulated)</span>':'<span class="badge b-none">GD connection: OFF — admin review only</span>';
+  $("#rInc").max=TODAY;$("#rGdDate").max=TODAY;}
+function repErr(m){$("#repErr").innerHTML=m?`<div class="err" role="alert">${esc(m)}</div>`:"";}
+$("#repForm").addEventListener("submit",async e=>{
+  e.preventDefault();repErr("");const u=me();
+  const rep={imei:$("#rImei").value.replace(/[\s-]/g,""),brand:$("#rBrand").value.trim(),model:$("#rModel").value.trim(),type:$("#rType").value,
+    incidentDate:$("#rInc").value,thana:$("#rThana").value,gdNumber:$("#rGd").value.trim(),gdDate:$("#rGdDate").value,details:$("#rDetails").value.trim()};
+  const file=$("#rFile").files[0]||null;
+  if(!luhn(rep.imei)) return repErr("Enter a valid 15-digit IMEI (check digit must be correct).");
+  if(!rep.brand||!rep.model) return repErr("Enter the phone brand and model.");
+  if(!rep.incidentDate||!rep.gdDate||!rep.gdNumber) return repErr("Incident date, GD number and GD date are required.");
+  if(lookup(rep.imei)) return repErr("This IMEI already has an active report in SafeService BD.");
+  const btn=$("#repBtn");btn.disabled=true;btn.textContent="Screening…";
+  const card=$("#screenCard"),body=$("#screenBody");card.hidden=false;card.scrollIntoView({behavior:"smooth",block:"start"});
+  const paint=(i,steps)=>{body.innerHTML=`<div class="scr">${steps.map((s,k)=>`<div class="${k<=i?"on":""}">${k<i?'<span class="ck">✓</span>':k===i?'<span class="sp"></span>':'<span class="wt"></span>'}${esc(s)}</div>`).join("")}</div>`;};
+  try{
+    const scr=await screenReport(rep,file,paint);
+    let status="under_review",note="Sent to admin review.",auto=false;
+    if(store.gdConnect&&scr.regMatch&&scr.result!=="possible_tampering"){status="verified";auto=true;note="Auto-verified: GD number, station and date matched the GD system.";}
+    else if(!store.gdConnect) note="GD system is not connected — sent to admin review.";
+    else if(!REG.some(r=>r.gd.toUpperCase()===rep.gdNumber.toUpperCase())) note="GD number not found in the GD system — sent to admin review.";
+    else note="GD matched but the document or details were flagged — sent to admin review.";
+    const now=new Date().toISOString();
+    const r=Object.assign({id:"R-"+String(1000+store.reports.length+1),ownerId:u.id,ownerName:u.name,ownerPhone:u.phone,status,auto,screening:scr,
+      fileName:file?file.name:null,createdAt:now,history:[{t:now,s:"submitted",note:"Report submitted."},{t:now,s:"screened",note:"GD screening: "+SCR[scr.result][0]+"."},{t:now,s:status,note}]},rep);
+    store.reports.unshift(r);save();
+    addAudit("report_submit",r.id+" · IMEI "+MASK(rep.imei));addAudit("gd_screening",r.id+" · "+scr.result);
+    if(auto){addAudit("auto_verify",r.id+" · matched GD system");notify(u.id,"Report verified automatically",r.id+": "+note);}
+    else notify("admin","New report to review",r.id+" from "+u.name+" — screening: "+SCR[scr.result][0]+".");
+    renderNav();
+    body.innerHTML=`<div class="res ${auto?"green":"blue"}" style="margin-top:0"><h3>${auto?"✅ Report verified automatically":"⏳ Report submitted — waiting for admin review"}</h3><p style="margin:4px 0 0">${esc(note)}</p></div>
+      <div style="margin-top:12px"><b>GD document screening</b>${scrHTML(scr)}</div>
+      <div class="row" style="margin-top:12px"><button class="btn" type="button" data-go="mine">View my reports</button><button class="btn sec" type="button" data-go="check">Check this IMEI</button></div>`;
+    setTimeout(()=>$$(".meter i",body).forEach(i=>{const w=i.style.width;i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=w));}),20);
+    $("#repForm").reset();toast(auto?"Report auto-verified":"Report submitted","good");
+  }catch(err){body.innerHTML='<div class="err">Screening failed: '+esc(err.message||err)+'</div>';}
+  finally{btn.disabled=false;btn.textContent="Submit report";}
+});
+
+/* ================= my reports ================= */
+function stepper(r){
+  const s=r.status;
+  const st=[["Submitted","done"],["GD screening","done"],[r.auto?"GD system match":"Admin review",s==="under_review"?"now":s==="rejected"?"fail":"done"],[s==="rejected"?"Rejected":"Verified",s==="verified"||s==="recovered"?"done":s==="rejected"?"fail":"todo"]];
+  if(s==="recovered") st.push(["Recovered","done"]);
+  return `<div class="steps">${st.map((x,i)=>`<div class="step ${x[1]}"><i>${x[1]==="done"?"✓":x[1]==="fail"?"✕":x[1]==="now"?"…":i+1}</i>${x[0]}</div>`).join("")}</div>`;}
+const STB={verified:["Verified","b-low"],under_review:["Under review","b-none"],rejected:["Rejected","b-high"],recovered:["Recovered","b-low"],pending:["Pending","b-med"]};
+function drawMine(){
+  const u=me(), list=store.reports.filter(r=>r.ownerId===u.id), b=$("#mineBody");
+  if(!list.length){b.innerHTML='<p class="sub">You have not reported any phone yet.</p><button class="btn" data-go="report">📝 Report a lost phone</button>';return;}
+  b.innerHTML=list.map(r=>{const t=TH[r.thana];return `<div class="rep"><div class="h"><div><b>${esc(r.brand)} ${esc(r.model)}</b> · ${esc(MASK(r.imei))} · ${esc(r.type)}<br><span class="sub">${esc(r.id)} · GD ${esc(r.gdNumber)} (${esc(r.gdDate)}) · ${esc(stName(t))}, ${esc(t.city)}</span></div><span class="badge ${STB[r.status][1]}">${STB[r.status][0]}</span></div>
+    ${stepper(r)}
+    <p class="sub" style="margin:4px 0">${esc(r.history[r.history.length-1].note)}</p>
+    <details><summary class="sub" style="cursor:pointer">GD screening details</summary>${scrHTML(r.screening)}</details>
+    ${r.status==="verified"?`<div style="margin-top:10px"><button class="btn ok sm" data-act="recover" data-id="${esc(r.id)}">✔ I got my phone back</button></div>`:""}
+    ${r.status==="rejected"?`<p class="flag bad" style="margin-top:8px">Rejected by admin: ${esc(r.adminNote||"no reason given")}</p>`:""}</div>`;}).join("");}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]"); if(!b) return;
+  const r=store.reports.find(x=>x.id===b.dataset.id); if(!r) return;
+  if(b.dataset.act==="recover"){r.status="recovered";r.history.push({t:new Date().toISOString(),s:"recovered",note:"Owner marked the phone as recovered."});save();addAudit("recovered",r.id);notify("admin","Phone recovered",r.id+" was marked recovered by "+r.ownerName+".");toast("Great news! Report closed.","good");drawMine();}
+  if(b.dataset.act==="approve"||b.dataset.act==="reject"){
+    const note=($("#note-"+r.id)||{}).value||"";
+    if(b.dataset.act==="reject"&&!note.trim()){toast("Write a short reason before rejecting.","bad");return;}
+    const ok=b.dataset.act==="approve"; r.status=ok?"verified":"rejected"; r.adminNote=note.trim(); r.reviewedBy=me().name;
+    r.history.push({t:new Date().toISOString(),s:r.status,note:(ok?"Verified":"Rejected")+" by admin"+(note.trim()?": "+note.trim():".")});save();
+    addAudit(ok?"admin_approve":"admin_reject",r.id+(note.trim()?" · "+note.trim():""));
+    notify(r.ownerId,ok?"Your report was verified":"Your report was rejected",r.id+(ok?" is now verified.":": "+(note.trim()||"see details."))+"");
+    toast(ok?"Report verified":"Report rejected",ok?"good":"bad");renderNav();drawReview();}
+});
+
+/* ================= admin: review queue ================= */
+function drawReview(){
+  const q=store.reports.filter(r=>r.status==="under_review"), b=$("#reviewBody");
+  if(!q.length){b.innerHTML='<p class="sub">🎉 Nothing waiting. New reports that are not auto-verified appear here.</p>';return;}
+  b.innerHTML=q.map(r=>{const t=TH[r.thana];return `<div class="rep"><div class="h"><div><b>${esc(r.id)} · ${esc(r.brand)} ${esc(r.model)}</b> · IMEI ${esc(r.imei)} · ${esc(r.type)}<br><span class="sub">Reporter: ${esc(r.ownerName)} · ${esc(r.ownerPhone)} · ${esc(fmtT(r.createdAt))}</span></div><span class="badge ${SCR[r.screening.result][1]}">${SCR[r.screening.result][0]}</span></div>
+    <dl class="kv"><dt>GD number / date</dt><dd>${esc(r.gdNumber)} · ${esc(r.gdDate)}</dd><dt>Police station</dt><dd>${esc(stName(t))}, ${esc(t.city)}</dd><dt>Incident</dt><dd>${esc(r.incidentDate)} — ${esc(r.details||"no details")}</dd><dt>GD file</dt><dd>${esc(r.fileName||"not attached")}</dd></dl>
+    <div style="margin-top:8px">${scrHTML(r.screening)}</div>
+    <label style="margin-top:10px">Admin note (required to reject)<input id="note-${esc(r.id)}" placeholder="e.g. GD copy could not be confirmed"></label>
+    <div class="row" style="margin-top:10px"><button class="btn ok sm" data-act="approve" data-id="${esc(r.id)}">✔ Verify report</button><button class="btn no sm" data-act="reject" data-id="${esc(r.id)}">✖ Reject</button></div></div>`;}).join("");
+  setTimeout(()=>$$(".meter i",b).forEach(i=>{const w=i.style.width;i.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=w));}),20);}
+
+/* ================= admin: activity / devices / audit ================= */
+const RB=rk=>`<span class="badge ${RISK[rk].bd}">${RISK[rk].short}</span>`;
+function drawActivity(){
+  addAudit("view_activity","Admin viewed checker names, phones and locations");
+  const L=store.logs, fresh=Date.now()-15000;
+  $("#logBody").innerHTML=L.map(x=>`<tr class="${Date.parse(x.t)>fresh?"newrow":""}"><td>${esc(fmtT(x.t))}</td><td>${esc(x.name)}${x.src==="seed"?"":' <span class="badge b-none">live</span>'}</td><td>${esc(x.phone)}</td>
+   <td>${esc(x.place)}<br><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/?mlat=${x.lat}&mlon=${x.lng}#map=15/${x.lat}/${x.lng}">${(+x.lat).toFixed(4)}, ${(+x.lng).toFixed(4)}</a>${x.src==="gps"?" · GPS":x.src==="seed"?" · sample":" · approx."}</td>
+   <td>${esc(MASK(x.imei))}</td><td>${RB(x.risk)}</td></tr>`).join("");
+  const pts=L.slice(0,60).map(x=>({lat:+x.lat,lng:+x.lng,color:x.src==="seed"?"#5d6b7c":"#1f5fbf",r:7,label:x.name,popup:`<b>${esc(x.name)}</b><br>${esc(x.phone)}<br>${esc(x.place)}`}));
+  const m=getMap("mapAdmin"); m.render({points:pts,maxZoom:11}); setTimeout(()=>m.invalidate(),120);}
+$("#clearLogs").onclick=()=>{store.logs=seedLogs();save();drawActivity();};
+function download(name,rows){const csv=rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download=name;document.body.appendChild(a);a.click();a.remove();addAudit("export_csv",name);toast("Downloaded "+name,"good");}
+$("#exportLogs").onclick=()=>download("imei_check_activity.csv",[["time","name","phone","location","lat","lng","imei_last4","result"]].concat(store.logs.map(x=>[x.t,x.name,x.phone,x.place,x.lat,x.lng,x.imei.slice(-4),x.risk])));
+function devRows(){const rows=D.records.map(r=>({id:r.id,name:r.name,phone:r.phone,dev:r.device,imei:r.device.imei,status:r.report?({verified:"reported",under_review:"manual_review",pending:"potential_risk"}[r.report.status]):"no_match",thana:r.report?TH[r.report.thana]:null,gd:r.report?r.report.gdNumber:"",isNew:false}));
+  store.reports.forEach(r=>rows.unshift({id:r.id,name:r.ownerName,phone:r.ownerPhone,dev:{brand:r.brand,model:r.model},imei:r.imei,status:({verified:"reported",under_review:"manual_review",pending:"potential_risk"}[r.status]||"no_match"),thana:TH[r.thana],gd:r.gdNumber,isNew:true,raw:r.status}));
+  return rows;}
+function filteredDev(){const q=$("#adminSearch").value.trim().toLowerCase();
+  return devRows().filter(r=>!q||[r.name,r.phone,r.id,r.imei.slice(-4),r.gd,r.thana?r.thana.name+" "+r.thana.city:"",r.dev.brand,r.dev.model].join(" ").toLowerCase().includes(q));}
+function drawDevices(){
+  const rows=filteredDev();
+  $("#devBody").innerHTML=rows.map(r=>`<tr class="${r.isNew?"newrow":""}"><td>${esc(r.id)}${r.isNew?' <span class="badge b-none">new</span>':""}</td><td>${esc(r.name)}</td><td>${esc(r.phone)}</td><td>${esc(r.dev.brand)} ${esc(r.dev.model)}</td><td>${esc(MASK(r.imei))}</td><td>${RB(r.status)}</td><td>${r.thana?esc(stName(r.thana))+", "+esc(r.thana.city):"—"}</td><td>${r.gd?esc(r.gd):"—"}</td></tr>`).join("")||'<tr><td colspan="8">No match.</td></tr>';}
+$("#adminSearch").addEventListener("input",drawDevices);
+$("#exportDev").onclick=()=>download("reported_devices.csv",[["id","name","phone","brand","model","imei_last4","status","station","city","gd_number"]].concat(filteredDev().map(r=>[r.id,r.name,r.phone,r.dev.brand,r.dev.model,r.imei.slice(-4),r.status,r.thana?stName(r.thana):"",r.thana?r.thana.city:"",r.gd])));
+function drawAudit(){$("#auditBody").innerHTML=store.audit.length?store.audit.map(a=>`<tr><td>${esc(fmtT(a.t))}</td><td>${esc(a.actor)}</td><td><span class="badge b-none">${esc(a.action)}</span></td><td>${esc(a.detail)}</td></tr>`).join(""):'<tr><td colspan="4">No events yet.</td></tr>';}
+
+/* ================= admin: GD connection ================= */
+function drawGdc(){
+  $("#gdSwitch").checked=store.gdConnect;$("#gdSwitchLbl").textContent=store.gdConnect?"Connected (simulated): new GD numbers are matched automatically":"Not connected: every report goes to admin review";
+  $("#regBody").innerHTML=REG.map(r=>{const l=gdLinked(r.gd),t=TH[r.thana];return `<tr><td>${esc(r.gd)}</td><td>${esc(stName(t))}, ${esc(t.city)}</td><td>${esc(r.date)}</td><td>${l?esc(MASK(l.imei)):'<span class="badge b-low">free</span>'}</td></tr>`;}).join("");}
+$("#gdSwitch").addEventListener("change",()=>{store.gdConnect=$("#gdSwitch").checked;save();addAudit("gd_connection",store.gdConnect?"enabled (simulated)":"disabled");drawGdc();toast("GD connection "+(store.gdConnect?"ON":"OFF"),"good");});
+$("#regBtn").onclick=()=>{const q=$("#regQ").value.trim().toUpperCase(),out=$("#regRes");if(!q){out.innerHTML="";return;}
+  const r=REG.find(x=>x.gd.toUpperCase()===q),l=gdLinked(q),d=D.records.find(x=>x.report&&x.report.gdNumber.toUpperCase()===q);
+  out.innerHTML=r?`<div class="res green"><b>Found in GD system:</b> ${esc(r.gd)} · ${esc(stName(TH[r.thana]))} · ${esc(r.date)}<br>${l?"Already linked to device "+esc(MASK(l.imei))+".":"Not linked to any device yet — a new report with matching station and date will be verified automatically."}</div>`
+   :d?`<div class="res amber"><b>Found in dataset:</b> ${esc(q)} · linked to ${esc(MASK(d.device.imei))} (${esc(stName(TH[d.report.thana]))}).</div>`
+   :'<div class="res blue"><b>Not found.</b> A report using this number would go to admin review.</div>';};
+
+/* ================= buyer checklist ================= */
+const BUY=["Ask the seller for the IMEI (dial *#06#) and check it here before paying.","Make sure the IMEI on the box, the phone settings and the back label are the same.","Ask for the original box, bill or receipt.","Meet in a public, busy place — never at a quiet or unknown location.","Check that the phone is not locked (iCloud / Google account removed).","Do not pay in advance; pay only after the IMEI check and the handover.","If the result is “Reported” or “Potential risk”, do not buy — contact the police station."];
+function drawBuyer(){
+  $("#buyList").innerHTML=BUY.map((t,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${store.buy.includes(i)?"checked":""}><span>${esc(t)}</span></label>`).join("");updBuy();}
+function updBuy(){const p=Math.round(store.buy.length/BUY.length*100);$("#buyBar").style.width=p+"%";$("#buyTxt").textContent=store.buy.length+" of "+BUY.length+" steps done"+(p===100?" — you're ready to decide safely ✅":"");}
+$("#buyList").addEventListener("change",e=>{const i=+e.target.dataset.i;store.buy=e.target.checked?[...new Set([...store.buy,i])]:store.buy.filter(x=>x!==i);save();updBuy();});
+
+/* ================= risk analytics ================= */
+function weights(){
+  const fs=$("#fStatus").value, fd=$("#fDiv").value, ft=$("#fType").value, W={verified:1,under_review:.6,pending:.4};
+  const agg={}; D.thanas.forEach(t=>agg[t.id]={t,n:0,w:0,v:0});
+  allReports().forEach(p=>{ if(fs==="verified"&&p.status!=="verified")return; if(ft&&p.type!==ft)return;
+    const a=agg[p.thana]; if(fd==="__metro"?a.t.city!=="Dhaka":(fd&&a.t.division!==fd))return; a.n++; a.w+=W[p.status]; if(p.status==="verified")a.v++;});
+  const arr=Object.values(agg).filter(a=>a.n>0).sort((x,y)=>y.w-x.w||y.n-x.n); const mx=arr.length?arr[0].w:1;
+  arr.forEach(a=>{const f=a.w/mx;a.level=f>=.5?"High":f>=.25?"Medium":"Low";});
+  return arr;}
+const LC={High:"#b3261e",Medium:"#d98a00",Low:"#2e8b57"}, LB={High:"b-high",Medium:"b-med",Low:"b-low"};
+function growBars(root){setTimeout(()=>$$(".bar .t i",root).forEach(i=>i.style.width=i.dataset.w),30);}
+function drawRisk(){
+  const arr=weights(), total=arr.reduce((s,a)=>s+a.n,0), ver=arr.reduce((s,a)=>s+a.v,0), hi=arr.filter(a=>a.level==="High").length;
+  $("#riskTiles").innerHTML=tiles([["Reports in view",total],["Verified",ver],["High-risk areas",hi],["Areas with reports",arr.length]]);runCounts($("#riskTiles"));
+  if(!arr.length){$("#insight").textContent="No reports match this filter.";$("#areaBars").innerHTML="";}
+  else{const top=arr[0];$("#insight").innerHTML=`<b>Highest risk: ${esc(top.t.name)}, ${esc(top.t.city)}</b> — ${top.n} report${top.n>1?"s":""} (${top.v} verified). ${hi} area${hi===1?"":"s"} rated High.`;
+    $("#areaBars").innerHTML=arr.slice(0,10).map(a=>`<div class="bar"><span>${esc(a.t.name)}</span><span class="t"><i data-w="${Math.max(4,a.w/arr[0].w*100)}%" style="background:${LC[a.level]}"></i></span><span class="n">${a.n} · <span class="badge ${LB[a.level]}">${a.level}</span></span></div>`).join("");}
+  const dv={}; arr.forEach(a=>{dv[a.t.division]=(dv[a.t.division]||0)+a.n;});
+  const dArr=Object.entries(dv).sort((a,b)=>b[1]-a[1]), dm=dArr.length?dArr[0][1]:1;
+  $("#divBars").innerHTML=dArr.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i data-w="${v/dm*100}%" style="background:#2a6bc9"></i></span><span class="n">${v}</span></div>`).join("")||"<p class='sub'>No data.</p>";
+  growBars($("#tab-risk"));
+  const pts=arr.map(a=>({lat:a.t.lat,lng:a.t.lng,color:LC[a.level],r:6+a.n*2.2,perm:a.level!=="Low",label:`${a.t.name} — ${a.n} (${a.level})`,popup:`<b>${esc(a.t.name)}, ${esc(a.t.city)}</b><br>${a.n} reports · ${a.v} verified<br>Risk: <b>${a.level}</b><br>${esc(stName(a.t))}`}));
+  const m=getMap("mapRisk"); m.render({points:pts,maxZoom:12}); setTimeout(()=>{m.invalidate();},120);}
+["fStatus","fDiv","fType"].forEach(id=>$("#"+id).addEventListener("change",drawRisk));
+[...new Set(D.thanas.map(t=>t.division))].forEach(d=>$("#fDiv").add(new Option(d,d)));
+
+/* ================= nearest thana ================= */
+let nearPt=null;
+function drawNear(){
+  const m=getMap("mapNear");
+  if(!nearPt){ $("#nearList").innerHTML="";
+    m.render({points:D.thanas.map(t=>({lat:t.lat,lng:t.lng,color:"#17703f",r:6,label:stName(t),popup:esc(stName(t))+"<br>"+esc(t.city)})),onClick:(a,b)=>setNear(a,b,"map click")});
+    $("#nearMsg").textContent=m.leaflet?"Tip: you can also click anywhere on the map to set a location.":"";
+  } else setNear(nearPt.lat,nearPt.lng,nearPt.src,true);
+  setTimeout(()=>m.invalidate(),120);}
+function setNear(lat,lng,src){
+  nearPt={lat,lng,src}; const list=nearest(lat,lng,5), m=getMap("mapNear");
+  const pts=[{lat,lng,color:"#1f5fbf",stroke:"#0b2e6b",r:9,kind:"me",label:"You",perm:true}].concat(list.map((x,i)=>({lat:x.t.lat,lng:x.t.lng,color:i?"#17703f":"#b3261e",r:i?7:11,label:stName(x.t),perm:i===0,popup:`<b>${esc(stName(x.t))}</b><br>${esc(x.t.city)} · ${x.km.toFixed(1)} km`})));
+  m.render({points:pts,lines:[{pts:[[lat,lng],[list[0].t.lat,list[0].t.lng]],color:"#b3261e"}],onClick:(a,b)=>setNear(a,b,"map click"),maxZoom:13});
+  const n=list[0]; $("#nearMsg").innerHTML=`Your location: ${esc(src)} · ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+  $("#nearList").innerHTML=`<div class="res red" style="margin-top:0"><h3>Nearest: ${esc(stName(n.t))}</h3><div>${esc(stLoc(n.t))} — about <b>${n.km.toFixed(1)} km</b> away (straight line)</div><div>Contact: ${esc(n.t.phone)} <span class="badge b-none">demo number</span></div></div>
+   <div class="scroll" style="margin-top:10px"><table><thead><tr><th>#</th><th>Police station</th><th>City</th><th>Distance</th><th>Contact (demo)</th></tr></thead><tbody>${list.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(stName(x.t))}</td><td>${esc(x.t.city)}</td><td>${x.km.toFixed(1)} km</td><td>${esc(x.t.phone)}</td></tr>`).join("")}</tbody></table></div>`;}
+$("#nearGps").onclick=async()=>{$("#nearMsg").textContent="Detecting your location…";const p=await gps();
+  if(p){setNear(p.lat,p.lng,"GPS");} else {$("#nearMsg").textContent="GPS unavailable or blocked. Choose an area from the list instead.";}};
+nearSel.addEventListener("change",()=>{if(nearSel.value){const t=TH[nearSel.value];setNear(t.lat,t.lng,"selected area: "+t.name+", "+t.city);}});
+
+/* ================= boot ================= */
+applyTheme();
+if(areaSel.value!=="gps") setManual(areaSel.value);
+if(me()) enterApp(); else {store.session=null;$("#auth").style.display="grid";}
+window.__demo={luhn,nearest,weights,lookup,store:()=>store,showTab,REG};
+})();
+
+</script>
+</body>
+</html>

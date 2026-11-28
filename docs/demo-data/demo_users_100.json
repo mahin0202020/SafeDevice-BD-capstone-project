@@ -1,0 +1,907 @@
+{
+  "dataset": "demo_users_100",
+  "synthetic_notice": "DEMO / SYNTHETIC DATA ONLY \u2014 NOT REAL RECORDS",
+  "count": 100,
+  "records": [
+    {
+      "user_id": "DEMO-USR-0001",
+      "full_name": "Mahmud Uddin (DEMO)",
+      "email": "demo.user001@safedevice-demo.invalid",
+      "phone": "+880 1700-000001",
+      "role": "admin",
+      "registered_at": "2026-11-19",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0002",
+      "full_name": "Sabbir Uddin (DEMO)",
+      "email": "demo.user002@safedevice-demo.invalid",
+      "phone": "+880 1700-000002",
+      "role": "admin",
+      "registered_at": "2026-05-26",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0003",
+      "full_name": "Imran Roy (DEMO)",
+      "email": "demo.user003@safedevice-demo.invalid",
+      "phone": "+880 1700-000003",
+      "role": "user",
+      "registered_at": "2026-06-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0004",
+      "full_name": "Nayeem Sarker (DEMO)",
+      "email": "demo.user004@safedevice-demo.invalid",
+      "phone": "+880 1700-000004",
+      "role": "user",
+      "registered_at": "2026-10-09",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0005",
+      "full_name": "Nayeem Akter (DEMO)",
+      "email": "demo.user005@safedevice-demo.invalid",
+      "phone": "+880 1700-000005",
+      "role": "user",
+      "registered_at": "2026-06-27",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0006",
+      "full_name": "Arif Hossain (DEMO)",
+      "email": "demo.user006@safedevice-demo.invalid",
+      "phone": "+880 1700-000006",
+      "role": "user",
+      "registered_at": "2026-11-19",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0007",
+      "full_name": "Ashik Mia (DEMO)",
+      "email": "demo.user007@safedevice-demo.invalid",
+      "phone": "+880 1700-000007",
+      "role": "user",
+      "registered_at": "2026-11-05",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0008",
+      "full_name": "Imran Uddin (DEMO)",
+      "email": "demo.user008@safedevice-demo.invalid",
+      "phone": "+880 1700-000008",
+      "role": "user",
+      "registered_at": "2026-07-27",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0009",
+      "full_name": "Shakil Roy (DEMO)",
+      "email": "demo.user009@safedevice-demo.invalid",
+      "phone": "+880 1700-000009",
+      "role": "user",
+      "registered_at": "2026-11-13",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0010",
+      "full_name": "Sumaiya Roy (DEMO)",
+      "email": "demo.user010@safedevice-demo.invalid",
+      "phone": "+880 1700-000010",
+      "role": "user",
+      "registered_at": "2026-08-21",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0011",
+      "full_name": "Ashik Chowdhury (DEMO)",
+      "email": "demo.user011@safedevice-demo.invalid",
+      "phone": "+880 1700-000011",
+      "role": "user",
+      "registered_at": "2026-11-01",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0012",
+      "full_name": "Nusrat Mia (DEMO)",
+      "email": "demo.user012@safedevice-demo.invalid",
+      "phone": "+880 1700-000012",
+      "role": "user",
+      "registered_at": "2026-09-15",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0013",
+      "full_name": "Mahmud Sarker (DEMO)",
+      "email": "demo.user013@safedevice-demo.invalid",
+      "phone": "+880 1700-000013",
+      "role": "user",
+      "registered_at": "2026-07-02",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0014",
+      "full_name": "Rafiq Rahman (DEMO)",
+      "email": "demo.user014@safedevice-demo.invalid",
+      "phone": "+880 1700-000014",
+      "role": "user",
+      "registered_at": "2026-09-14",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0015",
+      "full_name": "Ashik Uddin (DEMO)",
+      "email": "demo.user015@safedevice-demo.invalid",
+      "phone": "+880 1700-000015",
+      "role": "user",
+      "registered_at": "2026-09-13",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0016",
+      "full_name": "Sadia Khan (DEMO)",
+      "email": "demo.user016@safedevice-demo.invalid",
+      "phone": "+880 1700-000016",
+      "role": "user",
+      "registered_at": "2026-06-25",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0017",
+      "full_name": "Imran Mia (DEMO)",
+      "email": "demo.user017@safedevice-demo.invalid",
+      "phone": "+880 1700-000017",
+      "role": "user",
+      "registered_at": "2026-08-26",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0018",
+      "full_name": "Tanvir Chowdhury (DEMO)",
+      "email": "demo.user018@safedevice-demo.invalid",
+      "phone": "+880 1700-000018",
+      "role": "user",
+      "registered_at": "2026-11-08",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0019",
+      "full_name": "Imran Roy (DEMO)",
+      "email": "demo.user019@safedevice-demo.invalid",
+      "phone": "+880 1700-000019",
+      "role": "user",
+      "registered_at": "2026-11-13",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0020",
+      "full_name": "Shakil Mia (DEMO)",
+      "email": "demo.user020@safedevice-demo.invalid",
+      "phone": "+880 1700-000020",
+      "role": "user",
+      "registered_at": "2026-07-23",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0021",
+      "full_name": "Faisal Sarker (DEMO)",
+      "email": "demo.user021@safedevice-demo.invalid",
+      "phone": "+880 1700-000021",
+      "role": "user",
+      "registered_at": "2026-08-08",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0022",
+      "full_name": "Rima Mia (DEMO)",
+      "email": "demo.user022@safedevice-demo.invalid",
+      "phone": "+880 1700-000022",
+      "role": "user",
+      "registered_at": "2026-06-05",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0023",
+      "full_name": "Jannat Rahman (DEMO)",
+      "email": "demo.user023@safedevice-demo.invalid",
+      "phone": "+880 1700-000023",
+      "role": "user",
+      "registered_at": "2026-08-30",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0024",
+      "full_name": "Tasnim Sheikh (DEMO)",
+      "email": "demo.user024@safedevice-demo.invalid",
+      "phone": "+880 1700-000024",
+      "role": "user",
+      "registered_at": "2026-10-04",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0025",
+      "full_name": "Farhana Rahman (DEMO)",
+      "email": "demo.user025@safedevice-demo.invalid",
+      "phone": "+880 1700-000025",
+      "role": "user",
+      "registered_at": "2026-07-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0026",
+      "full_name": "Faisal Rahman (DEMO)",
+      "email": "demo.user026@safedevice-demo.invalid",
+      "phone": "+880 1700-000026",
+      "role": "user",
+      "registered_at": "2026-10-31",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0027",
+      "full_name": "Jannat Islam (DEMO)",
+      "email": "demo.user027@safedevice-demo.invalid",
+      "phone": "+880 1700-000027",
+      "role": "user",
+      "registered_at": "2026-06-20",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0028",
+      "full_name": "Jannat Akter (DEMO)",
+      "email": "demo.user028@safedevice-demo.invalid",
+      "phone": "+880 1700-000028",
+      "role": "user",
+      "registered_at": "2026-07-18",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0029",
+      "full_name": "Farhana Sarker (DEMO)",
+      "email": "demo.user029@safedevice-demo.invalid",
+      "phone": "+880 1700-000029",
+      "role": "user",
+      "registered_at": "2026-11-11",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0030",
+      "full_name": "Lamia Sheikh (DEMO)",
+      "email": "demo.user030@safedevice-demo.invalid",
+      "phone": "+880 1700-000030",
+      "role": "user",
+      "registered_at": "2026-08-06",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0031",
+      "full_name": "Ashik Sheikh (DEMO)",
+      "email": "demo.user031@safedevice-demo.invalid",
+      "phone": "+880 1700-000031",
+      "role": "user",
+      "registered_at": "2026-10-26",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0032",
+      "full_name": "Sabbir Hasan (DEMO)",
+      "email": "demo.user032@safedevice-demo.invalid",
+      "phone": "+880 1700-000032",
+      "role": "user",
+      "registered_at": "2026-07-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0033",
+      "full_name": "Tasnim Mia (DEMO)",
+      "email": "demo.user033@safedevice-demo.invalid",
+      "phone": "+880 1700-000033",
+      "role": "user",
+      "registered_at": "2026-08-18",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0034",
+      "full_name": "Lamia Islam (DEMO)",
+      "email": "demo.user034@safedevice-demo.invalid",
+      "phone": "+880 1700-000034",
+      "role": "user",
+      "registered_at": "2026-06-01",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0035",
+      "full_name": "Imran Begum (DEMO)",
+      "email": "demo.user035@safedevice-demo.invalid",
+      "phone": "+880 1700-000035",
+      "role": "user",
+      "registered_at": "2026-07-23",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0036",
+      "full_name": "Rafiq Ahmed (DEMO)",
+      "email": "demo.user036@safedevice-demo.invalid",
+      "phone": "+880 1700-000036",
+      "role": "user",
+      "registered_at": "2026-09-13",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0037",
+      "full_name": "Faisal Akter (DEMO)",
+      "email": "demo.user037@safedevice-demo.invalid",
+      "phone": "+880 1700-000037",
+      "role": "user",
+      "registered_at": "2026-08-21",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0038",
+      "full_name": "Rubel Uddin (DEMO)",
+      "email": "demo.user038@safedevice-demo.invalid",
+      "phone": "+880 1700-000038",
+      "role": "user",
+      "registered_at": "2026-08-28",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0039",
+      "full_name": "Ashik Hossain (DEMO)",
+      "email": "demo.user039@safedevice-demo.invalid",
+      "phone": "+880 1700-000039",
+      "role": "user",
+      "registered_at": "2026-11-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0040",
+      "full_name": "Nusrat Islam (DEMO)",
+      "email": "demo.user040@safedevice-demo.invalid",
+      "phone": "+880 1700-000040",
+      "role": "user",
+      "registered_at": "2026-07-02",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0041",
+      "full_name": "Sadia Rahman (DEMO)",
+      "email": "demo.user041@safedevice-demo.invalid",
+      "phone": "+880 1700-000041",
+      "role": "user",
+      "registered_at": "2026-05-28",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0042",
+      "full_name": "Jannat Mia (DEMO)",
+      "email": "demo.user042@safedevice-demo.invalid",
+      "phone": "+880 1700-000042",
+      "role": "user",
+      "registered_at": "2026-07-11",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0043",
+      "full_name": "Nusrat Rahman (DEMO)",
+      "email": "demo.user043@safedevice-demo.invalid",
+      "phone": "+880 1700-000043",
+      "role": "user",
+      "registered_at": "2026-11-11",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0044",
+      "full_name": "Nayeem Roy (DEMO)",
+      "email": "demo.user044@safedevice-demo.invalid",
+      "phone": "+880 1700-000044",
+      "role": "user",
+      "registered_at": "2026-11-04",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0045",
+      "full_name": "Tanvir Khan (DEMO)",
+      "email": "demo.user045@safedevice-demo.invalid",
+      "phone": "+880 1700-000045",
+      "role": "user",
+      "registered_at": "2026-07-23",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0046",
+      "full_name": "Shakil Uddin (DEMO)",
+      "email": "demo.user046@safedevice-demo.invalid",
+      "phone": "+880 1700-000046",
+      "role": "user",
+      "registered_at": "2026-07-21",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0047",
+      "full_name": "Faisal Rahman (DEMO)",
+      "email": "demo.user047@safedevice-demo.invalid",
+      "phone": "+880 1700-000047",
+      "role": "user",
+      "registered_at": "2026-08-08",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0048",
+      "full_name": "Arif Begum (DEMO)",
+      "email": "demo.user048@safedevice-demo.invalid",
+      "phone": "+880 1700-000048",
+      "role": "user",
+      "registered_at": "2026-09-25",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0049",
+      "full_name": "Nayeem Sheikh (DEMO)",
+      "email": "demo.user049@safedevice-demo.invalid",
+      "phone": "+880 1700-000049",
+      "role": "user",
+      "registered_at": "2026-09-11",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0050",
+      "full_name": "Tasnim Khan (DEMO)",
+      "email": "demo.user050@safedevice-demo.invalid",
+      "phone": "+880 1700-000050",
+      "role": "user",
+      "registered_at": "2026-08-18",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0051",
+      "full_name": "Sadia Ahmed (DEMO)",
+      "email": "demo.user051@safedevice-demo.invalid",
+      "phone": "+880 1700-000051",
+      "role": "user",
+      "registered_at": "2026-08-20",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0052",
+      "full_name": "Tanvir Uddin (DEMO)",
+      "email": "demo.user052@safedevice-demo.invalid",
+      "phone": "+880 1700-000052",
+      "role": "user",
+      "registered_at": "2026-07-15",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0053",
+      "full_name": "Rafiq Talukder (DEMO)",
+      "email": "demo.user053@safedevice-demo.invalid",
+      "phone": "+880 1700-000053",
+      "role": "user",
+      "registered_at": "2026-08-12",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0054",
+      "full_name": "Tanvir Begum (DEMO)",
+      "email": "demo.user054@safedevice-demo.invalid",
+      "phone": "+880 1700-000054",
+      "role": "user",
+      "registered_at": "2026-10-15",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0055",
+      "full_name": "Tasnim Begum (DEMO)",
+      "email": "demo.user055@safedevice-demo.invalid",
+      "phone": "+880 1700-000055",
+      "role": "user",
+      "registered_at": "2026-09-20",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0056",
+      "full_name": "Tasnim Sheikh (DEMO)",
+      "email": "demo.user056@safedevice-demo.invalid",
+      "phone": "+880 1700-000056",
+      "role": "user",
+      "registered_at": "2026-07-01",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0057",
+      "full_name": "Faisal Islam (DEMO)",
+      "email": "demo.user057@safedevice-demo.invalid",
+      "phone": "+880 1700-000057",
+      "role": "user",
+      "registered_at": "2026-11-04",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0058",
+      "full_name": "Ashik Rahman (DEMO)",
+      "email": "demo.user058@safedevice-demo.invalid",
+      "phone": "+880 1700-000058",
+      "role": "user",
+      "registered_at": "2026-11-08",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0059",
+      "full_name": "Mim Ahmed (DEMO)",
+      "email": "demo.user059@safedevice-demo.invalid",
+      "phone": "+880 1700-000059",
+      "role": "user",
+      "registered_at": "2026-06-10",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0060",
+      "full_name": "Jannat Sarker (DEMO)",
+      "email": "demo.user060@safedevice-demo.invalid",
+      "phone": "+880 1700-000060",
+      "role": "user",
+      "registered_at": "2026-08-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0061",
+      "full_name": "Rima Hasan (DEMO)",
+      "email": "demo.user061@safedevice-demo.invalid",
+      "phone": "+880 1700-000061",
+      "role": "user",
+      "registered_at": "2026-09-04",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0062",
+      "full_name": "Tasnim Sheikh (DEMO)",
+      "email": "demo.user062@safedevice-demo.invalid",
+      "phone": "+880 1700-000062",
+      "role": "user",
+      "registered_at": "2026-10-28",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0063",
+      "full_name": "Shakil Mia (DEMO)",
+      "email": "demo.user063@safedevice-demo.invalid",
+      "phone": "+880 1700-000063",
+      "role": "user",
+      "registered_at": "2026-06-28",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0064",
+      "full_name": "Sadia Rahman (DEMO)",
+      "email": "demo.user064@safedevice-demo.invalid",
+      "phone": "+880 1700-000064",
+      "role": "user",
+      "registered_at": "2026-10-31",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0065",
+      "full_name": "Ashik Islam (DEMO)",
+      "email": "demo.user065@safedevice-demo.invalid",
+      "phone": "+880 1700-000065",
+      "role": "user",
+      "registered_at": "2026-08-29",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0066",
+      "full_name": "Imran Ahmed (DEMO)",
+      "email": "demo.user066@safedevice-demo.invalid",
+      "phone": "+880 1700-000066",
+      "role": "user",
+      "registered_at": "2026-08-14",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0067",
+      "full_name": "Arif Akter (DEMO)",
+      "email": "demo.user067@safedevice-demo.invalid",
+      "phone": "+880 1700-000067",
+      "role": "user",
+      "registered_at": "2026-11-08",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0068",
+      "full_name": "Nayeem Ahmed (DEMO)",
+      "email": "demo.user068@safedevice-demo.invalid",
+      "phone": "+880 1700-000068",
+      "role": "user",
+      "registered_at": "2026-05-29",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0069",
+      "full_name": "Shakil Mia (DEMO)",
+      "email": "demo.user069@safedevice-demo.invalid",
+      "phone": "+880 1700-000069",
+      "role": "user",
+      "registered_at": "2026-10-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0070",
+      "full_name": "Rubel Talukder (DEMO)",
+      "email": "demo.user070@safedevice-demo.invalid",
+      "phone": "+880 1700-000070",
+      "role": "user",
+      "registered_at": "2026-09-11",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0071",
+      "full_name": "Faisal Akter (DEMO)",
+      "email": "demo.user071@safedevice-demo.invalid",
+      "phone": "+880 1700-000071",
+      "role": "user",
+      "registered_at": "2026-07-10",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0072",
+      "full_name": "Arif Islam (DEMO)",
+      "email": "demo.user072@safedevice-demo.invalid",
+      "phone": "+880 1700-000072",
+      "role": "user",
+      "registered_at": "2026-07-07",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0073",
+      "full_name": "Tanvir Hasan (DEMO)",
+      "email": "demo.user073@safedevice-demo.invalid",
+      "phone": "+880 1700-000073",
+      "role": "user",
+      "registered_at": "2026-10-16",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0074",
+      "full_name": "Mahmud Hasan (DEMO)",
+      "email": "demo.user074@safedevice-demo.invalid",
+      "phone": "+880 1700-000074",
+      "role": "user",
+      "registered_at": "2026-07-29",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0075",
+      "full_name": "Mahmud Begum (DEMO)",
+      "email": "demo.user075@safedevice-demo.invalid",
+      "phone": "+880 1700-000075",
+      "role": "user",
+      "registered_at": "2026-08-27",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0076",
+      "full_name": "Mim Khan (DEMO)",
+      "email": "demo.user076@safedevice-demo.invalid",
+      "phone": "+880 1700-000076",
+      "role": "user",
+      "registered_at": "2026-07-07",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0077",
+      "full_name": "Ashik Uddin (DEMO)",
+      "email": "demo.user077@safedevice-demo.invalid",
+      "phone": "+880 1700-000077",
+      "role": "user",
+      "registered_at": "2026-09-29",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0078",
+      "full_name": "Shakil Rahman (DEMO)",
+      "email": "demo.user078@safedevice-demo.invalid",
+      "phone": "+880 1700-000078",
+      "role": "user",
+      "registered_at": "2026-07-02",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0079",
+      "full_name": "Ashik Ahmed (DEMO)",
+      "email": "demo.user079@safedevice-demo.invalid",
+      "phone": "+880 1700-000079",
+      "role": "user",
+      "registered_at": "2026-07-24",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0080",
+      "full_name": "Lamia Khan (DEMO)",
+      "email": "demo.user080@safedevice-demo.invalid",
+      "phone": "+880 1700-000080",
+      "role": "user",
+      "registered_at": "2026-08-24",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0081",
+      "full_name": "Lamia Begum (DEMO)",
+      "email": "demo.user081@safedevice-demo.invalid",
+      "phone": "+880 1700-000081",
+      "role": "user",
+      "registered_at": "2026-10-18",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0082",
+      "full_name": "Rafiq Hasan (DEMO)",
+      "email": "demo.user082@safedevice-demo.invalid",
+      "phone": "+880 1700-000082",
+      "role": "user",
+      "registered_at": "2026-07-17",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0083",
+      "full_name": "Sabbir Mia (DEMO)",
+      "email": "demo.user083@safedevice-demo.invalid",
+      "phone": "+880 1700-000083",
+      "role": "user",
+      "registered_at": "2026-06-24",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0084",
+      "full_name": "Shakil Uddin (DEMO)",
+      "email": "demo.user084@safedevice-demo.invalid",
+      "phone": "+880 1700-000084",
+      "role": "user",
+      "registered_at": "2026-10-31",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0085",
+      "full_name": "Shakil Rahman (DEMO)",
+      "email": "demo.user085@safedevice-demo.invalid",
+      "phone": "+880 1700-000085",
+      "role": "user",
+      "registered_at": "2026-05-26",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0086",
+      "full_name": "Rafiq Roy (DEMO)",
+      "email": "demo.user086@safedevice-demo.invalid",
+      "phone": "+880 1700-000086",
+      "role": "user",
+      "registered_at": "2026-06-19",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0087",
+      "full_name": "Sabbir Sarker (DEMO)",
+      "email": "demo.user087@safedevice-demo.invalid",
+      "phone": "+880 1700-000087",
+      "role": "user",
+      "registered_at": "2026-07-18",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0088",
+      "full_name": "Mim Chowdhury (DEMO)",
+      "email": "demo.user088@safedevice-demo.invalid",
+      "phone": "+880 1700-000088",
+      "role": "user",
+      "registered_at": "2026-08-09",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0089",
+      "full_name": "Mim Sheikh (DEMO)",
+      "email": "demo.user089@safedevice-demo.invalid",
+      "phone": "+880 1700-000089",
+      "role": "user",
+      "registered_at": "2026-07-01",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0090",
+      "full_name": "Arif Chowdhury (DEMO)",
+      "email": "demo.user090@safedevice-demo.invalid",
+      "phone": "+880 1700-000090",
+      "role": "user",
+      "registered_at": "2026-07-15",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0091",
+      "full_name": "Mim Begum (DEMO)",
+      "email": "demo.user091@safedevice-demo.invalid",
+      "phone": "+880 1700-000091",
+      "role": "user",
+      "registered_at": "2026-05-31",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0092",
+      "full_name": "Tanvir Akter (DEMO)",
+      "email": "demo.user092@safedevice-demo.invalid",
+      "phone": "+880 1700-000092",
+      "role": "user",
+      "registered_at": "2026-06-16",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0093",
+      "full_name": "Mahmud Akter (DEMO)",
+      "email": "demo.user093@safedevice-demo.invalid",
+      "phone": "+880 1700-000093",
+      "role": "user",
+      "registered_at": "2026-10-30",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0094",
+      "full_name": "Rafiq Sheikh (DEMO)",
+      "email": "demo.user094@safedevice-demo.invalid",
+      "phone": "+880 1700-000094",
+      "role": "user",
+      "registered_at": "2026-08-16",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0095",
+      "full_name": "Sadia Chowdhury (DEMO)",
+      "email": "demo.user095@safedevice-demo.invalid",
+      "phone": "+880 1700-000095",
+      "role": "user",
+      "registered_at": "2026-08-15",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0096",
+      "full_name": "Shakil Ahmed (DEMO)",
+      "email": "demo.user096@safedevice-demo.invalid",
+      "phone": "+880 1700-000096",
+      "role": "user",
+      "registered_at": "2026-09-01",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0097",
+      "full_name": "Mahmud Mia (DEMO)",
+      "email": "demo.user097@safedevice-demo.invalid",
+      "phone": "+880 1700-000097",
+      "role": "user",
+      "registered_at": "2026-05-27",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0098",
+      "full_name": "Sadia Mia (DEMO)",
+      "email": "demo.user098@safedevice-demo.invalid",
+      "phone": "+880 1700-000098",
+      "role": "user",
+      "registered_at": "2026-05-30",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0099",
+      "full_name": "Rima Talukder (DEMO)",
+      "email": "demo.user099@safedevice-demo.invalid",
+      "phone": "+880 1700-000099",
+      "role": "user",
+      "registered_at": "2026-10-10",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "user_id": "DEMO-USR-0100",
+      "full_name": "Jannat Ahmed (DEMO)",
+      "email": "demo.user100@safedevice-demo.invalid",
+      "phone": "+880 1700-000100",
+      "role": "user",
+      "registered_at": "2026-06-15",
+      "label": "DEMO / SYNTHETIC"
+    }
+  ]
+}

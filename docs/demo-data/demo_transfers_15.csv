@@ -1,0 +1,16 @@
+transfer_id,device_id,imei_or_serial,previous_owner,new_owner,transfer_date,seller_consent,buyer_consent,status,admin_review_status,label
+DEMO-TRF-001,DEMO-DEV-M052,356789120064199,Imran Roy (DEMO),Imran Uddin (DEMO),2026-10-13,True,True,accepted,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-002,DEMO-DEV-M053,354023118021595,Nayeem Akter (DEMO),Sumaiya Roy (DEMO),2026-11-18,True,False,pending,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-003,DEMO-DEV-M054,869347056564623,Ashik Mia (DEMO),Nusrat Mia (DEMO),2026-10-27,True,True,rejected,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-004,DEMO-DEV-M055,351756050444399,Shakil Roy (DEMO),Rafiq Rahman (DEMO),2026-10-21,True,True,completed,approved,DEMO / SYNTHETIC
+DEMO-TRF-005,DEMO-DEV-M056,358294060381578,Ashik Chowdhury (DEMO),Sadia Khan (DEMO),2026-10-24,True,True,accepted,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-006,DEMO-DEV-M057,869347054188193,Mahmud Sarker (DEMO),Tanvir Chowdhury (DEMO),2026-11-16,True,False,pending,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-007,DEMO-DEV-M058,864521051246452,Ashik Uddin (DEMO),Shakil Mia (DEMO),2026-10-14,True,True,rejected,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-008,DEMO-DEV-M059,358294064130153,Imran Mia (DEMO),Rima Mia (DEMO),2026-10-10,True,True,completed,approved,DEMO / SYNTHETIC
+DEMO-TRF-009,DEMO-DEV-M060,864521051499010,Imran Roy (DEMO),Tasnim Sheikh (DEMO),2026-10-25,True,True,accepted,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-010,DEMO-DEV-M061,358294064747766,Faisal Sarker (DEMO),Faisal Rahman (DEMO),2026-10-12,True,False,pending,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-011,DEMO-DEV-M062,869347056629723,Jannat Rahman (DEMO),Jannat Akter (DEMO),2026-11-07,True,True,rejected,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-012,DEMO-DEV-M063,358294069072517,Farhana Rahman (DEMO),Lamia Sheikh (DEMO),2026-10-09,True,True,completed,approved,DEMO / SYNTHETIC
+DEMO-TRF-013,DEMO-DEV-M064,351756056319686,Jannat Islam (DEMO),Sabbir Hasan (DEMO),2026-10-19,True,True,accepted,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-014,DEMO-DEV-M065,869347057703303,Farhana Sarker (DEMO),Lamia Islam (DEMO),2026-11-06,True,False,pending,pending_review,DEMO / SYNTHETIC
+DEMO-TRF-015,DEMO-DEV-M066,351756057820237,Ashik Sheikh (DEMO),Rafiq Ahmed (DEMO),2026-11-08,True,True,rejected,pending_review,DEMO / SYNTHETIC
