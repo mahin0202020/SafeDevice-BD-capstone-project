@@ -311,7 +311,7 @@ export default function ImeiChecker() {
       {result?.gd && (
         <section className="mt-4 rounded-lg border border-navy/15 bg-white p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-bold text-navy">Public Report Summary (Victim PII Protected)</h2>
+            <h2 className="font-bold text-navy">Verified Report Summary (Privacy Protected)</h2>
             {result.gd.isSynthetic && (
               <span className="rounded-full bg-caution-tint px-2.5 py-0.5 text-xs font-bold text-caution">
                 DEMO / SYNTHETIC RECORD
