@@ -96,7 +96,5 @@ uvicorn app.main:app --port 8000
 
 ## Development Journal
 
-| Date | Member | Tasks Completed | Key Files / Modules |
-|---|---|---|---|
-| 2026-11-28 | Mahin | Set up project layout, Supabase PostgreSQL schema, Auth/RLS policies, and Overview dashboard | `supabase/migrations/0001_schema.sql`, `0003_safedevice_complete.sql`, `components/AuthForm.tsx` |
-| 2026-11-28 | Farhan | Set up core backend API structure and initial Python FastAPI GD screening service | `app/api/reports/create/route.ts`, `ai-service/app/main.py` |
+ | 2026-11-29 | Mahin | Refined IMEI Checker Luhn validation, risk status cards, and station map | `lib/imei.ts`, `components/ImeiChecker.tsx`, `app/api/imei/check/route.ts` |
+| 2026-11-29 | Mahin | Implemented Lost/Stolen Report API and rule-based Online GD PDF screening | `app/api/reports/create/route.ts`, `ai-service/app/screening.py`, `lib/gd.ts` |
