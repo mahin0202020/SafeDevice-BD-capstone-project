@@ -95,8 +95,4 @@ uvicorn app.main:app --port 8000
 | **Farhan (Member 2)** | Backend APIs, AI Screening & Admin | Lost/Stolen Report API, Python FastAPI GD Screening, Risk Areas (Area-Wise Latest Reports), Admin Review Queue, Audit Logs & Cloud Sync |
 
 ## Development Journal
-
- | 2026-11-29 | Mahin | Refined IMEI Checker Luhn validation, risk status cards, and station map | `lib/imei.ts`, `components/ImeiChecker.tsx`, `app/api/imei/check/route.ts` |
-| 2026-11-29 | Mahin | Implemented Lost/Stolen Report API and rule-based Online GD PDF screening | `app/api/reports/create/route.ts`, `ai-service/app/screening.py`, `lib/gd.ts` |
-| 2026-11-30 | Mahin | Improved My Reports status tracker and buyer safety checklist UI | `app/dashboard/reports/page.tsx` |
- 
+ | 2026-11-30 | Mahin | Implemented core app layout and IMEI verification module (Luhn validation, risk status cards, and location options) | `lib/imei.ts`, `lib/locations.ts`, `components/ImeiChecker.tsx`, `app/layout.tsx`, `app/page.tsx` |
