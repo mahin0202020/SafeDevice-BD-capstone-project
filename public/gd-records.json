@@ -1,0 +1,118 @@
+{
+  "dataset": "gd-records",
+  "synthetic_notice": "DEMO / SYNTHETIC DATA ONLY — AUTOMATED SCREENING DOES NOT PROVE POLICE AUTHENTICITY",
+  "count": 6,
+  "records": [
+    {
+      "gd_doc_id": "DEMO-GDOC-001",
+      "report_id": "DEMO-REP-001",
+      "gd_number": "DEMO-TONGI-125",
+      "tracking_no": "DEMO101",
+      "gd_date": "2026-11-11",
+      "police_station": "Tongi West Thana (DEMO)",
+      "result": "format_recognized",
+      "screening_label": "No obvious issue detected",
+      "format_match_score": 0.95,
+      "tamper_score": 0.0,
+      "needs_admin_review": true,
+      "findings": [
+        { "level": "ok", "code": "footer_url", "message": "Footer shows a gd.police.gov.bd address (DEMO)." },
+        { "level": "ok", "code": "producer", "message": "Created by Chromium browser print, consistent with reference print (DEMO)." }
+      ],
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "gd_doc_id": "DEMO-GDOC-002",
+      "report_id": "DEMO-REP-002",
+      "gd_number": "DEMO-UTTARA-248",
+      "tracking_no": "DEMO102",
+      "gd_date": "2026-11-13",
+      "police_station": "Uttara West Thana (DEMO)",
+      "result": "uncertain",
+      "screening_label": "Missing information",
+      "format_match_score": 0.62,
+      "tamper_score": 0.2,
+      "needs_admin_review": true,
+      "findings": [
+        { "level": "warn", "code": "qr", "message": "QR code could not be read automatically (DEMO)." },
+        { "level": "warn", "code": "imei_absent", "message": "No 15-digit IMEI found in document text; manual serial verification required (DEMO)." }
+      ],
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "gd_doc_id": "DEMO-GDOC-003",
+      "report_id": "DEMO-REP-003",
+      "gd_number": "DEMO-MIRPUR-309",
+      "tracking_no": "DEMO103",
+      "gd_date": "2026-10-23",
+      "police_station": "Mirpur Model Thana (DEMO)",
+      "result": "format_recognized",
+      "screening_label": "No obvious issue detected",
+      "format_match_score": 0.92,
+      "tamper_score": 0.0,
+      "needs_admin_review": true,
+      "findings": [
+        { "level": "ok", "code": "imei_match", "message": "IMEI in the GD matches the reported IMEI (DEMO)." }
+      ],
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "gd_doc_id": "DEMO-GDOC-004",
+      "report_id": "DEMO-REP-004",
+      "gd_number": "DEMO-DHANMONDI-411",
+      "tracking_no": "DEMO104",
+      "gd_date": "2026-11-15",
+      "police_station": "Dhanmondi Thana (DEMO)",
+      "result": "possible_tampering",
+      "screening_label": "Possible text alteration",
+      "format_match_score": 0.75,
+      "tamper_score": 0.75,
+      "needs_admin_review": true,
+      "findings": [
+        { "level": "bad", "code": "editor", "message": "PDF metadata indicates re-saving with an external editor (DEMO signal)." },
+        { "level": "bad", "code": "incremental", "message": "Incremental %%EOF update detected (DEMO signal)." }
+      ],
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "gd_doc_id": "DEMO-GDOC-005",
+      "report_id": "DEMO-REP-005",
+      "gd_number": "DEMO-NGJ-512",
+      "tracking_no": "DEMO105",
+      "gd_date": "2026-11-09",
+      "police_station": "Narayanganj Sadar Thana (DEMO)",
+      "result": "uncertain",
+      "screening_label": "Possible layout inconsistency",
+      "format_match_score": 0.78,
+      "tamper_score": 0.25,
+      "needs_admin_review": true,
+      "findings": [
+        { "level": "warn", "code": "producer_other", "message": "Non-Chrome PDF producer detected; manual review recommended (DEMO)." }
+      ],
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "gd_doc_id": "DEMO-GDOC-006",
+      "report_id": "DEMO-REP-006",
+      "gd_number": "DEMO-CTG-605",
+      "tracking_no": "DEMO106",
+      "gd_date": "2026-10-19",
+      "police_station": "Chattogram Kotwali Thana (DEMO)",
+      "result": "unsupported",
+      "screening_label": "Low-quality document",
+      "format_match_score": 0.1,
+      "tamper_score": 0.0,
+      "needs_admin_review": true,
+      "findings": [
+        { "level": "bad", "code": "no_text", "message": "No readable text layer found (looks like a scanned photo). Sent to manual review (DEMO)." }
+      ],
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    }
+  ]
+}
