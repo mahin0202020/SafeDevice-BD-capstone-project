@@ -1,0 +1,91 @@
+{
+  "dataset": "phones",
+  "synthetic_notice": "DEMO / SYNTHETIC DATA ONLY — NOT REAL DEVICE RECORDS",
+  "count": 7,
+  "records": [
+    {
+      "device_id": "DEMO-DEV-M001",
+      "owner_user_id": "DEMO-USR-0001",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15 (DEMO)",
+      "imei_or_serial": "356789123456780",
+      "imei_last4": "6780",
+      "status": "verified",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L001",
+      "owner_user_id": "DEMO-USR-0002",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14 (DEMO)",
+      "imei_or_serial": "351756051523142",
+      "imei_last4": "3142",
+      "status": "pending",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M002",
+      "owner_user_id": "DEMO-USR-0003",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13 (DEMO)",
+      "imei_or_serial": "354023118842917",
+      "imei_last4": "2917",
+      "status": "recovered",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M003",
+      "owner_user_id": "DEMO-USR-0004",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13 (DEMO)",
+      "imei_or_serial": "864521057731200",
+      "imei_last4": "1200",
+      "status": "under_review",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M004",
+      "owner_user_id": "DEMO-USR-0005",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34 (DEMO)",
+      "imei_or_serial": "490154203237518",
+      "imei_last4": "7518",
+      "status": "no_report_found",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M005",
+      "owner_user_id": "DEMO-USR-0006",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58 (DEMO)",
+      "imei_or_serial": "351756050979741",
+      "imei_last4": "9741",
+      "status": "verified",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M006",
+      "owner_user_id": "DEMO-USR-0007",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55 (DEMO)",
+      "imei_or_serial": "864521052253457",
+      "imei_last4": "3457",
+      "status": "pending",
+      "is_synthetic": true,
+      "label": "DEMO / SYNTHETIC"
+    }
+  ]
+}
