@@ -1,0 +1,101 @@
+id,name,phone,imei,brand,model,status,type,gd_number,gd_date,incident_date,gd_station,station_city
+U001,Rahim Sarker,01700-000001,356789123456780,Samsung,Galaxy A15,verified,stolen,DEMO-TURAG-125,2026-09-03,2026-08-31,Turag Police Station,Dhaka
+U002,Lamia Begum,01700-000002,357409096804572,Realme,C55,under_review,stolen,DEMO-RAMP-563,2026-08-20,2026-08-19,Rampura Police Station,Dhaka
+U003,Sohel Hossain,01700-000003,358294067513629,Infinix,Hot 40,verified,stolen,DEMO-KHUL-694,2026-11-15,2026-11-15,Sonadanga Police Station,Khulna
+U004,Farhana Sarker,01700-000004,358294065205996,Samsung,Galaxy A15,no_report,,,,,,
+U005,Tanvir Mia,01700-000005,357409099298418,Xiaomi,Redmi 12,no_report,,,,,,
+U006,Habib Rahman,01700-000006,351132106283605,Oppo,A58,verified,lost,DEMO-MIRP-953,2026-11-08,2026-11-06,Mirpur Model Police Station,Dhaka
+U007,Rahim Ahmed,01700-000007,357409095475176,Oppo,A58,under_review,lost,DEMO-KOTW-257,2026-08-05,2026-08-04,Kotwali (Old Dhaka) Police Station,Dhaka
+U008,Afsana Khan,01700-000008,354023118603202,Infinix,Hot 40,no_report,,,,,,
+U009,Rafiq Begum,01700-000009,356789122838228,Tecno,Spark 20,verified,stolen,DEMO-UTTA-645,2026-10-15,2026-10-12,Uttara West Police Station,Dhaka
+U010,Sumaiya Chowdhury,01700-000010,358294067764727,Xiaomi,Redmi Note 13,verified,stolen,DEMO-DOUB-935,2026-10-31,2026-10-31,Double Mooring Police Station,Chattogram
+U011,Farhana Sheikh,01700-000011,869347056820520,Realme,C55,no_report,,,,,,
+U012,Afsana Talukder,01700-000012,352914089494823,Walton,Primo R9,no_report,,,,,,
+U013,Nasrin Ahmed,01700-000013,864521051854917,Symphony,Z60,no_report,,,,,,
+U014,Shabnam Roy,01700-000014,351132100013040,Walton,Primo R9,verified,stolen,DEMO-GULS-422,2026-09-06,2026-09-03,Gulshan Police Station,Dhaka
+U015,Ashik Ahmed,01700-000015,869347059397617,Apple,iPhone 13,verified,stolen,DEMO-LALB-498,2026-08-22,2026-08-20,Lalbagh Police Station,Dhaka
+U016,Lamia Talukder,01700-000016,356789124541465,Apple,iPhone 13,no_report,,,,,,
+U017,Sadia Ahmed,01700-000017,354023112911023,Tecno,Spark 20,verified,stolen,DEMO-MOTI-129,2026-08-27,2026-08-24,Motijheel Police Station,Dhaka
+U018,Shabnam Akter,01700-000018,351132103228082,Xiaomi,Redmi 12,pending,lost,DEMO-PALT-333,2026-10-14,2026-10-14,Paltan Police Station,Dhaka
+U019,Kamal Rahman,01700-000019,864521059128082,Symphony,Z60,no_report,,,,,,
+U020,Karim Uddin,01700-000020,352914087038267,Samsung,Galaxy A15,no_report,,,,,,
+U021,Shakil Chowdhury,01700-000021,869347055778794,Xiaomi,Redmi 12,pending,lost,DEMO-NARA-596,2026-09-24,2026-09-24,Narayanganj Sadar Police Station,Narayanganj
+U022,Rubel Talukder,01700-000022,356789122145848,Apple,iPhone 13,verified,lost,DEMO-BOGU-646,2026-07-24,2026-07-23,Bogura Sadar Police Station,Bogura
+U023,Nayeem Sarker,01700-000023,351132106882810,Samsung,Galaxy A15,under_review,stolen,DEMO-PAHA-417,2026-10-04,2026-10-04,Pahartali Police Station,Chattogram
+U024,Rafiq Islam,01700-000024,358294068452637,Walton,Primo R9,no_report,,,,,,
+U025,Kamal Chowdhury,01700-000025,864521058025826,Oppo,A58,verified,lost,DEMO-PANC-962,2026-09-13,2026-09-11,Panchlaish Police Station,Chattogram
+U026,Sadia Islam,01700-000026,352914082157112,Vivo,Y27,verified,lost,DEMO-UTTA-456,2026-08-28,2026-08-25,Uttara West Police Station,Dhaka
+U027,Sadia Khan,01700-000027,357409099511174,Symphony,Z60,under_review,lost,DEMO-CUMI-272,2026-08-25,2026-08-23,Cumilla Kotwali Police Station,Cumilla
+U028,Arif Sheikh,01700-000028,357409096523735,Tecno,Spark 20,pending,stolen,DEMO-DHAN-519,2026-08-13,2026-08-10,Dhanmondi Police Station,Dhaka
+U029,Habib Uddin,01700-000029,864521056451545,Tecno,Spark 20,no_report,,,,,,
+U030,Mahmud Chowdhury,01700-000030,354023114497666,Xiaomi,Redmi Note 13,pending,stolen,DEMO-MIRP-444,2026-08-21,2026-08-21,Mirpur Model Police Station,Dhaka
+U031,Tareq Mia,01700-000031,351132105506204,Xiaomi,Redmi 12,pending,stolen,DEMO-JATR-692,2026-11-02,2026-10-30,Jatrabari Police Station,Dhaka
+U032,Sohel Chowdhury,01700-000032,356789123145037,Samsung,Galaxy A15,no_report,,,,,,
+U033,Sadia Talukder,01700-000033,356789121253734,Xiaomi,Redmi 12,no_report,,,,,,
+U034,Rubel Uddin,01700-000034,864521051046027,Vivo,Y27,no_report,,,,,,
+U035,Sohel Uddin,01700-000035,869347055559749,Infinix,Hot 40,verified,lost,DEMO-GULS-759,2026-10-17,2026-10-14,Gulshan Police Station,Dhaka
+U036,Faisal Rahman,01700-000036,352914085486435,Realme,C55,verified,lost,DEMO-MIRP-843,2026-07-30,2026-07-28,Mirpur Model Police Station,Dhaka
+U037,Rubel Mia,01700-000037,869347057555216,Vivo,Y27,no_report,,,,,,
+U038,Mim Mia,01700-000038,351132101930739,Oppo,A58,no_report,,,,,,
+U039,Shakil Das,01700-000039,357409092855685,Tecno,Spark 20,no_report,,,,,,
+U040,Tanvir Talukder,01700-000040,864521059004424,Xiaomi,Redmi Note 13,pending,stolen,DEMO-MIRP-231,2026-08-22,2026-08-19,Mirpur Model Police Station,Dhaka
+U041,Sabbir Uddin,01700-000041,351132109780433,Xiaomi,Redmi Note 13,verified,stolen,DEMO-MIRP-796,2026-11-07,2026-11-04,Mirpur Model Police Station,Dhaka
+U042,Lamia Mia,01700-000042,357409090015944,Samsung,Galaxy A15,verified,lost,DEMO-MIRP-989,2026-09-12,2026-09-12,Mirpur Model Police Station,Dhaka
+U043,Sabbir Khan,01700-000043,357409093528661,Xiaomi,Redmi 12,no_report,,,,,,
+U044,Lamia Begum,01700-000044,357409091331159,Oppo,A58,verified,lost,DEMO-KAFR-276,2026-10-27,2026-10-26,Kafrul Police Station,Dhaka
+U045,Shabnam Ahmed,01700-000045,864521054456074,Oppo,A58,verified,stolen,DEMO-KOTW-599,2026-08-01,2026-07-31,Kotwali (Old Dhaka) Police Station,Dhaka
+U046,Tasnim Chowdhury,01700-000046,351132109908547,Realme,C55,verified,stolen,DEMO-UTTA-659,2026-09-17,2026-09-17,Uttara East Police Station,Dhaka
+U047,Farhana Sarker,01700-000047,354023118791692,Samsung,Galaxy A15,verified,lost,DEMO-CTG-256,2026-09-09,2026-09-07,Kotwali Police Station,Chattogram
+U048,Farhana Islam,01700-000048,358294060019814,Oppo,A58,pending,lost,DEMO-MIRP-414,2026-10-07,2026-10-04,Mirpur Model Police Station,Dhaka
+U049,Masud Talukder,01700-000049,351132103856072,Xiaomi,Redmi 12,no_report,,,,,,
+U050,Jannat Sarker,01700-000050,357409098073606,Apple,iPhone 13,verified,lost,DEMO-PALL-981,2026-10-11,2026-10-09,Pallabi Police Station,Dhaka
+U051,Habib Ahmed,01700-000051,864521058195397,Symphony,Z60,no_report,,,,,,
+U052,Farhana Das,01700-000052,351132100330428,Apple,iPhone 13,no_report,,,,,,
+U053,Shirin Ahmed,01700-000053,354023117805782,Xiaomi,Redmi 12,verified,lost,DEMO-UTTA-766,2026-07-26,2026-07-23,Uttara East Police Station,Dhaka
+U054,Nasrin Hossain,01700-000054,352914080490747,Walton,Primo R9,no_report,,,,,,
+U055,Rubel Sarker,01700-000055,352914087085383,Oppo,A58,pending,lost,DEMO-MOTI-523,2026-11-14,2026-11-11,Motijheel Police Station,Dhaka
+U056,Ashik Islam,01700-000056,352914082838562,Xiaomi,Redmi Note 13,no_report,,,,,,
+U057,Rima Hossain,01700-000057,864521059837252,Tecno,Spark 20,under_review,lost,DEMO-MIRP-933,2026-11-01,2026-10-29,Mirpur Model Police Station,Dhaka
+U058,Kamal Uddin,01700-000058,869347058519047,Vivo,Y27,no_report,,,,,,
+U059,Nasrin Sarker,01700-000059,864521054800529,Infinix,Hot 40,no_report,,,,,,
+U060,Sabbir Sarker,01700-000060,357409091120982,Oppo,A58,verified,lost,DEMO-GULS-554,2026-10-16,2026-10-14,Gulshan Police Station,Dhaka
+U061,Nasrin Ahmed,01700-000061,354023111357160,Realme,C55,pending,stolen,DEMO-BOGU-356,2026-09-23,2026-09-20,Bogura Sadar Police Station,Bogura
+U062,Nayeem Roy,01700-000062,864521051980332,Symphony,Z60,verified,stolen,DEMO-TONG-330,2026-08-12,2026-08-10,Tongi Police Station,Gazipur
+U063,Shabnam Islam,01700-000063,869347058639845,Vivo,Y27,verified,stolen,DEMO-MIRP-455,2026-10-01,2026-09-28,Mirpur Model Police Station,Dhaka
+U064,Karim Talukder,01700-000064,352914084269279,Vivo,Y27,verified,lost,DEMO-GULS-726,2026-08-22,2026-08-20,Gulshan Police Station,Dhaka
+U065,Rubel Chowdhury,01700-000065,358294066388494,Oppo,A58,verified,stolen,DEMO-TONG-638,2026-10-03,2026-10-02,Tongi Police Station,Gazipur
+U066,Jamal Sarker,01700-000066,352914088965013,Symphony,Z60,under_review,stolen,DEMO-TURA-584,2026-08-29,2026-08-28,Turag Police Station,Dhaka
+U067,Nusrat Mia,01700-000067,354023111361790,Samsung,Galaxy A34,verified,lost,DEMO-DHAN-526,2026-07-27,2026-07-26,Dhanmondi Police Station,Dhaka
+U068,Imran Sheikh,01700-000068,869347052761132,Samsung,Galaxy A34,no_report,,,,,,
+U069,Imran Hossain,01700-000069,352914082771862,Symphony,Z60,pending,stolen,DEMO-MOHA-533,2026-11-13,2026-11-13,Mohammadpur Police Station,Dhaka
+U070,Jannat Chowdhury,01700-000070,354023110626144,Tecno,Spark 20,under_review,lost,DEMO-DHAN-458,2026-09-23,2026-09-22,Dhanmondi Police Station,Dhaka
+U071,Afsana Das,01700-000071,358294066135168,Walton,Primo R9,under_review,stolen,DEMO-TURA-426,2026-08-12,2026-08-09,Turag Police Station,Dhaka
+U072,Nayeem Khan,01700-000072,864521058640897,Tecno,Spark 20,verified,stolen,DEMO-PAHA-312,2026-09-27,2026-09-24,Pahartali Police Station,Chattogram
+U073,Nayeem Rahman,01700-000073,354023119303992,Walton,Primo R9,pending,lost,DEMO-MIRP-776,2026-07-23,2026-07-21,Mirpur Model Police Station,Dhaka
+U074,Masud Sarker,01700-000074,354023115679593,Apple,iPhone 13,verified,stolen,DEMO-TEJG-853,2026-10-03,2026-10-01,Tejgaon Police Station,Dhaka
+U075,Rahim Chowdhury,01700-000075,357409090904881,Apple,iPhone 13,no_report,,,,,,
+U076,Mou Sheikh,01700-000076,358294060330138,Tecno,Spark 20,no_report,,,,,,
+U077,Tareq Begum,01700-000077,356789124216316,Samsung,Galaxy A34,verified,lost,DEMO-RAJS-703,2026-11-05,2026-11-02,Boalia Police Station,Rajshahi
+U078,Tareq Talukder,01700-000078,358294066587301,Samsung,Galaxy A15,pending,lost,DEMO-TURA-721,2026-08-29,2026-08-26,Turag Police Station,Dhaka
+U079,Afsana Akter,01700-000079,357409092041260,Realme,C55,verified,lost,DEMO-SAVA-310,2026-09-19,2026-09-17,Savar Police Station,Savar
+U080,Nayeem Ahmed,01700-000080,352914087615619,Samsung,Galaxy A34,verified,lost,DEMO-MIRP-383,2026-09-04,2026-09-03,Mirpur Model Police Station,Dhaka
+U081,Mou Mia,01700-000081,354023118137854,Oppo,A58,verified,lost,DEMO-PALL-298,2026-10-27,2026-10-25,Pallabi Police Station,Dhaka
+U082,Afsana Uddin,01700-000082,869347053325713,Realme,C55,verified,stolen,DEMO-JATR-917,2026-08-28,2026-08-28,Jatrabari Police Station,Dhaka
+U083,Shirin Khan,01700-000083,358294067042470,Tecno,Spark 20,no_report,,,,,,
+U084,Mou Hossain,01700-000084,351132101754428,Walton,Primo R9,verified,lost,DEMO-BARI-169,2026-08-03,2026-08-01,Barishal Kotwali Police Station,Barishal
+U085,Tasnim Uddin,01700-000085,356789120530512,Xiaomi,Redmi 12,verified,stolen,DEMO-TONG-799,2026-08-02,2026-07-31,Tongi Police Station,Gazipur
+U086,Karim Chowdhury,01700-000086,357409097605531,Infinix,Hot 40,pending,stolen,DEMO-MOTI-916,2026-08-29,2026-08-26,Motijheel Police Station,Dhaka
+U087,Rahim Akter,01700-000087,356789129072763,Realme,C55,no_report,,,,,,
+U088,Shakil Hossain,01700-000088,351132103343709,Xiaomi,Redmi 12,no_report,,,,,,
+U089,Shabnam Sheikh,01700-000089,864521053942462,Infinix,Hot 40,no_report,,,,,,
+U090,Shabnam Akter,01700-000090,352914089899740,Symphony,Z60,no_report,,,,,,
+U091,Arif Mia,01700-000091,352914084217237,Samsung,Galaxy A34,pending,stolen,DEMO-GULS-577,2026-10-10,2026-10-07,Gulshan Police Station,Dhaka
+U092,Lamia Sheikh,01700-000092,354023110475161,Walton,Primo R9,no_report,,,,,,
+U093,Imran Talukder,01700-000093,358294061082357,Infinix,Hot 40,no_report,,,,,,
+U094,Nasrin Rahman,01700-000094,358294062947475,Samsung,Galaxy A15,no_report,,,,,,
+U095,Sadia Islam,01700-000095,358294066026193,Walton,Primo R9,verified,lost,DEMO-MYME-856,2026-08-19,2026-08-19,Mymensingh Kotwali Police Station,Mymensingh
+U096,Karim Uddin,01700-000096,864521050070093,Symphony,Z60,verified,lost,DEMO-UTTA-870,2026-11-10,2026-11-09,Uttara West Police Station,Dhaka
+U097,Karim Chowdhury,01700-000097,356789123048876,Realme,C55,no_report,,,,,,
+U098,Jamal Roy,01700-000098,354023114635117,Samsung,Galaxy A34,no_report,,,,,,
+U099,Karim Roy,01700-000099,356789123004267,Walton,Primo R9,no_report,,,,,,
+U100,Imran Chowdhury,01700-000100,864521059301267,Symphony,Z60,under_review,lost,DEMO-UTTA-894,2026-11-07,2026-11-04,Uttara East Police Station,Dhaka

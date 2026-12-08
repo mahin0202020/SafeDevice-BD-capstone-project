@@ -1,0 +1,1717 @@
+{
+  "dataset": "demo_devices_190",
+  "synthetic_notice": "DEMO / SYNTHETIC DATA ONLY \u2014 NOT REAL RECORDS",
+  "count": 190,
+  "records": [
+    {
+      "device_id": "DEMO-DEV-M001",
+      "owner_user_id": "DEMO-USR-0001",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "356789123456780",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M002",
+      "owner_user_id": "DEMO-USR-0002",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "354023118842917",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M003",
+      "owner_user_id": "DEMO-USR-0003",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "864521057731200",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M004",
+      "owner_user_id": "DEMO-USR-0004",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "490154203237518",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M005",
+      "owner_user_id": "DEMO-USR-0005",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "351756050979741",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M006",
+      "owner_user_id": "DEMO-USR-0006",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "869347053728999",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M007",
+      "owner_user_id": "DEMO-USR-0007",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294064633354",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M008",
+      "owner_user_id": "DEMO-USR-0008",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "354023116196209",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M009",
+      "owner_user_id": "DEMO-USR-0009",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "358294060650741",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M010",
+      "owner_user_id": "DEMO-USR-0010",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "864521052253457",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M011",
+      "owner_user_id": "DEMO-USR-0011",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "351756059144578",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M012",
+      "owner_user_id": "DEMO-USR-0012",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "864521054530795",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M013",
+      "owner_user_id": "DEMO-USR-0013",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294067734498",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M014",
+      "owner_user_id": "DEMO-USR-0014",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "351756056154976",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M015",
+      "owner_user_id": "DEMO-USR-0015",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "354023115395422",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M016",
+      "owner_user_id": "DEMO-USR-0016",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "354023113961043",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M017",
+      "owner_user_id": "DEMO-USR-0017",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "356789122852633",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M018",
+      "owner_user_id": "DEMO-USR-0018",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "356789125764058",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M019",
+      "owner_user_id": "DEMO-USR-0019",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "356789124388784",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M020",
+      "owner_user_id": "DEMO-USR-0020",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "354023112175066",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M021",
+      "owner_user_id": "DEMO-USR-0021",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "358294064085647",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M022",
+      "owner_user_id": "DEMO-USR-0022",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "351756051003046",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M023",
+      "owner_user_id": "DEMO-USR-0023",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "356789127132957",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M024",
+      "owner_user_id": "DEMO-USR-0024",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "356789120077845",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M025",
+      "owner_user_id": "DEMO-USR-0025",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "864521050394782",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M026",
+      "owner_user_id": "DEMO-USR-0026",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "864521058198177",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M027",
+      "owner_user_id": "DEMO-USR-0027",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "864521052570371",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M028",
+      "owner_user_id": "DEMO-USR-0028",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "356789125021954",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M029",
+      "owner_user_id": "DEMO-USR-0029",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "864521051556645",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M030",
+      "owner_user_id": "DEMO-USR-0030",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "356789126867900",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M031",
+      "owner_user_id": "DEMO-USR-0031",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "356789121499246",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M032",
+      "owner_user_id": "DEMO-USR-0032",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "351756058723810",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M033",
+      "owner_user_id": "DEMO-USR-0033",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "358294062490161",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M034",
+      "owner_user_id": "DEMO-USR-0034",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "354023110144213",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M035",
+      "owner_user_id": "DEMO-USR-0035",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "358294063692831",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M036",
+      "owner_user_id": "DEMO-USR-0036",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "354023111753764",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M037",
+      "owner_user_id": "DEMO-USR-0037",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "356789120834716",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M038",
+      "owner_user_id": "DEMO-USR-0038",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "864521052306248",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M039",
+      "owner_user_id": "DEMO-USR-0039",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "356789124749928",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M040",
+      "owner_user_id": "DEMO-USR-0040",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "358294068322079",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M041",
+      "owner_user_id": "DEMO-USR-0041",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "358294066236784",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M042",
+      "owner_user_id": "DEMO-USR-0042",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "356789125850709",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M043",
+      "owner_user_id": "DEMO-USR-0043",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "354023119172330",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M044",
+      "owner_user_id": "DEMO-USR-0044",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "354023118633886",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M045",
+      "owner_user_id": "DEMO-USR-0045",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "358294069617279",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M046",
+      "owner_user_id": "DEMO-USR-0046",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "356789124518588",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M047",
+      "owner_user_id": "DEMO-USR-0047",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "351756057165112",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M048",
+      "owner_user_id": "DEMO-USR-0048",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "864521051449627",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M049",
+      "owner_user_id": "DEMO-USR-0049",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "864521055827018",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M050",
+      "owner_user_id": "DEMO-USR-0050",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "869347059660964",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M051",
+      "owner_user_id": "DEMO-USR-0051",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "358294061019995",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M052",
+      "owner_user_id": "DEMO-USR-0052",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "356789120064199",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M053",
+      "owner_user_id": "DEMO-USR-0053",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "354023118021595",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M054",
+      "owner_user_id": "DEMO-USR-0054",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "869347056564623",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M055",
+      "owner_user_id": "DEMO-USR-0055",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "351756050444399",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M056",
+      "owner_user_id": "DEMO-USR-0056",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "358294060381578",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M057",
+      "owner_user_id": "DEMO-USR-0057",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "869347054188193",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M058",
+      "owner_user_id": "DEMO-USR-0058",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "864521051246452",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M059",
+      "owner_user_id": "DEMO-USR-0059",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "358294064130153",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M060",
+      "owner_user_id": "DEMO-USR-0060",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "864521051499010",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M061",
+      "owner_user_id": "DEMO-USR-0061",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294064747766",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M062",
+      "owner_user_id": "DEMO-USR-0062",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "869347056629723",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M063",
+      "owner_user_id": "DEMO-USR-0063",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "358294069072517",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M064",
+      "owner_user_id": "DEMO-USR-0064",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "351756056319686",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M065",
+      "owner_user_id": "DEMO-USR-0065",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "869347057703303",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M066",
+      "owner_user_id": "DEMO-USR-0066",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "351756057820237",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M067",
+      "owner_user_id": "DEMO-USR-0067",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "351756051629204",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M068",
+      "owner_user_id": "DEMO-USR-0068",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "869347059573720",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M069",
+      "owner_user_id": "DEMO-USR-0069",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "351756059031940",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M070",
+      "owner_user_id": "DEMO-USR-0070",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "869347058118121",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M071",
+      "owner_user_id": "DEMO-USR-0071",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "864521057474827",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M072",
+      "owner_user_id": "DEMO-USR-0072",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "869347056567410",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M073",
+      "owner_user_id": "DEMO-USR-0073",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "356789121292773",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M074",
+      "owner_user_id": "DEMO-USR-0074",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "354023110697244",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M075",
+      "owner_user_id": "DEMO-USR-0075",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "351756057080311",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M076",
+      "owner_user_id": "DEMO-USR-0076",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "356789128897137",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M077",
+      "owner_user_id": "DEMO-USR-0077",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "356789127871513",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M078",
+      "owner_user_id": "DEMO-USR-0078",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "864521056344906",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M079",
+      "owner_user_id": "DEMO-USR-0079",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "356789128941323",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M080",
+      "owner_user_id": "DEMO-USR-0080",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "358294066870798",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M081",
+      "owner_user_id": "DEMO-USR-0081",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "351756051352039",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M082",
+      "owner_user_id": "DEMO-USR-0082",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "356789123154344",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M083",
+      "owner_user_id": "DEMO-USR-0083",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "356789126063583",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M084",
+      "owner_user_id": "DEMO-USR-0084",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "354023112810514",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M085",
+      "owner_user_id": "DEMO-USR-0085",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "354023116671623",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M086",
+      "owner_user_id": "DEMO-USR-0086",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "869347059917067",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M087",
+      "owner_user_id": "DEMO-USR-0087",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "864521054281605",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M088",
+      "owner_user_id": "DEMO-USR-0088",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "358294068788832",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M089",
+      "owner_user_id": "DEMO-USR-0089",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "351756052254176",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M090",
+      "owner_user_id": "DEMO-USR-0090",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "358294065257294",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M091",
+      "owner_user_id": "DEMO-USR-0091",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "354023116031638",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M092",
+      "owner_user_id": "DEMO-USR-0092",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "356789128595194",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M093",
+      "owner_user_id": "DEMO-USR-0093",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "864521056943699",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M094",
+      "owner_user_id": "DEMO-USR-0094",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "864521056288459",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M095",
+      "owner_user_id": "DEMO-USR-0095",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "354023114075926",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M096",
+      "owner_user_id": "DEMO-USR-0096",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "869347051311384",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M097",
+      "owner_user_id": "DEMO-USR-0097",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "358294064468447",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M098",
+      "owner_user_id": "DEMO-USR-0098",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "864521058432139",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M099",
+      "owner_user_id": "DEMO-USR-0099",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "351756053865418",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M100",
+      "owner_user_id": "DEMO-USR-0100",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294069899893",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M101",
+      "owner_user_id": "DEMO-USR-0001",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "351756056143573",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M102",
+      "owner_user_id": "DEMO-USR-0002",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "864521050325158",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M103",
+      "owner_user_id": "DEMO-USR-0003",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "358294069732458",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M104",
+      "owner_user_id": "DEMO-USR-0004",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "869347055844877",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M105",
+      "owner_user_id": "DEMO-USR-0005",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "351756050874561",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M106",
+      "owner_user_id": "DEMO-USR-0006",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "358294064973735",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M107",
+      "owner_user_id": "DEMO-USR-0007",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "864521051068401",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M108",
+      "owner_user_id": "DEMO-USR-0008",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "356789122053844",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M109",
+      "owner_user_id": "DEMO-USR-0009",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "351756051500348",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M110",
+      "owner_user_id": "DEMO-USR-0010",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "351756058994775",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M111",
+      "owner_user_id": "DEMO-USR-0011",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "869347057630290",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M112",
+      "owner_user_id": "DEMO-USR-0012",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "351756059399636",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M113",
+      "owner_user_id": "DEMO-USR-0013",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "356789127297875",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M114",
+      "owner_user_id": "DEMO-USR-0014",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "356789128741558",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M115",
+      "owner_user_id": "DEMO-USR-0015",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "864521055094544",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M116",
+      "owner_user_id": "DEMO-USR-0016",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "869347054935718",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M117",
+      "owner_user_id": "DEMO-USR-0017",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "356789123787895",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M118",
+      "owner_user_id": "DEMO-USR-0018",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294065580349",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M119",
+      "owner_user_id": "DEMO-USR-0019",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "358294060118582",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M120",
+      "owner_user_id": "DEMO-USR-0020",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "354023118033947",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M121",
+      "owner_user_id": "DEMO-USR-0021",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "869347055878057",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M122",
+      "owner_user_id": "DEMO-USR-0022",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "358294066098895",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M123",
+      "owner_user_id": "DEMO-USR-0023",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "358294066031656",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M124",
+      "owner_user_id": "DEMO-USR-0024",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "354023111585851",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M125",
+      "owner_user_id": "DEMO-USR-0025",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "351756059384380",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M126",
+      "owner_user_id": "DEMO-USR-0026",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "864521051642452",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M127",
+      "owner_user_id": "DEMO-USR-0027",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "356789122933391",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M128",
+      "owner_user_id": "DEMO-USR-0028",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "351756056724745",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M129",
+      "owner_user_id": "DEMO-USR-0029",
+      "device_category": "mobile",
+      "brand": "Infinix",
+      "model": "Hot 40",
+      "imei_or_serial": "864521057375305",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M130",
+      "owner_user_id": "DEMO-USR-0030",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "358294060042162",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M131",
+      "owner_user_id": "DEMO-USR-0031",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "354023119697864",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M132",
+      "owner_user_id": "DEMO-USR-0032",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "869347059778980",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M133",
+      "owner_user_id": "DEMO-USR-0033",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "358294061515612",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M134",
+      "owner_user_id": "DEMO-USR-0034",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "351756051558502",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M135",
+      "owner_user_id": "DEMO-USR-0035",
+      "device_category": "mobile",
+      "brand": "Apple",
+      "model": "iPhone 13",
+      "imei_or_serial": "351756052002054",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M136",
+      "owner_user_id": "DEMO-USR-0036",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294068369617",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M137",
+      "owner_user_id": "DEMO-USR-0037",
+      "device_category": "mobile",
+      "brand": "Oppo",
+      "model": "A58",
+      "imei_or_serial": "356789124379668",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M138",
+      "owner_user_id": "DEMO-USR-0038",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "351756056386297",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M139",
+      "owner_user_id": "DEMO-USR-0039",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "358294062408601",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M140",
+      "owner_user_id": "DEMO-USR-0040",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "354023118404874",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M141",
+      "owner_user_id": "DEMO-USR-0041",
+      "device_category": "mobile",
+      "brand": "Xiaomi",
+      "model": "Redmi Note 13",
+      "imei_or_serial": "864521057354227",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M142",
+      "owner_user_id": "DEMO-USR-0042",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "354023113652816",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M143",
+      "owner_user_id": "DEMO-USR-0043",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A34",
+      "imei_or_serial": "869347054166520",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M144",
+      "owner_user_id": "DEMO-USR-0044",
+      "device_category": "mobile",
+      "brand": "Tecno",
+      "model": "Spark 20",
+      "imei_or_serial": "351756050777996",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M145",
+      "owner_user_id": "DEMO-USR-0045",
+      "device_category": "mobile",
+      "brand": "Samsung",
+      "model": "Galaxy A15",
+      "imei_or_serial": "356789127840179",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M146",
+      "owner_user_id": "DEMO-USR-0046",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "864521059212902",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M147",
+      "owner_user_id": "DEMO-USR-0047",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "356789123029439",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M148",
+      "owner_user_id": "DEMO-USR-0048",
+      "device_category": "mobile",
+      "brand": "Realme",
+      "model": "C55",
+      "imei_or_serial": "864521053371993",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M149",
+      "owner_user_id": "DEMO-USR-0049",
+      "device_category": "mobile",
+      "brand": "Vivo",
+      "model": "Y27",
+      "imei_or_serial": "354023113970226",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-M150",
+      "owner_user_id": "DEMO-USR-0050",
+      "device_category": "mobile",
+      "brand": "Walton",
+      "model": "Primo R9",
+      "imei_or_serial": "358294068964169",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L001",
+      "owner_user_id": "DEMO-USR-0022",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14",
+      "imei_or_serial": "351756051523142",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L002",
+      "owner_user_id": "DEMO-USR-0023",
+      "device_category": "laptop",
+      "brand": "HP",
+      "model": "ProBook 450 G9",
+      "imei_or_serial": "DEMO-SN-HP-242648",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L003",
+      "owner_user_id": "DEMO-USR-0024",
+      "device_category": "laptop",
+      "brand": "Dell",
+      "model": "Latitude 5430",
+      "imei_or_serial": "DEMO-SN-DEL-880049",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L004",
+      "owner_user_id": "DEMO-USR-0025",
+      "device_category": "laptop",
+      "brand": "HP",
+      "model": "ProBook 450 G9",
+      "imei_or_serial": "DEMO-SN-HP-200900",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L005",
+      "owner_user_id": "DEMO-USR-0026",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-249788",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L006",
+      "owner_user_id": "DEMO-USR-0027",
+      "device_category": "laptop",
+      "brand": "Dell",
+      "model": "Latitude 5430",
+      "imei_or_serial": "DEMO-SN-DEL-662397",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L007",
+      "owner_user_id": "DEMO-USR-0028",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14",
+      "imei_or_serial": "DEMO-SN-LEN-871716",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L008",
+      "owner_user_id": "DEMO-USR-0029",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-119418",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L009",
+      "owner_user_id": "DEMO-USR-0030",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-802464",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L010",
+      "owner_user_id": "DEMO-USR-0031",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-507777",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L011",
+      "owner_user_id": "DEMO-USR-0032",
+      "device_category": "laptop",
+      "brand": "Dell",
+      "model": "Latitude 5430",
+      "imei_or_serial": "DEMO-SN-DEL-598663",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L012",
+      "owner_user_id": "DEMO-USR-0033",
+      "device_category": "laptop",
+      "brand": "Dell",
+      "model": "Latitude 5430",
+      "imei_or_serial": "DEMO-SN-DEL-203859",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L013",
+      "owner_user_id": "DEMO-USR-0034",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-254227",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L014",
+      "owner_user_id": "DEMO-USR-0035",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-770165",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L015",
+      "owner_user_id": "DEMO-USR-0036",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-316002",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L016",
+      "owner_user_id": "DEMO-USR-0037",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14",
+      "imei_or_serial": "DEMO-SN-LEN-809971",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L017",
+      "owner_user_id": "DEMO-USR-0038",
+      "device_category": "laptop",
+      "brand": "HP",
+      "model": "ProBook 450 G9",
+      "imei_or_serial": "DEMO-SN-HP-563529",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L018",
+      "owner_user_id": "DEMO-USR-0039",
+      "device_category": "laptop",
+      "brand": "HP",
+      "model": "ProBook 450 G9",
+      "imei_or_serial": "DEMO-SN-HP-667091",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L019",
+      "owner_user_id": "DEMO-USR-0040",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-927489",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L020",
+      "owner_user_id": "DEMO-USR-0041",
+      "device_category": "laptop",
+      "brand": "HP",
+      "model": "ProBook 450 G9",
+      "imei_or_serial": "DEMO-SN-HP-268667",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L021",
+      "owner_user_id": "DEMO-USR-0042",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-149422",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L022",
+      "owner_user_id": "DEMO-USR-0043",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14",
+      "imei_or_serial": "DEMO-SN-LEN-829112",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L023",
+      "owner_user_id": "DEMO-USR-0044",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-361397",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L024",
+      "owner_user_id": "DEMO-USR-0045",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-254051",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L025",
+      "owner_user_id": "DEMO-USR-0046",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-942644",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L026",
+      "owner_user_id": "DEMO-USR-0047",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-604786",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L027",
+      "owner_user_id": "DEMO-USR-0048",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-435353",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L028",
+      "owner_user_id": "DEMO-USR-0049",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-221408",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L029",
+      "owner_user_id": "DEMO-USR-0050",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-346924",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L030",
+      "owner_user_id": "DEMO-USR-0051",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-190076",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L031",
+      "owner_user_id": "DEMO-USR-0052",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-627094",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L032",
+      "owner_user_id": "DEMO-USR-0053",
+      "device_category": "laptop",
+      "brand": "Acer",
+      "model": "Aspire 5",
+      "imei_or_serial": "DEMO-SN-ACE-580107",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L033",
+      "owner_user_id": "DEMO-USR-0054",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14",
+      "imei_or_serial": "DEMO-SN-LEN-753144",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L034",
+      "owner_user_id": "DEMO-USR-0055",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-416854",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L035",
+      "owner_user_id": "DEMO-USR-0056",
+      "device_category": "laptop",
+      "brand": "Lenovo",
+      "model": "ThinkPad E14",
+      "imei_or_serial": "DEMO-SN-LEN-964984",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L036",
+      "owner_user_id": "DEMO-USR-0057",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-160924",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L037",
+      "owner_user_id": "DEMO-USR-0058",
+      "device_category": "laptop",
+      "brand": "Dell",
+      "model": "Latitude 5430",
+      "imei_or_serial": "DEMO-SN-DEL-767870",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L038",
+      "owner_user_id": "DEMO-USR-0059",
+      "device_category": "laptop",
+      "brand": "Apple",
+      "model": "MacBook Air M2",
+      "imei_or_serial": "DEMO-SN-APP-316254",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L039",
+      "owner_user_id": "DEMO-USR-0060",
+      "device_category": "laptop",
+      "brand": "Asus",
+      "model": "VivoBook 15",
+      "imei_or_serial": "DEMO-SN-ASU-486640",
+      "label": "DEMO / SYNTHETIC"
+    },
+    {
+      "device_id": "DEMO-DEV-L040",
+      "owner_user_id": "DEMO-USR-0061",
+      "device_category": "laptop",
+      "brand": "Dell",
+      "model": "Latitude 5430",
+      "imei_or_serial": "DEMO-SN-DEL-612579",
+      "label": "DEMO / SYNTHETIC"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+gd_doc_id,report_id,gd_number,tracking_no,police_station,result,screening_label,format_match_score,tamper_score,needs_admin_review,label
+DEMO-GDOC-001,DEMO-REP-001,DEMO-TONGI-125,DEMO101,Tongi West Thana (DEMO),uncertain,Missing information,0.63,0.15,True,DEMO / SYNTHETIC
+DEMO-GDOC-002,DEMO-REP-002,DEMO-UTTARA-248,DEMO102,Uttara West Thana (DEMO),possible_tampering,Possible text alteration,0.72,0.75,True,DEMO / SYNTHETIC
+DEMO-GDOC-003,DEMO-REP-003,DEMO-MIRPUR-309,DEMO103,Mirpur Model Thana (DEMO),uncertain,Possible layout inconsistency,0.78,0.25,True,DEMO / SYNTHETIC
+DEMO-GDOC-004,DEMO-REP-004,DEMO-DHANMONDI-411,DEMO104,Dhanmondi Thana (DEMO),possible_tampering,Possible text alteration,0.75,0.75,True,DEMO / SYNTHETIC
+DEMO-GDOC-005,DEMO-REP-005,DEMO-GD-1005,DEMO105,Chattogram Kotwali Thana (DEMO),uncertain,Manual verification required,0.7,0.2,True,DEMO / SYNTHETIC
+DEMO-GDOC-006,DEMO-REP-006,DEMO-GD-1006,DEMO106,Sylhet Kotwali Thana (DEMO),format_recognized,No obvious issue detected,0.94,0.0,True,DEMO / SYNTHETIC
+DEMO-GDOC-007,DEMO-REP-007,DEMO-GD-1007,DEMO107,Tongi West Thana (DEMO),uncertain,Missing information,0.63,0.15,True,DEMO / SYNTHETIC
+DEMO-GDOC-008,DEMO-REP-008,DEMO-GD-1008,DEMO108,Uttara West Thana (DEMO),possible_tampering,Possible text alteration,0.72,0.75,True,DEMO / SYNTHETIC
+DEMO-GDOC-009,DEMO-REP-009,DEMO-GD-1009,DEMO109,Mirpur Model Thana (DEMO),uncertain,Possible layout inconsistency,0.78,0.25,True,DEMO / SYNTHETIC
+DEMO-GDOC-010,DEMO-REP-010,DEMO-GD-1010,DEMO110,Dhanmondi Thana (DEMO),unsupported,Low-quality document,0.1,0.0,True,DEMO / SYNTHETIC
+DEMO-GDOC-011,DEMO-REP-011,DEMO-GD-1011,DEMO111,Narayanganj Sadar Thana (DEMO),uncertain,Manual verification required,0.7,0.2,True,DEMO / SYNTHETIC
+DEMO-GDOC-012,DEMO-REP-012,DEMO-GD-1012,DEMO112,Chattogram Kotwali Thana (DEMO),format_recognized,No obvious issue detected,0.94,0.0,True,DEMO / SYNTHETIC
+DEMO-GDOC-013,DEMO-REP-013,DEMO-GD-1013,DEMO113,Sylhet Kotwali Thana (DEMO),uncertain,Missing information,0.63,0.15,True,DEMO / SYNTHETIC
+DEMO-GDOC-014,DEMO-REP-014,DEMO-GD-1014,DEMO114,Tongi West Thana (DEMO),possible_tampering,Possible text alteration,0.72,0.75,True,DEMO / SYNTHETIC
+DEMO-GDOC-015,DEMO-REP-015,DEMO-GD-1015,DEMO115,Uttara West Thana (DEMO),uncertain,Possible layout inconsistency,0.78,0.25,True,DEMO / SYNTHETIC
+DEMO-GDOC-016,DEMO-REP-016,DEMO-GD-1016,DEMO116,Mirpur Model Thana (DEMO),unsupported,Low-quality document,0.1,0.0,True,DEMO / SYNTHETIC
+DEMO-GDOC-017,DEMO-REP-017,DEMO-GD-1017,DEMO117,Dhanmondi Thana (DEMO),uncertain,Manual verification required,0.7,0.2,True,DEMO / SYNTHETIC
+DEMO-GDOC-018,DEMO-REP-018,DEMO-GD-1018,DEMO118,Narayanganj Sadar Thana (DEMO),format_recognized,No obvious issue detected,0.94,0.0,True,DEMO / SYNTHETIC
+DEMO-GDOC-019,DEMO-REP-019,DEMO-GD-1019,DEMO119,Chattogram Kotwali Thana (DEMO),uncertain,Missing information,0.63,0.15,True,DEMO / SYNTHETIC
+DEMO-GDOC-020,DEMO-REP-020,DEMO-GD-1020,DEMO120,Sylhet Kotwali Thana (DEMO),possible_tampering,Possible text alteration,0.72,0.75,True,DEMO / SYNTHETIC
