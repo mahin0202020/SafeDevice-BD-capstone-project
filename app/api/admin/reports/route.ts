@@ -21,7 +21,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const { admin, user } = ctx;
   const { data: rep } = await admin.from("lost_reports").select("id, status, reporter_id, device_id").eq("id", id).maybeSingle();
   if (!rep) return NextResponse.json({ error: "Report not found." }, { status: 404 });
-  if (!(rule[1] as readonly string[]).includes(rep.status)) return NextResponse.json({ error: Cannot do this on a ${rep.status} report. }, { status: 409 });
+  if (!(rule[1] as readonly string[]).includes(rep.status)) return NextResponse.json({ error: `Cannot do this on a ${rep.status} report.` }, { status: 409 });
 
   const { error } = await admin
     .from("lost_reports")
@@ -32,9 +32,11 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const msg = {
     under_review: "An admin started reviewing your report.",
     verified: "Your report was verified. Buyers who check this IMEI will now see a lost/stolen warning.",
-    rejected: Your report was rejected. Reason: ${note},
+    rejected: `Your report was rejected. Reason: ${note}`,
   }[rule[0]];
 
-  await admin.from("notifications").insert({ user_id: rep.reporter_id, title: Report ${rule[0].replace("_", " ")}, body: msg });
-  await admin.from("audit_logs").insert({ actor_id: user.id, action: report_${rule[0]}, entity: "lost_reports", entity_id: id, details: { note } });
+  await admin.from("notifications").insert({ user_id: rep.reporter_id, title: `Report ${rule[0].replace("_", " ")}`, body: msg });
+  await admin.from("audit_logs").insert({ actor_id: user.id, action: `report_${rule[0]}`, entity: "lost_reports", entity_id: id, details: { note } });
   return NextResponse.json({ ok: true, status: rule[0] });
+
+}

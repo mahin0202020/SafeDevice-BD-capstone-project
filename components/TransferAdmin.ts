@@ -15,7 +15,7 @@ export default function TransferAdminActions({ id, status }: { id: string; statu
   async function act(action: "approve" | "reject") {
     setBusy(true);
     setErr(null);
-    const r = await fetch(/api/admin/transfers/${id}, {
+    const r = await fetch(`/api/admin/transfers/${id}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, note }),

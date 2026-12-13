@@ -57,7 +57,7 @@ export default async function MyReports() {
                     {r.is_synthetic && (
                       <span className="rounded-full bg-caution-tint px-2 py-0.5 text-[10px] font-bold text-caution">DEMO</span>
                     )}
-                    <span className={rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS[r.status].cls}}>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS[r.status].cls}`}>
                       {STATUS[r.status].label}
                     </span>
                   </div>
@@ -70,7 +70,7 @@ export default async function MyReports() {
                 <div className="mt-4"><Timeline status={r.status} /></div>
                 {gdMeta && (
                   <p className="mt-3 text-xs">
-                    <span className={rounded-full px-2.5 py-0.5 font-semibold ${gdMeta.cls}}>
+                    <span className={`rounded-full px-2.5 py-0.5 font-semibold ${gdMeta.cls}`}>
                       GD Screening: {r.gd_screening?.screening_label || gdMeta.label}
                     </span>
                   </p>

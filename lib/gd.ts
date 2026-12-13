@@ -48,7 +48,7 @@ export function fallbackScreenPdf(bytes: Uint8Array): GdSummary {
   const eofCount = (raw.match(/%%EOF/g) ?? []).length;
   if (eofCount > 1) {
     tamperScore += 0.4;
-    findings.push({ level: "bad", code: "incremental", message: PDF has ${eofCount} %%EOF markers (saved/edited after initial creation). });
+    findings.push({ level: "bad", code: "incremental", message: `PDF has ${eofCount} %%EOF markers (saved/edited after initial creation).` });
   } else {
     findings.push({ level: "ok", code: "single_eof", message: "Single PDF revision marker detected." });
   }
@@ -65,7 +65,7 @@ export function fallbackScreenPdf(bytes: Uint8Array): GdSummary {
   const matchedEditor = editors.find((e) => lower.includes(e));
   if (matchedEditor) {
     tamperScore += 0.5;
-    findings.push({ level: "bad", code: "editor", message: PDF metadata mentions an external editing tool (${matchedEditor}). });
+    findings.push({ level: "bad", code: "editor", message: `PDF metadata mentions an external editing tool (${matchedEditor}).` });
   }
 
   findings.push({
@@ -97,7 +97,7 @@ export async function screenGd(bytes: Uint8Array, imei: string): Promise<GdSumma
     const out = new FormData();
     out.append("file", new Blob([new Uint8Array(bytes)], { type: "application/pdf" }), "gd.pdf");
     if (imei) out.append("expected_imei", imei);
-    const res = await fetch(${base.replace(/\/$/, "")}/analyze, {
+    const res = await fetch(`${base.replace(/\/$/, "")}/analyze`, {
       method: "POST",
       body: out,
       headers: process.env.AI_SERVICE_KEY ? { "x-api-key": process.env.AI_SERVICE_KEY } : {},

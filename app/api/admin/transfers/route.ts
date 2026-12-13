@@ -1,4 +1,4 @@
-mport { NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -39,16 +39,16 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
   const msg =
     nextStatus === "completed"
       ? "SafeDevice BD admin approved the ownership transfer record. Note: this platform record is not legal proof of ownership."
-      : SafeDevice BD admin rejected the ownership transfer. ${note ? `Note: ${note} : ""}`;
+      : `SafeDevice BD admin rejected the ownership transfer. ${note ? `Note: ${note}` : ""}`;
 
   await admin.from("notifications").insert([
-    { user_id: tr.seller_id, title: Transfer ${nextStatus}, body: msg },
-    ...(tr.buyer_id ? [{ user_id: tr.buyer_id, title: Transfer ${nextStatus}, body: msg }] : []),
+    { user_id: tr.seller_id, title: `Transfer ${nextStatus}`, body: msg },
+    ...(tr.buyer_id ? [{ user_id: tr.buyer_id, title: `Transfer ${nextStatus}`, body: msg }] : []),
   ]);
 
   await admin.from("audit_logs").insert({
     actor_id: user.id,
-    action: transfer_${nextStatus},
+    action: `transfer_${nextStatus}`,
     entity: "ownership_transfers",
     entity_id: id,
     details: { note },

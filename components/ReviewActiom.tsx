@@ -10,7 +10,7 @@ export default function ReviewActions({ id, status }: { id: string; status: stri
 
   async function act(action: "review" | "verify" | "reject") {
     setError(null); setBusy(true);
-    const r = await fetch(/api/admin/reports/${id}, {
+    const r = await fetch(`/api/admin/reports/${id}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, note }),
