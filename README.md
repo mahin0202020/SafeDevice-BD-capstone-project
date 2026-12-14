@@ -35,3 +35,9 @@ flowchart LR
   F --> R[Admin Review Queue]
   G --> R
   R --> S
+Layer,Technologies
+Frontend,"Next.js 15 (App Router), TypeScript, Tailwind CSS"
+Backend & Database,"Supabase (Auth, PostgreSQL, Row-Level Security), Next.js API Routes"
+AI / PDF Screening,Python FastAPI (ai-service/) + TypeScript fallback (lib/gd.ts)
+Deployment & CI,Vercel Production + GitHub Actions (Notion Commit Log CI)
+Testing & Demo,"AI GD Screening Test Runner, Demo Seed Scripts, Synthetic Datasets"
